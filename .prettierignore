@@ -1,0 +1,13 @@
+# Generated
+pnpm-lock.yaml
+
+# Dependencies and build/test output
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Project files not owned by the formatter
+CLAUDE.md
