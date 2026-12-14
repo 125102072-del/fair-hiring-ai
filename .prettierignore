@@ -11,3 +11,6 @@ coverage/
 
 # Project files not owned by the formatter
 CLAUDE.md
+
+# Archived design prototype: reference material, never reformatted
+docs/design/

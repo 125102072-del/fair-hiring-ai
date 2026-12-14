@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+
+/*
+ * Fair Hiring AI design tokens — "Editorial Intelligence".
+ * Source of truth: docs/design/Fair-Hiring-AI-prototype (HANDOFF.md, source/fh.css).
+ *
+ * Layer 1 (palette): raw brand colours, named after the prototype.
+ * Layer 2 (semantic roles): what shadcn/ui components consume.
+ * Components should prefer semantic roles; palette names are for brand-specific
+ * meaning such as evidence (forest), decision points (copper) and errors (brick).
+ * Light theme only: the prototype defines no dark theme.
+ */
+:root {
+  /* Palette */
+  --ink: #192c29;
+  --ink-deep: #0f1e1b;
+  --ink-2: #34443f;
+  --stone: #5c6863;
+  --stone-2: #8e9893; /* non-text only: outlines, inactive dots */
+  --line: #e4e1d7;
+  --line-2: #d2cec1;
+  /*
+   * Form-control boundary. Deliberate deviation from the prototype (which used
+   * line-2, 1.6:1): WCAG 1.4.11 needs 3:1 for input boundaries. 3.4:1 on paper,
+   * 3.1:1 on parch.
+   */
+  --control-line: #858e89;
+  --parch: #f7f6f1;
+  --parch-2: #efede4;
+  --paper: #ffffff;
+  --forest: #245c4b;
+  --forest-ink: #1c4a3c;
+  --forest-tint: #e2ede7;
+  --forest-line: #bfd6cb;
+  --copper: #b46d45; /* non-text or ≥24px text only */
+  --copper-ink: #8e512e;
+  --copper-tint: #f5e6da;
+  --copper-line: #e7c7b1;
+  --copper-line-2: #d3a385;
+  --brick: #9e3a2c;
+  --brick-tint: #f6e3df;
+  --brick-line: #e7c0b8;
+
+  /* Semantic roles (shadcn/ui contract) */
+  --background: var(--parch);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--parch);
+  --secondary: var(--parch-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--parch-2);
+  --muted-foreground: var(--stone);
+  --accent: var(--parch-2);
+  --accent-foreground: var(--ink);
+  --destructive: var(--brick);
+  --destructive-foreground: var(--paper);
+  --border: var(--line);
+  --input: var(--control-line);
+  --ring: var(--copper);
+
+  /* Radius: r1 2px, r2 4px, r3 6px, candidate cards 8px */
+  --radius: 0.375rem;
+
+  /* Elevation: floating layers only (menus, dialogs, drawers, toasts) */
+  --elevation-float: 0 1px 0 rgb(25 44 41 / 0.04), 0 14px 36px -10px rgb(25 44 41 / 0.28);
+}
+
+/*
+ * `inline` makes utilities reference the variables above directly, so the
+ * values stay switchable at runtime (e.g. a future theme) without a rebuild.
+ */
+@theme inline {
+  /* Palette utilities: bg-forest, text-copper-ink, border-line-2, ... */
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-ink-2: var(--ink-2);
+  --color-stone: var(--stone);
+  --color-stone-2: var(--stone-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-control-line: var(--control-line);
+  --color-parch: var(--parch);
+  --color-parch-2: var(--parch-2);
+  --color-paper: var(--paper);
+  --color-forest: var(--forest);
+  --color-forest-ink: var(--forest-ink);
+  --color-forest-tint: var(--forest-tint);
+  --color-forest-line: var(--forest-line);
+  --color-copper: var(--copper);
+  --color-copper-ink: var(--copper-ink);
+  --color-copper-tint: var(--copper-tint);
+  --color-copper-line: var(--copper-line);
+  --color-copper-line-2: var(--copper-line-2);
+  --color-brick: var(--brick);
+  --color-brick-tint: var(--brick-tint);
+  --color-brick-line: var(--brick-line);
+
+  /* Semantic utilities: bg-background, text-muted-foreground, ring-ring, ... */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /*
+   * Fonts: next/font sets the --font-<family> source variables on <html>
+   * (see layout.tsx); they are mapped here to Tailwind's semantic families.
+   */
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-instrument-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+
+  /* Elevation */
+  --shadow-float: var(--elevation-float);
+
+  /* Type scale (HANDOFF §3). Pair with a family: font-serif / font-mono. */
+  --text-display: clamp(2.5rem, 2rem + 2.5vw, 3.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
+  --text-page-title: 1.75rem;
+  --text-page-title--line-height: 1.15;
+  --text-page-title--letter-spacing: -0.01em;
+  --text-page-title--font-weight: 500;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.25;
+  --text-section--font-weight: 500;
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.5;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.45;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.45;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+  --text-label--font-weight: 600;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-numeral: 1.5rem;
+  --text-numeral--line-height: 1;
+  --text-numeral--font-weight: 500;
+}
+
+/* Mono, uppercase section label used above titles and as table headers. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  line-height: var(--text-meta--line-height);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  a {
+    color: var(--forest);
+  }
+
+  a:hover {
+    color: var(--forest-ink);
+  }
+
+  /* Keyboard focus: 2px copper outline, 2px offset (≥3:1 on parch and paper). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
