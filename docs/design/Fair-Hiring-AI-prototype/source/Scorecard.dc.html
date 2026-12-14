@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scorecard — Aisling Fitzgerald</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="interviews" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><a href="Scheduling.dc.html">Interviews</a><span>/</span><span>Aisling Fitzgerald</span><span>/</span><span style="color: var(--ink)">Scorecard</span></div>
+      <span class="tag t-copper" style="margin-left: auto">Due today</span></div>
+    <div class="content" style="max-width: 1180px">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <section style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div><div class="eyebrow">Technical interview · 2 Dec · J-104 Full Stack Software Engineer</div><h1 class="pg" style="margin-top: 6px">Your scorecard for Aisling Fitzgerald</h1>
+            <p class="muted" style="margin: 6px 0 0">Rate what you heard in the interview, against the approved requirements. Write the evidence for each rating.</p></div>
+          <sc-if value="{{ errs }}" hint-placeholder-val="{{ false }}"><div role="alert" style="border: 1px solid #E7C0B8; background: var(--brick-tint); border-radius: 6px; padding: 10px 14px; font-size: 13px">{{ errs }}</div></sc-if>
+          <sc-for list="{{ comps }}" as="c" hint-placeholder-count="4">
+            <fieldset class="panel" style="padding: 14px 16px; margin: 0; display: flex; flex-direction: column; gap: 10px; border-color: {{ c.border }}">
+              <legend style="position: absolute; left: -9999px">{{ c.t }}</legend>
+              <div style="display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap"><span class="h3" style="font-size: 14px">{{ c.t }}</span><span class="muted" style="font-size: 13px">{{ c.hint }}</span></div>
+              <div class="seg" role="radiogroup" aria-label="{{ c.t }} rating" style="align-self: flex-start; flex-wrap: wrap">
+                <sc-for list="{{ c.opts }}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{ o.on }}" class="{{ o.cls }}" onClick="{{ o.pick }}" style="height: 32px; padding: 0 12px">{{ o.l }}</button></sc-for>
+              </div>
+              <label class="lbl" for="{{ c.id }}" style="margin: 0; font-weight: 500; font-size: 13px">What did you hear that supports this rating?</label>
+              <textarea id="{{ c.id }}" class="inp" style="min-height: 60px" value="{{ c.note }}" onInput="{{ c.onNote }}"></textarea>
+            </fieldset>
+          </sc-for>
+          <fieldset class="panel" style="padding: 14px 16px; margin: 0; display: flex; flex-direction: column; gap: 10px">
+            <legend style="position: absolute; left: -9999px">Your recommendation</legend>
+            <div class="h3" style="font-size: 14px">Your recommendation</div>
+            <div class="seg" role="radiogroup" aria-label="Recommendation" style="align-self: flex-start"><sc-for list="{{ recs }}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{ o.on }}" class="{{ o.cls }}" onClick="{{ o.pick }}" style="height: 32px; padding: 0 12px">{{ o.l }}</button></sc-for></div>
+            <div class="muted" style="font-size: 13px">This is your view as an interviewer. The hiring decision is made together at the debrief.</div>
+          </fieldset>
+          <div style="display: flex; gap: 8px"><button class="btn" onClick="{{ summarise }}">Tidy my notes</button><span class="ai" style="align-self: center">AI · rewrites wording only</span><button class="btn btn-pri" style="margin-left: auto" onClick="{{ submit }}">Submit scorecard</button></div>
+        </section>
+        <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Panel feedback</h2></div>
+            <sc-if value="{{ locked }}" hint-placeholder-val="{{ true }}">
+              <div class="pb" style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+                <div style="display: flex; gap: 10px; align-items: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5C6863" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg><strong>Hidden until you submit</strong></div>
+                <div class="muted" style="font-size: 13.5px">Independent scoring reduces anchoring. 1 of 3 interviewers has submitted.</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ unlocked }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column">
+                <div style="padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px"><div style="display: flex; justify-content: space-between"><strong>Aoife Brennan</strong><span class="tag t-forest">Proceed</span></div><div class="muted" style="font-size: 13.5px; margin-top: 4px">Clear ownership of the gateway migration; thoughtful about rollback. Light on testing strategy.</div></div>
+                <div style="padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px"><div style="display: flex; justify-content: space-between"><strong>You</strong><span class="tag t-forest">{{ myRec }}</span></div><div class="muted" style="font-size: 13.5px; margin-top: 4px">Submitted just now</div></div>
+                <div style="padding: 12px 16px; font-size: 13px; display: flex; justify-content: space-between; align-items: center"><strong>Tomás Ruiz</strong><span class="tag t-brick">1 day overdue</span></div>
+              </div>
+            </sc-if>
+          </section>
+          <section class="panel"><div class="ph"><h2 class="h3">Interview questions asked</h2><a href="Questions.dc.html" style="font-size: 13px">View plan</a></div>
+            <ol class="serif" style="margin: 0; padding: 10px 16px 12px 34px; font-size: 13.5px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2)"><li>Walk us through a change to the GraphQL gateway that affected many clients.</li><li>How do you decide what to test in a shared React codebase?</li><li>Tell us about a production incident you led.</li></ol></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { r: { a: 3, b: 3 }, n: { a: 'Explained the gateway schema change and the staged rollout across 30 clients in detail. Owned the incident review.', b: 'node lots of experience, talked about gql gateway perf, caching w dataloader, some gaps in metrics' }, rec: '', tried: false, done: false, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const C = [['a','Server-side development with Node.js','Must have'],['b','Production React experience','Must have'],['c','Automated testing practice','Must have · flagged “clarify” in evidence'],['d','Mentoring or code review','Nice to have']];
+    const L = ['No evidence heard','Some evidence','Clear evidence','Strong evidence'];
+    const missing = C.filter(([k]) => !s.r[k] || !(s.n[k] || '').trim()).length;
+    const comps = C.map(([k, t, hint]) => { const bad = s.tried && (!s.r[k] || !(s.n[k] || '').trim());
+      return { t, hint, id: 'sc-' + k, note: s.n[k] || '', border: bad ? '#9E3A2C' : '#E4E1D7', onNote: (e) => this.setState({ n: { ...s.n, [k]: e.target.value } }),
+        opts: L.map((l, i) => ({ l, on: s.r[k] === i + 1 ? 'true' : 'false', cls: s.r[k] === i + 1 ? 'on' : '', pick: () => this.setState({ r: { ...s.r, [k]: i + 1 } }) })) }; });
+    const recs = ['Proceed','Do not proceed','Unsure — discuss'].map(l => ({ l, on: s.rec === l ? 'true' : 'false', cls: s.rec === l ? 'on' : '', pick: () => this.setState({ rec: l }) }));
+    const errs = s.tried && (missing || !s.rec) ? (missing ? missing + ' competencies need a rating and evidence. ' : '') + (!s.rec ? 'Choose a recommendation.' : '') : '';
+    return { comps, recs, errs, locked: !s.done, unlocked: s.done, myRec: s.rec || '—',
+      summarise: () => this.setState({ n: { ...s.n, b: 'Strong Node.js depth: described GraphQL gateway performance work, including request batching and caching with DataLoader. Less detail on how performance was measured.' }, toast: 'Notes tidied. Review the wording — the meaning should still be yours.' }),
+      submit: () => { if (missing || !s.rec) { this.setState({ tried: true }); return; } this.setState({ done: true, tried: false, toast: 'Scorecard submitted. Panel feedback is now visible to you.' }); },
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

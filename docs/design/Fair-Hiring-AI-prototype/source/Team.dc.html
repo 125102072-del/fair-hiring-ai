@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team and roles — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="team" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Organisation</span><span>/</span><span style="color: var(--ink)">Team &amp; roles</span></div><button class="btn btn-pri" style="margin-left: auto" onClick="{{ openInvite }}">Invite people</button></div>
+    <div class="content">
+      <div><h1 class="pg">Team &amp; roles</h1><p class="muted" style="margin: 4px 0 0">{{ countLabel }}</p></div>
+      <div class="tabs" role="tablist"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+      <sc-if value="{{ tM }}" hint-placeholder-val="{{ true }}">
+        <div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Person</th><th>Role</th><th>Vacancies</th><th>Last active</th><th></th></tr></thead><tbody>
+          <sc-for list="{{ people }}" as="p" hint-placeholder-count="7"><tr>
+            <td><span style="display: flex; gap: 10px; align-items: center"><span class="av">{{ p.i }}</span><span><strong>{{ p.n }}</strong><br><span class="mono muted" style="font-size: 12px">{{ p.e }}</span></span></span></td>
+            <td><select class="inp" style="width: 170px; height: 30px" aria-label="{{ p.aria }}" onChange="{{ p.change }}" disabled="{{ p.self }}"><option>{{ p.r }}</option><sc-for list="{{ p.others }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></td>
+            <td class="muted">{{ p.v }}</td><td class="mono muted" style="font-size: 12px">{{ p.last }}</td>
+            <td style="text-align: right"><sc-if value="{{ p.pending }}" hint-placeholder-val="{{ false }}"><span class="tag t-copper">Invite pending</span></sc-if></td></tr></sc-for>
+        </tbody></table></div>
+      </sc-if>
+      <sc-if value="{{ tP }}" hint-placeholder-val="{{ false }}">
+        <div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Capability</th><th>Admin</th><th>Recruiter</th><th>Hiring manager</th><th>Interviewer</th></tr></thead><tbody>
+          <sc-for list="{{ matrix }}" as="m" hint-placeholder-count="8"><tr><td>{{ m.c }}</td><sc-for list="{{ m.v }}" as="x" hint-placeholder-count="4"><td><span style="display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px"><span class="{{ x.g }}"></span>{{ x.t }}</span></td></sc-for></tr></sc-for>
+        </tbody></table></div>
+        <p class="muted" style="margin: 0; font-size: 13.5px">No role can let the AI change stages or send rejections. Approvals of agent actions always need a named person with the matching capability.</p>
+      </sc-if>
+    </div>
+  </main>
+  <sc-if value="{{ inv }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ close }}"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="in-h" onClick="{{ stop }}">
+      <div class="ph"><h2 id="in-h" class="h2" style="font-size: 18px">Invite people</h2></div>
+      <div class="pb" style="display: flex; flex-direction: column; gap: 12px">
+        <div><label class="lbl" for="ie">Email addresses</label><textarea id="ie" class="{{ eCls }}" value="{{ emails }}" onInput="{{ onEmails }}" placeholder="One per line"></textarea><sc-if value="{{ eErr }}" hint-placeholder-val="{{ false }}"><div class="errtx">{{ eErr }}</div></sc-if></div>
+        <div><label class="lbl" for="ir">Role</label><select id="ir" class="inp"><option>Interviewer</option><option>Hiring manager</option><option>Recruiter</option><option>Admin</option></select></div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)"><button class="btn" onClick="{{ close }}">Cancel</button><button class="btn btn-pri" onClick="{{ send }}">Send invitations</button></div>
+    </div></div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'm', inv: false, emails: '', tried: false, toast: '', added: [] }; }
+  renderVals() {
+    const s = this.state;
+    const ROLES = ['Admin','Recruiter','Hiring manager','Interviewer'];
+    const P = [['ML','Maya Lindqvist','maya.lindqvist@northstar.example','Admin','All','now',true],['OK','Oisín Kelly','oisin.kelly@northstar.example','Recruiter','All','12 min'],['AB','Aoife Brennan','aoife.brennan@northstar.example','Hiring manager','J-104, J-119','1 h'],
+      ['TR','Tomás Ruiz','tomas.ruiz@northstar.example','Hiring manager','J-098, J-072','yesterday'],['PR','Priya Raman','priya.raman@northstar.example','Hiring manager','J-111','2 h'],['HO','Hannah Okafor','hannah.okafor@northstar.example','Hiring manager','J-087','today'],['DM','Declan Moore','declan.moore@northstar.example','Hiring manager','J-115','4 d']]
+      .concat(s.added.map(e => ['··', e.split('@')[0], e, 'Interviewer', '—', '—', false, true]));
+    const people = P.map(([i, n, e, r, v, last, self, pending]) => ({ i, n, e, r, v, last, self: !!self, pending: !!pending, others: ROLES.filter(x => x !== r), aria: 'Role for ' + n,
+      change: (ev) => this.setState({ toast: n + ' is now ' + ev.target.value + '. Logged in the audit trail.' }) }));
+    const M = [['View candidates and documents',[1,1,2,3]],['Review AI evidence and record disagreement',[1,1,2,0]],['Move candidates between stages',[1,1,2,0]],['Approve agent actions that change data',[1,1,0,0]],['Approve vacancy requirements',[1,0,2,0]],['Submit scorecards',[1,1,1,1]],['Change AI settings',[1,0,0,0]],['Read audit records',[1,1,2,0]]];
+    const lab = [['g g-miss','No'],['g g-found','Yes'],['g g-clar','Own vacancies'],['g g-clar','Assigned only']];
+    const matrix = M.map(([c, v]) => ({ c, v: v.map(x => ({ g: lab[x][0], t: lab[x][1] })) }));
+    const list = s.emails.split(/[\n,]/).map(x => x.trim()).filter(Boolean); const bad = list.filter(x => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+    const eErr = s.tried ? (!list.length ? 'Add at least one email address.' : bad.length ? 'Check: ' + bad.join(', ') : '') : '';
+    const tabs = [['m','Members ' + P.length],['p','Permissions']].map(([k, l]) => ({ l, cls: s.tab === k ? 'tab on' : 'tab', sel: s.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k }) }));
+    return { tabs, tM: s.tab === 'm', tP: s.tab === 'p', people, matrix, countLabel: P.length + ' people · 1 admin · roles control what each person can see and approve',
+      inv: s.inv, openInvite: () => this.setState({ inv: true, tried: false, emails: '' }), close: () => this.setState({ inv: false }), stop: (e) => e.stopPropagation(),
+      emails: s.emails, onEmails: (e) => this.setState({ emails: e.target.value }), eErr, eCls: eErr ? 'inp err' : 'inp',
+      send: () => { if (!list.length || bad.length) { this.setState({ tried: true }); return; } this.setState({ inv: false, added: [...s.added, ...list], toast: list.length + ' invitation' + (list.length > 1 ? 's' : '') + ' sent.' }); },
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

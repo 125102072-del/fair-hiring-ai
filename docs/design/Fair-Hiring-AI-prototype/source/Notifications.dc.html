@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="notifications" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Desk</span><span>/</span><span style="color: var(--ink)">Notifications</span></div><button class="btn btn-sm" style="margin-left: auto" onClick="{{ markAll }}" disabled="{{ noneUnread }}">Mark all as read</button></div>
+    <div class="content" style="max-width: 1180px">
+      <div style="display: flex; gap: 16px; align-items: end; flex-wrap: wrap"><div><h1 class="pg">Notifications</h1><p class="muted" style="margin: 4px 0 0" aria-live="polite">{{ unreadLabel }}</p></div>
+        <div class="seg" role="group" aria-label="Filter" style="margin-left: auto"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <section class="panel" style="flex: 3 1 600px; min-width: 0">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+            <div class="eyebrow" style="padding: 12px 16px 6px; background: var(--parch); border-bottom: 1px solid var(--line)">{{ g.l }}</div>
+            <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+              <div style="display: grid; grid-template-columns: 10px 26px 1fr auto; gap: 12px; align-items: start; padding: 12px 16px; border-bottom: 1px solid var(--line); background: {{ n.bg }}">
+                <span style="width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: {{ n.dot }}" aria-hidden="true"></span>
+                <span class="av">{{ n.i }}</span>
+                <div><div style="font-size: 13px"><span class="{{ n.weight }}">{{ n.t }}</span></div><div class="muted" style="font-size: 13px; margin-top: 2px">{{ n.sub }}</div>
+                  <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: -9999px">Unread</span></sc-if></div>
+                <div style="display: flex; gap: 6px; align-items: center"><span class="mono muted" style="font-size: 11.5px">{{ n.w }}</span><a class="btn btn-sm" href="{{ n.href }}" onClick="{{ n.read }}">{{ n.cta }}</a></div>
+              </div>
+            </sc-for>
+          </sc-for>
+          <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="empty" style="margin: 16px">You’re up to date. New mentions, approvals and assignments appear here.</div></sc-if>
+        </section>
+        <aside class="panel" style="flex: 1 1 280px; min-width: 0">
+          <div class="ph"><h2 class="h3">Delivery</h2></div>
+          <div class="pb" style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+            <label class="chk"><input type="checkbox" checked="{{ true }}">Approvals needed — immediately, by email</label>
+            <label class="chk"><input type="checkbox" checked="{{ true }}">Mentions in notes — in app</label>
+            <label class="chk"><input type="checkbox" checked="{{ true }}">Overdue scorecards — daily digest at 09:00</label>
+            <label class="chk"><input type="checkbox">Every new application</label>
+            <div class="hint" style="margin: 0">Quiet hours 19:00–08:00 Europe/Dublin. Approvals wait until morning.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 'all', read: {} }; }
+  renderVals() {
+    const s = this.state;
+    const N = [
+      ['n1','Today','ap','ID','Intelligence desk run R-0193 needs your approval','Save interview questions for 3 candidates · J-104','10:58','AgentRuns.dc.html','Review'],
+      ['n2','Today','me','AB','Aoife Brennan mentioned you on Sara Okonjo-Reid','“Keen to hear how she scoped the reconciliation service.”','09:40','CandidateProfile.dc.html','Open'],
+      ['n3','Today','sys','AI','Resume extraction failed for Owen Brady','Scanned PDF with no text layer. Retry with OCR from the hiring desk.','08:15','Overview.dc.html','Fix'],
+      ['n4','Today','ap','OK','Oisín Kelly asked you to approve run R-0190','Send interview invitation to Aisling Fitzgerald','08:02','AgentRuns.dc.html','Review'],
+      ['n5','Yesterday','sys','TR','Scorecard overdue: Tomás Ruiz','Aisling Fitzgerald · technical interview on 2 Dec','17:00','Scorecard.dc.html','Remind'],
+      ['n6','Yesterday','me','HO','Hannah Okafor assigned you to Product Designer','J-087 · co-recruiter','11:20','JobDetail.dc.html','Open'],
+      ['n7','Earlier','sys','PR','Priya Raman approved requirements for Applied AI Engineer','v2 · 9 requirements','2 Dec','JobDetail.dc.html','Open']
+    ];
+    const unread = N.filter(n => !s.read[n[0]] && n[1] !== 'Earlier');
+    const items = N.filter(n => s.f === 'all' || (s.f === 'unread' ? !s.read[n[0]] && n[1] !== 'Earlier' : n[2] === s.f));
+    const groups = ['Today','Yesterday','Earlier'].map(l => ({ l, items: items.filter(n => n[1] === l).map(([id, , , i, t, sub, w, href, cta]) => {
+      const un = !s.read[id] && l !== 'Earlier';
+      return { i, t, sub, w, href, cta, unread: un, bg: un ? '#FFFFFF' : 'transparent', dot: un ? '#B46D45' : 'transparent', weight: un ? 'h3' : '',
+        read: () => this.setState({ read: { ...s.read, [id]: true } }) }; }) })).filter(g => g.items.length);
+    const filters = [['all','All'],['unread','Unread'],['ap','Approvals'],['me','Mentions'],['sys','System']].map(([k, l]) => ({ l, cls: s.f === k ? 'on' : '', on: s.f === k ? 'true' : 'false', pick: () => this.setState({ f: k }) }));
+    return { groups, filters, empty: groups.length === 0, unreadLabel: unread.length ? unread.length + ' unread' : 'All caught up',
+      noneUnread: unread.length === 0, markAll: () => { const r = {}; N.forEach(n => r[n[0]] = true); this.setState({ read: r }); } };
+  }
+}
+</script>
+</body>
+</html>

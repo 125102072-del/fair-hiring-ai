@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile and privacy — Northstar careers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh cand" style="min-height: 100vh; background: var(--parch); font-size: 15px">
+  <dc-import name="CandHeader" active="account" hint-size="100%,72px"></dc-import>
+  <main style="max-width: 640px; margin: 0 auto; padding: 24px 18px 48px; display: flex; flex-direction: column; gap: 18px">
+    <div><a href="CandDashboard.dc.html" style="font-size: 14px; display: inline-flex; min-height: 44px; align-items: center">← Your applications</a>
+      <h1 class="serif" style="margin: 4px 0 0; font-size: 30px; font-weight: 500">Profile &amp; privacy</h1></div>
+
+    <section style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <h2 class="h3" style="font-size: 16px">Your details</h2>
+      <div><label class="lbl" for="p1">Name</label><input id="p1" class="inp" style="height: 44px; font-size: 15px" value="Sara Okonjo-Reid" onInput="{{ dirty }}" autocomplete="name"></div>
+      <div><label class="lbl" for="p2">Email</label><input id="p2" type="email" class="inp" style="height: 44px; font-size: 15px" value="sara.okonjoreid@example.com" onInput="{{ dirty }}" autocomplete="email"></div>
+      <div><label class="lbl" for="p3">Phone <span class="muted" style="font-weight: 400">optional</span></label><input id="p3" type="tel" class="inp" style="height: 44px; font-size: 15px" onInput="{{ dirty }}" autocomplete="tel"></div>
+    </section>
+
+    <section style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 4px">
+      <h2 class="h3" style="font-size: 16px; margin-bottom: 6px">Your choices</h2>
+      <sc-for list="{{ prefs }}" as="p" hint-placeholder-count="3">
+        <label style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer">
+          <span style="flex: 1"><span style="font-weight: 600; display: block">{{ p.t }}</span><span class="muted" style="font-size: 14px; line-height: 1.5">{{ p.d }}</span></span>
+          <input type="checkbox" role="switch" checked="{{ p.on }}" onChange="{{ p.toggle }}" style="width: 22px; height: 22px; accent-color: var(--forest); margin-top: 2px">
+        </label>
+      </sc-for>
+    </section>
+
+    <section style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 class="h3" style="font-size: 16px">What we hold about you</h2>
+      <dl style="margin: 0; display: grid; grid-template-columns: 1fr; gap: 10px; font-size: 14px">
+        <div><dt class="muted">Documents</dt><dd style="margin: 2px 0 0">resume.pdf · <a href="ResumeUpload.dc.html">see what we read from it</a></dd></div>
+        <div><dt class="muted">Used by software</dt><dd style="margin: 2px 0 0">Work history, education and skills — to find passages for each job requirement</dd></div>
+        <div><dt class="muted">Never used by software</dt><dd style="margin: 2px 0 0">Photo, date of birth, address, survey answers</dd></div>
+        <div><dt class="muted">Kept until</dt><dd style="margin: 2px 0 0">19 Dec 2027 (12 months after the role closes)</dd></div>
+      </dl>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px"><button class="btn btn-lg" style="min-height: 48px" onClick="{{ download }}">Download my data</button><a class="btn btn-lg" href="Privacy.dc.html" style="min-height: 48px">Optional equal-opportunities survey</a></div>
+    </section>
+
+    <section style="border: 1px solid #E7C0B8; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--paper)">
+      <h2 class="h3" style="font-size: 16px">Delete your account</h2>
+      <p class="muted" style="margin: 0; font-size: 14px">Withdraws any open applications and asks Northstar to delete your data under its retention policy.</p>
+      <button class="btn btn-danger btn-lg" style="min-height: 48px" onClick="{{ askDel }}">Delete account…</button>
+    </section>
+  </main>
+  <sc-if value="{{ isDirty }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--parch); padding: 12px 18px; display: flex; gap: 10px; align-items: center; z-index: 30"><span style="flex: 1; font-size: 14px">Unsaved changes</span><button class="btn" style="min-height: 44px" onClick="{{ save }}">Save</button></div>
+  </sc-if>
+  <sc-if value="{{ del }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ close }}" style="align-items: flex-end; padding: 0"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="del-h" onClick="{{ stop }}" style="width: 100%; max-width: 520px; border-radius: 10px 10px 0 0">
+      <div class="pb" style="display: flex; flex-direction: column; gap: 10px"><h2 id="del-h" class="h2">Delete your account?</h2><p style="margin: 0; font-size: 14.5px; color: var(--ink-2)">Your Full Stack Software Engineer application will be withdrawn and Monday’s conversation cancelled. This can’t be undone.</p>
+        <label class="lbl" for="dc" style="margin-top: 4px">Type DELETE to confirm</label><input id="dc" class="inp" style="height: 44px; font-size: 15px" value="{{ conf }}" onInput="{{ onConf }}" autocomplete="off"></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 16px 16px"><button class="btn btn-danger btn-lg" style="min-height: 48px" disabled="{{ notConf }}" onClick="{{ doDel }}">Delete account</button><button class="btn btn-lg" style="min-height: 48px" onClick="{{ close }}">Cancel</button></div>
+    </div></div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="left: 16px; right: 16px"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1550}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { p: { noai: false, community: true, sms: false }, dirty: false, del: false, conf: '', toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const P = [['noai','Review my applications without AI assistance','Recruiters read your documents without software-highlighted passages. It won’t slow anything down.'],['community','Tell me about future roles','We may contact you about similar roles for 12 months.'],['sms','Text message reminders','Interview reminders by SMS as well as email.']];
+    const prefs = P.map(([k, t, d]) => ({ t, d, on: s.p[k], toggle: () => this.setState({ p: { ...s.p, [k]: !s.p[k] }, dirty: true }) }));
+    return { prefs, isDirty: s.dirty, dirty: () => this.setState({ dirty: true }),
+      save: () => this.setState({ dirty: false, toast: s.p.noai ? 'Saved. Your applications will be reviewed without AI assistance from now on.' : 'Saved.' }),
+      download: () => this.setState({ toast: 'We’ll email a copy of your data within 24 hours (prototype).' }),
+      del: s.del, askDel: () => this.setState({ del: true, conf: '' }), close: () => this.setState({ del: false }), stop: (e) => e.stopPropagation(),
+      conf: s.conf, onConf: (e) => this.setState({ conf: e.target.value }), notConf: s.conf !== 'DELETE',
+      doDel: () => this.setState({ del: false, toast: 'Deletion requested (prototype: nothing was deleted).' }), toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

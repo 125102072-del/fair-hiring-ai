@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jobs — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="jobs" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><span>Hiring</span><span>/</span><span style="color: var(--ink)">Jobs</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px"><a class="btn" href="JDEditor.dc.html">Draft a description</a><a class="btn btn-pri" href="JobEditor.dc.html">New vacancy</a></div>
+    </div>
+    <div class="content">
+      <div style="display: flex; align-items: end; gap: 16px; flex-wrap: wrap">
+        <div><h1 class="pg">Jobs</h1><p class="muted" style="margin: 4px 0 0">5 open · 1 draft · 2 closed this quarter</p></div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <div class="seg" role="group" aria-label="Status"><sc-for list="{{ statuses }}" as="st" hint-placeholder-count="4"><button class="{{ st.cls }}" aria-pressed="{{ st.on }}" onClick="{{ st.pick }}">{{ st.l }}</button></sc-for></div>
+        <label for="dept" style="position: absolute; left: -9999px">Department</label>
+        <select id="dept" class="inp" style="width: 190px; height: 30px" onChange="{{ onDept }}"><option value="">All departments</option><option>Engineering</option><option>Platform</option><option>Machine Learning</option><option>Design</option><option>Infrastructure</option></select>
+        <label for="jq" style="position: absolute; left: -9999px">Search jobs</label>
+        <input id="jq" class="inp" style="width: 240px; height: 30px" placeholder="Search title, ID or manager" value="{{ q }}" onInput="{{ onQ }}">
+        <span class="mono muted" style="margin-left: auto; font-size: 12px">{{ count }}</span>
+      </div>
+      <div class="panel">
+        <sc-if value="{{ has }}" hint-placeholder-val="{{ true }}">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Vacancy</th><th>Department</th><th>Location</th><th>Hiring manager</th><th>Pipeline · applied / screen / assess / interview / offer</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="j" hint-placeholder-count="6">
+                <tr>
+                  <td><a href="JobDetail.dc.html" style="color: var(--ink); font-weight: 600; text-decoration: none">{{ j.t }}</a><div class="mono muted" style="font-size: 12px">{{ j.id }} · posted {{ j.p }}</div></td>
+                  <td>{{ j.d }}</td><td class="muted">{{ j.l }}</td><td>{{ j.m }}</td>
+                  <td><span class="mono tnum" style="font-size: 13px">{{ j.pipe }}</span> <span class="muted" style="font-size: 13px">· {{ j.n }} total</span></td>
+                  <td><span class="{{ j.sc }}">{{ j.s }}</span></td>
+                  <td style="text-align: right; position: relative">
+                    <button class="btn btn-sm btn-ghost" onClick="{{ j.menu }}" aria-label="{{ j.aria }}" aria-expanded="{{ j.open }}">•••</button>
+                    <sc-if value="{{ j.isOpen }}" hint-placeholder-val="{{ false }}">
+                      <div class="menu" style="right: 8px; top: 38px" role="menu">
+                        <a role="menuitem" href="JobDetail.dc.html">Open workspace</a><a role="menuitem" href="JobEditor.dc.html">Edit vacancy</a><a role="menuitem" href="Pipeline.dc.html">View pipeline</a><a role="menuitem" href="JobPost.dc.html">View public posting</a>
+                        <button role="menuitem" onClick="{{ j.pause }}" style="color: var(--brick)">Pause applications…</button>
+                      </div>
+                    </sc-if>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table></div>
+        </sc-if>
+        <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+          <div class="empty" style="margin: 16px">No vacancies match these filters. <button class="btn btn-sm" onClick="{{ reset }}" style="margin-left: 8px">Clear filters</button></div>
+        </sc-if>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ undo }}">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { st: 'Open', dept: '', q: '', menu: '', paused: {}, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const J = [
+      ['J-104','Full Stack Software Engineer','Engineering','Dublin · hybrid','Aoife Brennan','17 · 9 · 5 · 5 · 2',38,'Open','18 Nov'],
+      ['J-098','Senior Backend Engineer','Platform','Remote · EU','Tomás Ruiz','26 · 12 · 6 · 6 · 2',52,'Open','4 Nov'],
+      ['J-111','Applied AI Engineer','Machine Learning','Dublin · on-site','Priya Raman','14 · 6 · 3 · 3 · 1',27,'Open','21 Nov'],
+      ['J-087','Product Designer','Design','Cork · hybrid','Hannah Okafor','22 · 11 · 5 · 5 · 1',44,'Open','28 Oct'],
+      ['J-115','DevOps Engineer','Infrastructure','Remote · IE/UK','Declan Moore','15 · 4 · 0 · 0 · 0',19,'Open','25 Nov'],
+      ['J-119','Engineering Manager, Payments','Engineering','Dublin · hybrid','Aoife Brennan','— · — · — · — · —',0,'Draft','not posted'],
+      ['J-072','Data Analyst','Platform','Cork · hybrid','Tomás Ruiz','0 · 0 · 0 · 0 · 1',61,'Closed','2 Sep'],
+      ['J-068','QA Engineer','Engineering','Remote · EU','Aoife Brennan','0 · 0 · 0 · 0 · 1',47,'Closed','19 Aug']
+    ];
+    const q = s.q.toLowerCase();
+    const rows = J.filter(j => (s.st === 'All' || j[7] === s.st) && (!s.dept || j[2] === s.dept) && (!q || (j[0] + j[1] + j[4]).toLowerCase().includes(q)))
+      .map(([id, t, d, l, m, pipe, n, st, p]) => { const ps = s.paused[id]; const status = ps ? 'Paused' : st;
+        return { id, t, d, l, m, pipe, n, p, s: status, sc: status === 'Open' ? 'tag t-forest' : status === 'Draft' ? 'tag' : status === 'Paused' ? 'tag t-copper' : 'tag t-ink',
+          aria: 'Actions for ' + t, open: s.menu === id ? 'true' : 'false', isOpen: s.menu === id, menu: () => this.setState({ menu: s.menu === id ? '' : id }),
+          pause: () => this.setState({ menu: '', paused: { ...s.paused, [id]: true }, toast: t + ' paused. Existing applicants are unaffected.', last: id }) }; });
+    const statuses = ['Open','Draft','Closed','All'].map(l => ({ l, cls: s.st === l ? 'on' : '', on: s.st === l ? 'true' : 'false', pick: () => this.setState({ st: l }) }));
+    return { statuses, rows, has: rows.length > 0, none: rows.length === 0, count: rows.length + ' shown', q: s.q,
+      onQ: (e) => this.setState({ q: e.target.value }), onDept: (e) => this.setState({ dept: e.target.value }),
+      reset: () => this.setState({ st: 'All', dept: '', q: '' }), toast: s.toast,
+      undo: () => { const p = { ...s.paused }; delete p[s.last]; this.setState({ paused: p, toast: '' }); } };
+  }
+}
+</script>
+</body>
+</html>

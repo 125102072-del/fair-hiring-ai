@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system — Editorial Intelligence</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh" style="min-height: 100vh">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 48px">
+    <header style="display: flex; flex-wrap: wrap; gap: 32px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 24px">
+      <div style="display: flex; gap: 20px; align-items: center">
+        <svg width="64" height="64" viewBox="0 0 24 24" role="img" aria-label="Fair Hiring AI mark"><rect x="1" y="1" width="22" height="22" rx="3" fill="#192C29"></rect><path d="M6 8h12M6 12h7M6 16h9" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.2" fill="#C98257"></circle></svg>
+        <div><div class="eyebrow">Fair Hiring AI · design system v1.0</div><h1 class="serif" style="margin: 4px 0 0; font-size: 48px; font-weight: 500; letter-spacing: -.02em; line-height: 1">Editorial Intelligence</h1></div>
+      </div>
+      <p style="margin: 0; max-width: 460px; color: var(--ink-2); font-size: 14px">The mark: three lines of evidence of different lengths, and one copper point where a person decides. It never appears without the evidence lines.</p>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 class="h2">Colour</h2>
+      <div style="display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr))">
+        <sc-for list="{{ colors }}" as="c" hint-placeholder-count="12">
+          <div style="border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--paper)">
+            <div style="height: 64px; background: {{ c.hex }}; border-bottom: 1px solid var(--line)"></div>
+            <div style="padding: 8px 10px; font-size: 13px"><div style="font-weight: 600">{{ c.name }}</div><div class="mono muted" style="font-size: 11.5px">{{ c.hex }} · {{ c.use }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 13.5px">Refinements from the brief: stone darkened to #5C6863 (5.4:1 on parchment) for text; copper kept for marks and fills, with copper-ink #8E512E (6.2:1 on white) for copper-coloured text. Status never relies on colour: every state has a glyph shape and a label.</p>
+    </section>
+
+    <section style="display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr))">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">Typography</h2>
+        <div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px">
+          <div><div class="eyebrow">Newsreader · editorial · 500</div><div class="serif" style="font-size: 40px; line-height: 1.05; letter-spacing: -.015em">Evidence, not verdicts.</div></div>
+          <div><div class="eyebrow">Newsreader · page title 28 / section 20</div><div class="serif" style="font-size: 28px">Candidates</div></div>
+          <div><div class="eyebrow">Instrument Sans · interface 13 / 600 labels</div><div style="font-size: 13px">Move to Screening requires a reason. <strong>Confirm finding</strong></div></div>
+          <div><div class="eyebrow">JetBrains Mono · metadata 11</div><div class="mono" style="font-size: 12.5px">A-7730 · p.1 ¶7 · extract-v3.2 · 14:02</div></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">Spacing, radius, elevation</h2>
+        <div style="display: flex; gap: 10px; align-items: end; border-top: 1px solid var(--line); padding-top: 14px; flex-wrap: wrap">
+          <sc-for list="{{ space }}" as="sp" hint-placeholder-count="8"><div style="display: flex; flex-direction: column; gap: 4px; align-items: center"><span style="width: {{ sp.px }}; height: {{ sp.px }}; background: var(--forest-tint); border: 1px solid #BFD6CB"></span><span class="mono muted" style="font-size: 11.5px">{{ sp.v }}</span></div></sc-for>
+        </div>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap">
+          <div style="width: 120px; height: 64px; border: 1px solid var(--line-2); border-radius: 2px; display: flex; align-items: center; justify-content: center" class="mono">r1 · 2 tags</div>
+          <div style="width: 120px; height: 64px; border: 1px solid var(--line-2); border-radius: 4px; display: flex; align-items: center; justify-content: center" class="mono">r2 · 4 controls</div>
+          <div style="width: 120px; height: 64px; border: 1px solid var(--line-2); border-radius: 6px; display: flex; align-items: center; justify-content: center" class="mono">r3 · 6 panels</div>
+          <div style="width: 120px; height: 64px; background: var(--paper); border-radius: 6px; box-shadow: var(--e2); display: flex; align-items: center; justify-content: center" class="mono">e2 · overlays</div>
+        </div>
+        <p class="muted" style="margin: 0; font-size: 13.5px">4-px base. Surfaces are flat and separated by 1-px rules; shadow is reserved for things that float (menus, dialogs, toasts).</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 class="h2">Controls</h2>
+      <div class="panel pb" style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+          <button class="btn btn-pri">Primary</button><button class="btn btn-forest">Confirm finding</button><button class="btn">Secondary</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-danger">Withdraw</button><button class="btn" disabled="{{ true }}">Disabled</button><button class="btn btn-sm">Small</button>
+          <div style="position: relative"><button class="btn" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}">Move to… ▾</button>
+            <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}"><div class="menu" style="top: 36px; left: 0" role="menu"><button role="menuitem" onClick="{{ toggleMenu }}">Screening</button><button role="menuitem" onClick="{{ toggleMenu }}">Assessment</button><button role="menuitem" onClick="{{ toggleMenu }}">Interview</button></div></sc-if></div>
+          <button class="btn" onClick="{{ openDlg }}">Open dialog</button><button class="btn" onClick="{{ showToast }}">Show toast</button>
+        </div>
+        <div style="display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+          <div><label class="lbl" for="d1">Vacancy title</label><input id="d1" class="inp" value="Full Stack Software Engineer"><div class="hint">Shown on the careers site.</div></div>
+          <div><label class="lbl" for="d2">Closing date</label><input id="d2" class="inp err" value="31 Nov 2026" aria-invalid="true"><div class="errtx">November has 30 days.</div></div>
+          <div><label class="lbl" for="d3">Location</label><select id="d3" class="inp"><option>Dublin · hybrid</option></select></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 22px"><label class="chk"><input type="checkbox" checked="{{ true }}">Hide salary during review</label></div>
+        </div>
+        <div class="tabs"><button class="tab on">Overview</button><button class="tab">Candidates <span class="mono muted">38</span></button><button class="tab">Requirements</button></div>
+        <div class="seg"><button class="on">Board</button><button>List</button></div>
+      </div>
+    </section>
+
+    <section style="display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr))">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">Status &amp; evidence</h2>
+        <div class="panel pb" style="display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+          <div style="display: flex; gap: 8px; align-items: center"><span class="g g-found"></span><strong>Evidence found</strong><span class="muted">filled square · a passage supports it</span></div>
+          <div style="display: flex; gap: 8px; align-items: center"><span class="g g-clar"></span><strong>Needs clarification</strong><span class="muted">diamond · partial or ambiguous</span></div>
+          <div style="display: flex; gap: 8px; align-items: center"><span class="g g-miss"></span><strong>Not evidenced</strong><span class="muted">hollow square · never “missing skill”</span></div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag">Screening</span><span class="tag t-forest">Confirmed</span><span class="tag t-copper">Changes data</span><span class="tag t-brick">Overdue</span><span class="tag t-ink">Offer</span><span class="ai">AI · simulated</span></div>
+          <p class="serif" style="margin: 0; font-size: 14px; line-height: 1.6">Built <span class="ev">React interfaces for dispatcher scheduling</span>, and <span class="ev-on">designed Node.js services for payout reconciliation</span>.</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">Agent steps &amp; timeline</h2>
+        <div class="panel pb" style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--forest)"></span><strong>Search candidate evidence</strong><span class="tag">Read-only</span><span class="mono muted" style="margin-left: auto; font-size: 11.5px">done · 2.1 s</span></div>
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--forest)"></span><strong>Draft interview questions</strong><span class="tag t-forest">Draft</span><span class="mono muted" style="margin-left: auto; font-size: 11.5px">running…</span></div>
+          <div style="display: flex; gap: 10px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 2px; background: var(--copper)"></span><strong>Save to interview plans</strong><span class="tag t-copper">Changes data</span><span class="mono muted" style="margin-left: auto; font-size: 11.5px">awaiting approval</span></div>
+          <hr class="rule">
+          <div style="display: flex; flex-direction: column; gap: 6px"><span class="skel" style="height: 10px; width: 80%"></span><span class="skel" style="height: 10px; width: 55%"></span><span class="mono muted" style="font-size: 11.5px">loading state</span></div>
+          <div class="empty" style="padding: 18px">No interviews this week. <a href="Scheduling.dc.html">Schedule one</a></div>
+          <div style="display: flex; gap: 10px; padding: 10px; background: var(--brick-tint); border-radius: 4px; font-size: 13.5px"><span class="g g-err" style="margin-top: 4px"></span>Couldn’t load scorecards. <button class="btn btn-sm" style="margin-left: auto">Try again</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="h2">Data table</h2>
+      <div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Candidate</th><th>Vacancy</th><th>Stage</th><th>Evidence</th><th>Updated</th></tr></thead><tbody>
+        <tr><td style="font-weight: 600">Sara Okonjo-Reid</td><td class="mono muted" style="font-size: 12.5px">J-104</td><td><span class="tag">Screening</span></td><td class="tnum" style="font-size: 13px">6 found · 1 clarify · 1 not evidenced</td><td class="mono muted" style="font-size: 12px">2 d</td></tr>
+        <tr><td style="font-weight: 600">Chen Wei</td><td class="mono muted" style="font-size: 12.5px">J-098</td><td><span class="tag">Interview</span></td><td class="tnum" style="font-size: 13px">6 found · 2 clarify · 0 not evidenced</td><td class="mono muted" style="font-size: 12px">1 d</td></tr>
+      </tbody></table></div>
+      <p class="muted" style="margin: 0; font-size: 13.5px">Tables never carry a suitability score column, and default sort is by date — never by an AI-derived value.</p>
+    </section>
+  </div>
+
+  <sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ closeDlg }}"><div class="dlg" role="dialog" aria-modal="true" aria-label="Example dialog" onClick="{{ stop }}">
+      <div class="ph"><h2 class="h2" style="font-size: 18px">Move Sara to Interview?</h2></div>
+      <div class="pb"><label class="lbl" for="dr">Reason (required)</label><textarea id="dr" class="inp" placeholder="Visible in the audit log"></textarea></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)"><button class="btn" onClick="{{ closeDlg }}">Cancel</button><button class="btn btn-pri" onClick="{{ closeDlg }}">Move candidate</button></div>
+    </div></div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>Sara moved to Interview by you.</span><button onClick="{{ hideToast }}">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { menu: false, dlg: false, toast: false }; }
+  renderVals() {
+    const colors = [['Ink','#192C29','text, primary'],['Forest','#245C4B','found, confirm'],['Copper','#B46D45','decision, focus'],['Parchment','#F7F6F1','app ground'],['Paper','#FFFFFF','surfaces'],['Stone','#5C6863','secondary text'],
+      ['Line','#E4E1D7','rules'],['Parchment 2','#EFEDE4','navigation'],['Forest tint','#E2EDE7','evidence'],['Copper tint','#F5E6DA','active passage'],['Copper ink','#8E512E','copper text'],['Brick','#9E3A2C','errors only']]
+      .map(([name, hex, use]) => ({ name, hex, use }));
+    const space = [4,8,12,16,24,32,48,64].map(v => ({ v, px: (v * .75) + 'px' }));
+    return { colors, space, menu: this.state.menu, menuOpen: this.state.menu ? 'true' : 'false', toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      dlg: this.state.dlg, openDlg: () => this.setState({ dlg: true }), closeDlg: () => this.setState({ dlg: false }), stop: (e) => e.stopPropagation(),
+      toast: this.state.toast, showToast: () => this.setState({ toast: true }), hideToast: () => this.setState({ toast: false }) };
+  }
+}
+</script>
+</body>
+</html>

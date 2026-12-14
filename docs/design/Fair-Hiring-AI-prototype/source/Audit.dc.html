@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audit and AI transparency records — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="audit" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Organisation</span><span>/</span><span style="color: var(--ink)">Audit &amp; AI records</span></div><button class="btn btn-sm" style="margin-left: auto" onClick="{{ exp }}">Export for review</button></div>
+    <div class="content">
+      <div style="max-width: 860px"><h1 class="pg">Audit &amp; AI transparency records</h1>
+        <p class="muted" style="margin: 6px 0 0">Every AI output and every human decision that follows it. Records are designed to be append-only: corrections are new records that point to the original.</p></div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <div class="seg" role="group" aria-label="Record type"><sc-for list="{{ types }}" as="t" hint-placeholder-count="5"><button class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+        <label for="aq" style="position: absolute; left: -9999px">Search records</label>
+        <input id="aq" class="inp" style="width: 280px; height: 30px" placeholder="Record ID, candidate ID or person" value="{{ q }}" onInput="{{ onQ }}">
+        <span class="mono muted" style="margin-left: auto; font-size: 12px">{{ n }}</span>
+      </div>
+      <div class="panel">
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Time</th><th>Record</th><th>Type</th><th>Event</th><th>Actor</th><th></th></tr></thead><tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+            <tr>
+              <td class="mono muted" style="font-size: 12px; white-space: nowrap">{{ r.t }}</td>
+              <td class="mono" style="font-size: 12.5px">{{ r.id }}</td>
+              <td><span class="{{ r.tc }}">{{ r.ty }}</span></td>
+              <td>{{ r.e }}</td><td>{{ r.a }}</td>
+              <td style="text-align: right"><button class="btn btn-sm btn-ghost" onClick="{{ r.toggle }}" aria-expanded="{{ r.openS }}">{{ r.lab }}</button></td>
+            </tr>
+            <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+              <tr><td colspan="6" style="background: var(--parch)"><pre class="mono" style="margin: 0; font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; color: var(--ink-2)">{{ r.detail }}</pre></td></tr>
+            </sc-if>
+          </sc-for>
+        </tbody></table></div>
+        <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div class="empty" style="margin: 16px">No records match. Records older than 36 months are deleted under the retention policy.</div></sc-if>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { ty: 'all', q: '', open: 'AIR-2026-12-05-0112', toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const TY = { ai: ['AI output', 'tag t-copper'], hu: ['Human decision', 'tag t-forest'], ag: ['Agent action', 'tag'], ac: ['Access', 'tag t-ink'] };
+    const R = [
+      ['5 Dec 14:20','AIR-2026-12-05-0118','hu','Evidence review recorded · C-2291 / J-104','Maya Lindqvist','review       1 confirmed · 7 unreviewed\nlinked to    AIR-2026-11-28-0417 (extraction)\nstage change none'],
+      ['5 Dec 11:15','AIR-2026-12-05-0112','hu','Disagreed with AI finding · C-2296 / J-104 · cloud deployment','Maya Lindqvist','finding      r6 “Cloud deployment” — not evidenced in the documents\nreason       Evidence exists elsewhere in the documents\nnote         Side-project section mentions deploying to Cloud Run.\nsupersedes   finding r6 in AIR-2026-12-05-0031 (original kept)\nused for     model evaluation set 2026-12'],
+      ['5 Dec 10:58','AIR-2026-12-05-0098','ag','Run R-0193 proposed: save questions for 3 candidates','Intelligence desk','tools        jobs.get_requirements, evidence.search, evidence.get_passages, questions.draft\nproposal     interview_plans.save × 3 (awaiting approval)\nstarted by   Maya Lindqvist'],
+      ['5 Dec 08:15','AIR-2026-12-05-0071','ai','Extraction failed · C-2307 resume.pdf','extract-v3.2','error        no text layer (scanned image)\nfindings     none created — candidate not marked as missing anything'],
+      ['4 Dec 16:02','ACC-2026-12-04-0310','ac','Downloaded original resume · C-2291','Aoife Brennan','purpose      interview preparation\nfile         resume.pdf sha 9f1c…a20e'],
+      ['1 Dec 11:40','AIR-2026-12-01-0044','ag','Run R-0181 blocked by policy','Intelligence desk','request      move 4 candidates to Interview\npolicy       agent.stage_change = never\nresult       no proposal created'],
+      ['28 Nov 18:02','AIR-2026-11-28-0417','ai','Evidence extracted · C-2291 / J-104','extract-v3.2','inputs       resume.pdf · 2 pages\nfindings     6 found · 1 needs clarification · 1 not evidenced\nexcluded     photo, date of birth, address (not processed)\ndecision     none — evidence only'],
+      ['26 Nov 09:30','AIR-2026-11-26-0012','hu','Requirements v3 approved · J-104','Aoife Brennan','change       removed “Degree in Computer Science required”\nrequirements 8 (5 must-have)']
+    ];
+    const q = s.q.toLowerCase();
+    const rows = R.filter(r => (s.ty === 'all' || r[2] === s.ty) && (!q || (r[1] + r[3] + r[4]).toLowerCase().includes(q))).map(([t, id, ty, e, a, detail]) => ({
+      t, id, e, a, ty: TY[ty][0], tc: TY[ty][1], detail: 'record       ' + id + '\n' + detail, open: s.open === id, openS: s.open === id ? 'true' : 'false', lab: s.open === id ? 'Hide' : 'Details',
+      toggle: () => this.setState({ open: s.open === id ? '' : id }) }));
+    const types = [['all','All'],['ai','AI outputs'],['hu','Human decisions'],['ag','Agent actions'],['ac','Access']].map(([k, l]) => ({ l, cls: s.ty === k ? 'on' : '', on: s.ty === k ? 'true' : 'false', pick: () => this.setState({ ty: k }) }));
+    return { types, rows, none: rows.length === 0, n: rows.length + ' records', q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      exp: () => this.setState({ toast: 'Export queued for 8 records (prototype: no file is created).' }), toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

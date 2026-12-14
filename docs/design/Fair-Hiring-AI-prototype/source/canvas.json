@@ -1,0 +1,580 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-05T16:50:00Z"
+},
+"title": "Fair Hiring AI",
+"launch": {
+"view": "canvas",
+"page": "start"
+},
+"pages": [
+{
+"id": "start",
+"name": "Start here"
+},
+{
+"id": "public",
+"name": "Public site"
+},
+{
+"id": "recruiter",
+"name": "Recruiter workspace"
+},
+{
+"id": "candidate",
+"name": "Candidate portal"
+},
+{
+"id": "system",
+"name": "Design system"
+}
+],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 2500,
+"title": "01 Landing page",
+"page": "public",
+"expand": "fill",
+"is_interactive": true
+},
+"SignIn.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 900,
+"title": "02 Sign in",
+"page": "public",
+"expand": "fill",
+"is_interactive": true
+},
+"Register.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1440,
+"h": 900,
+"title": "03 Registration",
+"page": "public",
+"expand": "fill",
+"is_interactive": true
+},
+"Onboarding.dc.html": {
+"x": 4560,
+"y": 0,
+"w": 1440,
+"h": 960,
+"title": "04 Organisation setup",
+"page": "public",
+"expand": "fill",
+"is_interactive": true
+},
+"Workspaces.dc.html": {
+"x": 6080,
+"y": 0,
+"w": 1440,
+"h": 900,
+"title": "05 Workspace selection",
+"page": "public",
+"expand": "fill",
+"is_interactive": true
+},
+"Overview.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1180,
+"title": "06 Hiring desk",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"IntelDesk.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1180,
+"title": "23 Intelligence desk",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"AgentRuns.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1440,
+"h": 1000,
+"title": "24 Agent runs & approvals",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Notifications.dc.html": {
+"x": 4560,
+"y": 0,
+"w": 1440,
+"h": 1000,
+"title": "25 Notifications & activity",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Analytics.dc.html": {
+"x": 6080,
+"y": 0,
+"w": 1440,
+"h": 1180,
+"title": "22 Recruitment analytics",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Jobs.dc.html": {
+"x": 0,
+"y": 1600,
+"w": 1440,
+"h": 1000,
+"title": "07 Jobs",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"JobEditor.dc.html": {
+"x": 1520,
+"y": 1600,
+"w": 1440,
+"h": 1180,
+"title": "08 Create / edit vacancy",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"JDEditor.dc.html": {
+"x": 3040,
+"y": 1600,
+"w": 1440,
+"h": 1100,
+"title": "09 Job description editor",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"JobDetail.dc.html": {
+"x": 4560,
+"y": 1600,
+"w": 1440,
+"h": 1100,
+"title": "10 Job workspace",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Candidates.dc.html": {
+"x": 0,
+"y": 3200,
+"w": 1440,
+"h": 1000,
+"title": "11 Candidates",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"CandidateProfile.dc.html": {
+"x": 1520,
+"y": 3200,
+"w": 1440,
+"h": 1100,
+"title": "12 Candidate profile",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"ResumeViewer.dc.html": {
+"x": 3040,
+"y": 3200,
+"w": 1440,
+"h": 1100,
+"title": "13 Resume viewer",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Extraction.dc.html": {
+"x": 4560,
+"y": 3200,
+"w": 1440,
+"h": 1100,
+"title": "14 Extraction review",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Evidence.dc.html": {
+"x": 6080,
+"y": 3200,
+"w": 1440,
+"h": 1100,
+"title": "15 Evidence workspace",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Search.dc.html": {
+"x": 7600,
+"y": 3200,
+"w": 1440,
+"h": 1100,
+"title": "16 Semantic search",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Pipeline.dc.html": {
+"x": 0,
+"y": 4800,
+"w": 1440,
+"h": 1000,
+"title": "17 Pipeline",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Scheduling.dc.html": {
+"x": 1520,
+"y": 4800,
+"w": 1440,
+"h": 1000,
+"title": "18 Interview scheduling",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Questions.dc.html": {
+"x": 3040,
+"y": 4800,
+"w": 1440,
+"h": 1100,
+"title": "19 Interview questions",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Scorecard.dc.html": {
+"x": 4560,
+"y": 4800,
+"w": 1440,
+"h": 1100,
+"title": "20 Scorecard & feedback",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Assessments.dc.html": {
+"x": 6080,
+"y": 4800,
+"w": 1440,
+"h": 1000,
+"title": "21 Assessments",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"OrgSettings.dc.html": {
+"x": 0,
+"y": 6400,
+"w": 1440,
+"h": 1000,
+"title": "26 Organisation settings",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Team.dc.html": {
+"x": 1520,
+"y": 6400,
+"w": 1440,
+"h": 1000,
+"title": "27 Team & permissions",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Audit.dc.html": {
+"x": 3040,
+"y": 6400,
+"w": 1440,
+"h": 1000,
+"title": "28 Audit & AI records",
+"page": "recruiter",
+"expand": "fill",
+"is_interactive": true
+},
+"Careers.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 2000,
+"title": "29 Careers",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"JobSearch.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1300,
+"title": "30 Job search",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"JobPost.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1440,
+"h": 1700,
+"title": "31 Job description",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"Apply.dc.html": {
+"x": 4560,
+"y": 0,
+"w": 1440,
+"h": 1700,
+"title": "32 Application form",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"ResumeUpload.dc.html": {
+"x": 0,
+"y": 2420,
+"w": 390,
+"h": 1000,
+"title": "33 Resume upload",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"CandDashboard.dc.html": {
+"x": 470,
+"y": 2420,
+"w": 390,
+"h": 1250,
+"title": "34 Candidate dashboard",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"Timeline.dc.html": {
+"x": 940,
+"y": 2420,
+"w": 390,
+"h": 1200,
+"title": "35 Status timeline",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"Assessment.dc.html": {
+"x": 1410,
+"y": 2420,
+"w": 390,
+"h": 1000,
+"title": "36 Assessment",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"Privacy.dc.html": {
+"x": 1880,
+"y": 2420,
+"w": 390,
+"h": 1550,
+"title": "37 Profile & privacy",
+"page": "candidate",
+"expand": "fill",
+"is_interactive": true
+},
+"DesignSystem.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 2200,
+"title": "Design system — Editorial Intelligence",
+"page": "system",
+"expand": "fill",
+"is_interactive": true
+},
+"Sidebar.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 224,
+"h": 980,
+"title": "Component · Recruiter sidebar",
+"page": "system",
+"is_interactive": true
+},
+"CandHeader.dc.html": {
+"x": 1824,
+"y": 0,
+"w": 1200,
+"h": 72,
+"title": "Component · Candidate header",
+"page": "system",
+"is_interactive": true
+},
+"Index.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1900,
+"title": "Screen directory",
+"page": "start",
+"expand": "fill",
+"is_interactive": true
+},
+"Handoff.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 3900,
+"title": "Design handoff",
+"page": "start",
+"expand": "fill"
+}
+},
+"order": [
+"Index.dc.html",
+"Handoff.dc.html",
+"Main.dc.html",
+"SignIn.dc.html",
+"Register.dc.html",
+"Onboarding.dc.html",
+"Workspaces.dc.html",
+"Overview.dc.html",
+"IntelDesk.dc.html",
+"AgentRuns.dc.html",
+"Notifications.dc.html",
+"Analytics.dc.html",
+"Jobs.dc.html",
+"JobEditor.dc.html",
+"JDEditor.dc.html",
+"JobDetail.dc.html",
+"Candidates.dc.html",
+"CandidateProfile.dc.html",
+"ResumeViewer.dc.html",
+"Extraction.dc.html",
+"Evidence.dc.html",
+"Search.dc.html",
+"Pipeline.dc.html",
+"Scheduling.dc.html",
+"Questions.dc.html",
+"Scorecard.dc.html",
+"Assessments.dc.html",
+"OrgSettings.dc.html",
+"Team.dc.html",
+"Audit.dc.html",
+"Careers.dc.html",
+"JobSearch.dc.html",
+"JobPost.dc.html",
+"Apply.dc.html",
+"ResumeUpload.dc.html",
+"CandDashboard.dc.html",
+"Timeline.dc.html",
+"Assessment.dc.html",
+"Privacy.dc.html",
+"DesignSystem.dc.html",
+"Sidebar.dc.html",
+"CandHeader.dc.html"
+],
+"notes": {
+"t_pub": {
+"x": 0,
+"y": -300,
+"text": "Public site — acquisition to first workspace",
+"kind": "title1",
+"maxW": 7520,
+"page": "public"
+},
+"t_desk": {
+"x": 0,
+"y": -300,
+"text": "Hiring desk & intelligence",
+"kind": "title1",
+"maxW": 7520,
+"page": "recruiter"
+},
+"t_jobs": {
+"x": 0,
+"y": 1300,
+"text": "Jobs",
+"kind": "title1",
+"maxW": 5960,
+"page": "recruiter"
+},
+"t_cand": {
+"x": 0,
+"y": 2900,
+"text": "Candidates & evidence — the signature workflow",
+"kind": "title1",
+"maxW": 9040,
+"page": "recruiter"
+},
+"t_flow": {
+"x": 0,
+"y": 4500,
+"text": "Pipeline, interviews & assessments",
+"kind": "title1",
+"maxW": 7520,
+"page": "recruiter"
+},
+"t_org": {
+"x": 0,
+"y": 6100,
+"text": "Organisation, permissions & audit",
+"kind": "title1",
+"maxW": 4480,
+"page": "recruiter"
+},
+"t_cdesk": {
+"x": 0,
+"y": -300,
+"text": "Candidate portal — desktop",
+"kind": "title1",
+"maxW": 6000,
+"page": "candidate"
+},
+"t_cmob": {
+"x": 0,
+"y": 2120,
+"text": "Candidate portal — mobile-first account",
+"kind": "title1",
+"maxW": 2270,
+"page": "candidate"
+},
+"t_sys": {
+"x": 0,
+"y": -300,
+"text": "Editorial Intelligence — tokens, components, shell",
+"kind": "title1",
+"maxW": 3024,
+"page": "system"
+},
+"t_start": {
+"x": 0,
+"y": -300,
+"text": "Start here — directory and handoff",
+"kind": "title1",
+"maxW": 2960,
+"page": "start"
+}
+},
+"designSystems": []
+}

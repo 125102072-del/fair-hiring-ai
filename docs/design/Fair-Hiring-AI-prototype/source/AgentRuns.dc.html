@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent runs and approvals — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="runs" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Insight</span><span>/</span><span style="color: var(--ink)">Agent runs</span></div><a class="btn" href="IntelDesk.dc.html" style="margin-left: auto">New task</a></div>
+    <div style="display: flex; flex-wrap: wrap; flex: 1; align-items: stretch">
+      <section aria-label="Run history" style="flex: 1 1 360px; max-width: 440px; border-right: 1px solid var(--line); display: flex; flex-direction: column">
+        <div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line)">
+          <h1 class="pg" style="font-size: 24px">Agent runs</h1>
+          <div class="seg" role="group" aria-label="Filter" style="align-self: flex-start"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.l }}</button></sc-for></div>
+        </div>
+        <sc-for list="{{ runs }}" as="r" hint-placeholder-count="6">
+          <button onClick="{{ r.pick }}" aria-current="{{ r.cur }}" style="{{ r.st }}">
+            <span style="display: flex; gap: 8px; align-items: center; width: 100%"><span class="mono muted" style="font-size: 12px">{{ r.id }}</span><span class="{{ r.tag }}">{{ r.status }}</span><span class="mono muted" style="font-size: 11.5px; margin-left: auto">{{ r.when }}</span></span>
+            <span style="font-size: 13px; line-height: 1.4; text-align: left">{{ r.task }}</span>
+          </button>
+        </sc-for>
+      </section>
+      <section aria-label="Run detail" style="flex: 2 1 520px; min-width: 0; padding: 20px 28px 40px; display: flex; flex-direction: column; gap: 16px">
+        <div><div class="eyebrow">{{ d.id }} · started by {{ d.by }} · {{ d.when }}</div><h2 class="serif" style="margin: 6px 0 0; font-size: 22px; font-weight: 500; line-height: 1.3">{{ d.task }}</h2></div>
+        <div class="panel"><div class="ph"><h3 class="h3">Steps</h3><span class="mono muted" style="font-size: 12px">{{ d.dur }}</span></div>
+          <ol style="list-style: none; margin: 0; padding: 4px 16px 8px">
+            <sc-for list="{{ d.steps }}" as="st" hint-placeholder-count="4"><li style="display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px"><span class="{{ st.g }}"></span><span>{{ st.t }} <span class="mono muted" style="font-size: 11.5px">{{ st.tool }}</span></span><span class="{{ st.tagCls }}">{{ st.kind }}</span></li></sc-for>
+          </ol></div>
+        <sc-if value="{{ d.hasProposal }}" hint-placeholder-val="{{ true }}">
+          <div class="panel" style="border-color: #E7C7B1">
+            <div class="ph" style="background: #FDF8F4"><h3 class="h3">Proposed change</h3><span class="tag t-copper">{{ d.scope }}</span></div>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Record</th><th>Before</th><th>After</th></tr></thead><tbody>
+              <sc-for list="{{ d.diff }}" as="x" hint-placeholder-count="3"><tr><td>{{ x.r }}</td><td class="muted">{{ x.b }}</td><td><span style="background: var(--forest-tint); padding: 0 3px">{{ x.a }}</span></td></tr></sc-for>
+            </tbody></table></div>
+            <div style="padding: 12px 16px; border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+              <sc-if value="{{ d.pending }}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 8px; flex-wrap: wrap; width: 100%"><label for="cm" style="position: absolute; left: -9999px">Comment</label><input id="cm" class="inp" placeholder="Optional comment for the audit record" style="flex: 1 1 240px"><button class="btn" onClick="{{ reject }}">Reject</button><button class="btn btn-pri" onClick="{{ approve }}">Approve…</button></span></sc-if>
+              <sc-if value="{{ d.decided }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px">{{ d.decision }}</span></sc-if>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ d.blocked }}" hint-placeholder-val="{{ false }}">
+          <div role="note" style="padding: 14px 16px; border: 1px solid #E7C0B8; background: var(--brick-tint); border-radius: 6px; font-size: 13px"><strong>Stopped by policy.</strong> The task asked to move 4 candidates to Interview. The Intelligence desk cannot change stages, so no proposal was created. The read-only findings are kept above for a recruiter to act on in the <a href="Pipeline.dc.html">pipeline</a>.</div>
+        </sc-if>
+        <sc-if value="{{ d.failed }}" hint-placeholder-val="{{ false }}">
+          <div role="note" style="padding: 14px 16px; border: 1px solid var(--line); background: var(--paper); border-radius: 6px; font-size: 13px; display: flex; gap: 10px; align-items: center"><span class="g g-err"></span><span style="flex: 1">Search timed out after 30 s. Nothing was changed. The same task succeeded on retry as R-0185.</span></div>
+        </sc-if>
+      </section>
+    </div>
+  </main>
+  <sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ close }}"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ar-h" onClick="{{ stop }}">
+      <div class="ph"><h2 id="ar-h" class="h2" style="font-size: 18px">Approve {{ d.id }}?</h2></div>
+      <div class="pb" style="font-size: 13px; display: flex; flex-direction: column; gap: 8px"><div>{{ d.confirm }}</div><div class="mono muted" style="font-size: 12px">Your name will be recorded as the approver.</div></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)"><button class="btn" onClick="{{ close }}">Cancel</button><button class="btn btn-pri" onClick="{{ doApprove }}">Approve</button></div>
+    </div></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 'R-0190', filter: 'all', dec: {}, dlg: false }; }
+  renderVals() {
+    const s = this.state;
+    const RD = 'tag', DR = 'tag t-forest', CH = 'tag t-copper';
+    const RUNS = {
+      'R-0193': { task: 'Find candidates with documented React and Node.js experience for the Full Stack Engineer vacancy and prepare interview questions for review.', by: 'Maya Lindqvist', when: 'Today 10:58', status: 'Awaiting approval', dur: '7.6 s · 5 steps',
+        steps: [['Retrieve job requirements','jobs.get_requirements','Read-only',RD],['Search candidate evidence','evidence.search','Read-only',RD],['Retrieve passages','evidence.get_passages','Read-only',RD],['Draft interview questions','questions.draft','Draft',DR],['Save to interview plans','interview_plans.save','Changes data',CH]],
+        scope: 'Writes 3 records', diff: [['Sara Okonjo-Reid · plan','2 questions','5 questions (3 drafts added)'],['Rahul Menon · plan','No plan','3 draft questions'],['Aisling Fitzgerald · plan','3 questions','6 questions (3 drafts added)']],
+        confirm: 'Saves 9 draft questions to three interview plans. No stage changes; no candidate is contacted.' },
+      'R-0190': { task: 'Draft an interview invitation for Aisling Fitzgerald for the J-104 panel, offering Thursday or Friday.', by: 'Oisín Kelly', when: 'Yesterday 16:20', status: 'Awaiting approval', dur: '3.1 s · 3 steps',
+        steps: [['Read interviewer availability','calendar.free_busy','Read-only',RD],['Draft invitation email','messages.draft','Draft',DR],['Send email to candidate','messages.send','Sends externally',CH]],
+        scope: 'Sends 1 email', diff: [['To','—','aisling.fitzgerald@example.com'],['Subject','—','Your panel interview with Northstar'],['Body','—','Hi Aisling, thank you for your time on 2 December. We’d like to invite you to a 90-minute panel…']],
+        confirm: 'Sends one email to Aisling Fitzgerald from careers@northstar.example. This cannot be unsent.' },
+      'R-0188': { task: 'Summarise interview feedback for J-098 and list open questions for the debrief.', by: 'Maya Lindqvist', when: '3 Dec', status: 'Completed', dur: '5.4 s · 2 steps', steps: [['Read scorecards','scorecards.list','Read-only',RD],['Draft summary','summaries.draft','Draft',DR]], ro: true },
+      'R-0185': { task: 'Which J-111 applicants document production ML deployment?', by: 'Priya Raman', when: '2 Dec', status: 'Completed', dur: '4.0 s · 2 steps', steps: [['Search candidate evidence','evidence.search','Read-only',RD],['Retrieve passages','evidence.get_passages','Read-only',RD]], ro: true },
+      'R-0181': { task: 'Move everyone with React evidence on J-104 to Interview.', by: 'Oisín Kelly', when: '1 Dec', status: 'Blocked by policy', dur: '1.2 s · 1 step', steps: [['Search candidate evidence','evidence.search','Read-only',RD]], blocked: true },
+      'R-0179': { task: 'Which J-111 applicants document production ML deployment?', by: 'Priya Raman', when: '2 Dec', status: 'Failed', dur: '30 s · 1 step', steps: [['Search candidate evidence','evidence.search','Read-only',RD]], failed: true }
+    };
+    const tagFor = (st) => st === 'Awaiting approval' ? 'tag t-copper' : st === 'Completed' ? 'tag t-forest' : st === 'Blocked by policy' ? 'tag t-brick' : st === 'Failed' ? 'tag t-brick' : 'tag t-ink';
+    const statusOf = (id) => s.dec[id] || RUNS[id].status;
+    const runs = Object.keys(RUNS).filter(id => { const st = statusOf(id); return s.filter === 'all' || (s.filter === 'wait' && st === 'Awaiting approval') || (s.filter === 'done' && /Completed|Approved|Rejected/.test(st)) || (s.filter === 'block' && /Blocked|Failed/.test(st)); })
+      .map(id => { const r = RUNS[id], on = id === s.sel, st = statusOf(id);
+        return { id, task: r.task, when: r.when, status: st, tag: tagFor(st), cur: on ? 'true' : 'false', pick: () => this.setState({ sel: id }),
+          st: 'display:flex;flex-direction:column;gap:6px;width:100%;padding:12px 16px;border:0;border-bottom:1px solid #E4E1D7;background:' + (on ? '#FFFFFF' : 'transparent') + ';box-shadow:' + (on ? 'inset 2px 0 0 #B46D45' : 'none') + ';cursor:pointer;font:inherit;color:#192C29;text-align:left' }; });
+    const R = RUNS[s.sel], st = statusOf(s.sel);
+    const d = { id: s.sel, ...R, steps: R.steps.map(([t, tool, kind, tagCls]) => ({ t, tool, kind, tagCls, g: kind === 'Read-only' ? 'g g-found' : kind === 'Draft' ? 'g g-found' : 'g g-clar' })),
+      diff: (R.diff || []).map(([r, b, a]) => ({ r, b, a })), hasProposal: !!R.diff, pending: st === 'Awaiting approval', decided: st !== 'Awaiting approval' && !!R.diff,
+      decision: st === 'Approved' ? 'Approved by you just now. Logged as AIR-2026-12-05-0140.' : 'Rejected by you. Nothing was changed.', blocked: !!R.blocked, failed: !!R.failed };
+    const filters = [['all','All'],['wait','Awaiting'],['done','Completed'],['block','Blocked / failed']].map(([k, l]) => ({ l, cls: s.filter === k ? 'on' : '', on: s.filter === k ? 'true' : 'false', pick: () => this.setState({ filter: k }) }));
+    return { runs, d, filters, dlg: s.dlg, approve: () => this.setState({ dlg: true }), close: () => this.setState({ dlg: false }), stop: (e) => e.stopPropagation(),
+      doApprove: () => this.setState({ dlg: false, dec: { ...s.dec, [s.sel]: 'Approved' } }), reject: () => this.setState({ dec: { ...s.dec, [s.sel]: 'Rejected' } }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design handoff — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh" style="min-height: 100vh; font-size: 14.5px">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-direction: column; gap: 44px">
+    <header style="border-bottom: 1px solid var(--ink); padding-bottom: 20px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: end">
+      <div><div class="eyebrow" style="font-size: 12px">Fair Hiring AI · handoff v1.1 · for Next.js + Tailwind + customised shadcn/ui</div><h1 class="serif" style="margin: 4px 0 0; font-size: 42px; font-weight: 500; letter-spacing: -.02em; line-height: 1">Design handoff</h1></div>
+      <p style="margin: 0; max-width: 440px; color: var(--ink-2); line-height: 1.55">The same values ship as <span class="mono" style="font-size: 13px">fh.css</span> and <span class="mono" style="font-size: 13px">HANDOFF.md</span> in the source download. Synthetic data; simulated AI; no compliance or residency claims.</p>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="h2">1 · Fonts</h2>
+      <div style="display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr))">
+        <div class="panel pb"><div class="eyebrow" style="font-size: 12px">Newsreader · 400 500 600 · opsz 6–72</div><div class="serif" style="font-size: 34px; line-height: 1.1; margin-top: 8px">Evidence, not verdicts.</div><div class="muted" style="font-size: 13px; margin-top: 6px">Titles, ledes, summaries, resume text. Fallback Georgia.</div></div>
+        <div class="panel pb"><div class="eyebrow" style="font-size: 12px">Instrument Sans · 400 500 600</div><div style="font-size: 22px; font-weight: 500; margin-top: 8px">Move to Screening requires a reason.</div><div class="muted" style="font-size: 13px; margin-top: 6px">All interface text. Fallback system-ui.</div></div>
+        <div class="panel pb"><div class="eyebrow" style="font-size: 12px">JetBrains Mono · 400 500</div><div class="mono" style="font-size: 18px; margin-top: 8px">A-7730 · p.1 ¶7 · 14:02</div><div class="muted" style="font-size: 13px; margin-top: 6px">IDs, references, eyebrows, tool calls. Fallback ui-monospace.</div></div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="h2">2 · Colour tokens</h2>
+      <div class="panel tbl-wrap"><table class="tbl" style="font-size: 14px"><thead><tr><th></th><th>Token</th><th>Hex</th><th>Use</th><th>Contrast</th></tr></thead><tbody>
+        <sc-for list="{{ colors }}" as="c" hint-placeholder-count="10"><tr><td style="width: 44px"><span style="display: block; width: 28px; height: 28px; border-radius: 4px; background: {{ c.hex }}; box-shadow: inset 0 0 0 1px rgba(25,44,41,.15)"></span></td><td class="mono" style="font-size: 13px">{{ c.t }}</td><td class="mono" style="font-size: 13px">{{ c.hex }}</td><td>{{ c.use }}</td><td class="muted" style="font-size: 13px">{{ c.cr }}</td></tr></sc-for>
+      </tbody></table></div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="h2">3 · Type scale</h2>
+      <div class="panel">
+        <sc-for list="{{ type }}" as="t" hint-placeholder-count="10">
+          <div style="display: grid; grid-template-columns: minmax(160px, 220px) 1fr minmax(180px, 260px); gap: 16px; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--line)">
+            <span style="font-weight: 600; font-size: 13.5px">{{ t.n }}</span><span style="{{ t.st }}">{{ t.s }}</span><span class="mono muted" style="font-size: 12.5px">{{ t.spec }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr))">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">4 · Spacing</h2>
+        <div class="panel pb" style="display: flex; gap: 14px; align-items: end; flex-wrap: wrap">
+          <sc-for list="{{ space }}" as="sp" hint-placeholder-count="9"><div style="display: flex; flex-direction: column; gap: 6px; align-items: center"><span style="width: {{ sp.px }}; height: {{ sp.px }}; background: var(--forest-tint); border: 1px solid #BFD6CB"></span><span class="mono" style="font-size: 12px">{{ sp.v }}</span></div></sc-for>
+        </div>
+        <div class="muted" style="font-size: 13.5px">4-px base. Content padding 24 × 28 (desktop), 20 × 16 (≤860px). Section gap 20. Panel header 12 × 16, body 16.</div>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">5 · Radius &amp; elevation</h2>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap">
+          <div style="width: 130px; height: 72px; border: 1px solid var(--line-2); border-radius: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper)" class="mono"><span>r1 · 2px</span><span class="muted" style="font-size: 12px">tags</span></div>
+          <div style="width: 130px; height: 72px; border: 1px solid var(--line-2); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper)" class="mono"><span>r2 · 4px</span><span class="muted" style="font-size: 12px">controls</span></div>
+          <div style="width: 130px; height: 72px; border: 1px solid var(--line-2); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper)" class="mono"><span>r3 · 6px</span><span class="muted" style="font-size: 12px">panels</span></div>
+          <div style="width: 130px; height: 72px; border-radius: 6px; box-shadow: var(--e2); display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--paper)" class="mono"><span>e2</span><span class="muted" style="font-size: 12px">floating only</span></div>
+        </div>
+        <div class="muted" style="font-size: 13.5px">Candidate cards use 8px. Everything that doesn’t float is flat, separated by 1-px rules.</div>
+      </section>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="h2">6 · Component dimensions</h2>
+      <div class="panel tbl-wrap"><table class="tbl" style="font-size: 14px"><thead><tr><th>Component</th><th>Specification</th></tr></thead><tbody>
+        <sc-for list="{{ dims }}" as="d" hint-placeholder-count="12"><tr><td style="font-weight: 600; width: 260px">{{ d.c }}</td><td>{{ d.s }}</td></tr></sc-for>
+      </tbody></table></div>
+    </section>
+
+    <div style="display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); align-items: start">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">7 · Breakpoints</h2>
+        <div class="panel tbl-wrap"><table class="tbl" style="font-size: 14px"><tbody>
+          <sc-for list="{{ bps }}" as="b" hint-placeholder-count="7"><tr><td class="mono" style="font-size: 13px; width: 120px">{{ b.r }}</td><td>{{ b.d }}</td></tr></sc-for>
+        </tbody></table></div>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">8 · Icons</h2>
+        <div class="panel pb" style="display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; gap: 18px; color: var(--ink)">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="search"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg>
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="lock"><rect x="3" y="7" width="10" height="7" rx="1"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" role="img" aria-label="upload"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v4h16v-4"></path></svg>
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="check"><path d="m3 8 3 3 7-7"></path></svg>
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="person"><circle cx="8" cy="5" r="3"></circle><path d="M2 15c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path></svg>
+          </div>
+          <p style="margin: 0; line-height: 1.55">The prototype draws a few inline 1.5-px stroke icons. In production use <strong>Lucide</strong> (<span class="mono" style="font-size: 13px">lucide-react</span>), stroke 1.5, 14–16px in the recruiter app and 18px on candidate pages. No emoji, sparkles or robot imagery. Navigation is text-first by design.</p>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); align-items: start">
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">9 · Navigation structure</h2>
+        <div class="panel pb" style="display: flex; flex-direction: column; gap: 14px; line-height: 1.55">
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><div><div class="eyebrow" style="font-size: 12px">{{ n.g }}</div><div>{{ n.i }}</div></div></sc-for>
+        </div>
+      </section>
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">10 · Component inventory</h2>
+        <div class="panel tbl-wrap"><table class="tbl" style="font-size: 13.5px"><thead><tr><th>Component</th><th>Prototype</th><th>shadcn/ui base</th></tr></thead><tbody>
+          <sc-for list="{{ inv }}" as="i" hint-placeholder-count="12"><tr><td style="font-weight: 500">{{ i.c }}</td><td class="mono" style="font-size: 12.5px">{{ i.p }}</td><td class="muted">{{ i.b }}</td></tr></sc-for>
+        </tbody></table></div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const colors = [['--ink','#192C29','Primary text, primary button','13.5:1 on parchment'],['--ink-2','#34443F','Secondary body text','9.5:1'],['--stone','#5C6863','Muted text','5.4:1 · 5.0:1 on parchment 2'],['--stone-2','#8E9893','Non-text only: outlines, inactive dots','—'],
+      ['--line','#E4E1D7','Rules, panel borders','—'],['--line-2','#D2CEC1','Input borders','—'],['--parch','#F7F6F1','App background','—'],['--parch-2','#EFEDE4','Navigation, selection','—'],['--paper','#FFFFFF','Surfaces','—'],
+      ['--forest','#245C4B','Evidence found, confirm, links','7.8:1 on white'],['--forest-tint','#E2EDE7','Evidence highlight','text #1C4A3C 8.4:1'],['--copper','#B46D45','Decision point, focus, “changes data”','4.0:1 — non-text / ≥24px'],
+      ['--copper-ink','#8E512E','Copper-coloured text','6.2:1 on white'],['--copper-tint','#F5E6DA','Active passage, proposals','copper-ink 5.1:1'],['--brick','#9E3A2C','Errors only','6.8:1 on white'],['--brick-tint','#F6E3DF','Error panels','—']]
+      .map(([t, hex, use, cr]) => ({ t, hex, use, cr }));
+    const type = [['Display','Help 4,000 businesses get paid.','font-family:var(--serif);font-size:44px;font-weight:500;line-height:1.02;letter-spacing:-.02em','Newsreader 500 · clamp(40–60) / 1.02'],
+      ['Page title','Candidates','font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.15','Newsreader 500 · 28 / 1.15'],
+      ['Section title','Requirements','font-family:var(--serif);font-size:20px;font-weight:500','Newsreader 500 · 20 / 1.25'],
+      ['Lede','12 applications are waiting for review.','font-family:var(--serif);font-size:19px;line-height:1.5;color:#34443F','Newsreader 400 · 18–19 / 1.5'],
+      ['Document','Led the rebuild of the merchant dashboard.','font-family:var(--serif);font-size:13.5px;line-height:1.6','Newsreader 400 · 13.5 / 1.6, zoomable'],
+      ['Body · recruiter','Evidence found on page 1.','font-size:14px','Instrument Sans 400 · 14 / 1.45'],
+      ['Body · candidate','A recruiter will read your application.','font-size:16px;line-height:1.6','Instrument Sans 400 · 15–16 / 1.6'],
+      ['Label','Reason (required)','font-size:13px;font-weight:600','Instrument Sans 600 · 13'],
+      ['Metadata','A-7730 · p.1 ¶7','font-family:var(--mono);font-size:12px','JetBrains Mono 400 · 12 (min 11.5)'],
+      ['Eyebrow / th','APPROVED REQUIREMENTS','font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#5C6863','JetBrains Mono 500 · 12 · +0.06em'],
+      ['Numeral','176','font-family:var(--serif);font-size:24px;font-weight:500','Newsreader 500 · 24, tabular']]
+      .map(([n, s, st, spec]) => ({ n, s, st, spec }));
+    const space = [4,8,12,16,20,24,32,48,64].map(v => ({ v, px: v + 'px' }));
+    const dims = [['Button','32px high · 0 12px · 13.5px/500 · sm 28 · lg 40 · candidate 44–52 (touch)'],['Input / select','34px high · 0 10px · candidate 44 · textarea min 88'],['Tag','22px high · 0 6px · 12.5px/500 · r1'],['AI label','dashed copper 1px · mono 11.5px uppercase'],['Status glyph','8 × 8 · square (found) · diamond (clarify) · hollow square (not evidenced) · circle (error)'],
+      ['Avatar','26px · large 44–56px · initials only, never photos'],['Sidebar','224px · item padding 6 × 8 · active: white fill + 6px copper square'],['Top bar','min 52px · breadcrumb mono 12.5px'],['Table','cell 10 × 12 (≈44px row) · header 8 × 12 mono'],['Tabs','2px underline · 20px gap'],
+      ['Dialog / drawer / toast','dialog ≤480 · drawer 460 full height · toast ≤420, bottom-right 20'],['Command palette','560px · list max 360'],['Evidence workspace','left 250–290 · centre min 440, page ≤620 · right 340–400'],['Focus ring','2px copper, 2px offset']]
+      .map(([c, s]) => ({ c, s }));
+    const bps = [['≥ 1440','Reference desktop; all panels side by side'],['1280–1439','Desktop; evidence workspace keeps three panels'],['1024–1279','Laptop; right panel wraps below the document under ≈1260px; tables scroll in their panel'],['861–1023','Two-column layouts stack'],['≤ 860','Sidebar stacks above content; padding 16px'],['≤ 600','Candidate portal single column; auto-fit grids'],['390','Mobile reference for candidate account screens']]
+      .map(([r, d]) => ({ r, d }));
+    const nav = [['Public','Landing → Sign in / Register → Organisation setup → Workspace selection → Hiring desk'],['Sidebar · Desk','Hiring desk · Intelligence desk · Notifications'],['Sidebar · Hiring','Jobs · Candidates · Pipeline · Interviews · Assessments'],['Sidebar · Insight / Organisation','Analytics · Agent runs · Settings · Team & roles · Audit & AI records'],
+      ['Contextual (via links and ⌘K)','Vacancy editor · Description editor · Job workspace · Candidate tabs (Profile · Resume · Extraction · Evidence) · Semantic search · Questions · Scorecard'],['Candidate header','Life at Northstar · Open roles · How we hire · Your applications → Apply · Resume · Timeline · Assessment · Privacy']]
+      .map(([g, i]) => ({ g, i }));
+    const inv = [['App shell','.shell .side-wrap .main .top','—'],['Sidebar + ⌘K palette','Sidebar.dc.html','Command, Dialog'],['Candidate header','CandHeader.dc.html','NavigationMenu'],['Buttons','.btn .btn-pri/-forest/-ghost/-danger','Button'],['Form fields','.inp .lbl .hint .errtx .chk','Input, Select, Form'],['Segmented control','.seg','ToggleGroup'],['Tabs','.tabs .tab','Tabs'],['Panel','.panel .ph .pb','Card (flat)'],
+      ['Data table','.tbl .tbl-wrap','Table'],['Tag / status glyph','.tag .t-* .g-*','Badge'],['AI label','.ai','Badge (custom)'],['Evidence highlight','.ev .ev-on','custom'],['Document viewer','.doc + page nav, zoom, find','custom'],['Agent step & approval','IntelDesk, AgentRuns','custom + Table'],['Dialog / drawer','.ovl .dlg','Dialog, Sheet'],['Dropdown','.menu','DropdownMenu'],['Toast','.toast','Sonner'],['Loading / empty / error','.skel .empty, brick alert','Skeleton'],['Bars','.bar','Progress'],['Avatar','.av','Avatar']]
+      .map(([c, p, b]) => ({ c, p, b }));
+    return { colors, type, space, dims, bps, nav, inv };
+  }
+}
+</script>
+</body>
+</html>

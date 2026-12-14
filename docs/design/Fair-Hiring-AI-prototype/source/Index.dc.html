@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screen directory — Fair Hiring AI prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh" style="min-height: 100vh; font-size: 15px">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 72px; display: flex; flex-direction: column; gap: 36px">
+    <header style="display: flex; flex-wrap: wrap; gap: 24px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 20px">
+      <div style="display: flex; gap: 16px; align-items: center">
+        <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#192C29"></rect><path d="M6 8h12M6 12h7M6 16h9" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.2" fill="#C98257"></circle></svg>
+        <div><div class="eyebrow" style="font-size: 12px">Fair Hiring AI · interactive prototype · synthetic data</div><h1 class="serif" style="margin: 4px 0 0; font-size: 42px; font-weight: 500; letter-spacing: -.02em; line-height: 1">Screen directory</h1></div>
+      </div>
+      <p style="margin: 0; max-width: 460px; color: var(--ink-2); font-size: 14.5px; line-height: 1.55">Every screen, grouped by where it lives. In Play, each link opens that screen. All AI behaviour is simulated; nothing connects to a real service.</p>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="h2">Start with these journeys</h2>
+      <div style="display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr))">
+        <sc-for list="{{ journeys }}" as="j" hint-placeholder-count="4">
+          <div class="panel" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+            <div style="font-weight: 600">{{ j.t }}</div>
+            <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+              <sc-for list="{{ j.steps }}" as="s" hint-placeholder-count="4"><li style="display: flex; gap: 6px; align-items: center"><a href="{{ s.href }}" class="btn btn-sm">{{ s.l }}</a><span class="muted" aria-hidden="true" style="{{ s.arrow }}">→</span></li></sc-for>
+            </ol>
+            <div class="muted" style="font-size: 13.5px">{{ j.d }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); align-items: start">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+        <section>
+          <h2 class="eyebrow" style="font-size: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); margin: 0">{{ g.t }}</h2>
+          <ol style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{ g.items }}" as="i" hint-placeholder-count="5">
+              <li><a href="{{ i.href }}" style="display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+                <span class="mono" style="font-size: 12.5px; color: var(--copper-ink); padding-top: 2px">{{ i.n }}</span>
+                <span><span style="font-weight: 600">{{ i.t }}</span><br><span class="muted" style="font-size: 13.5px">{{ i.d }}</span></span>
+              </a></li>
+            </sc-for>
+          </ol>
+        </section>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const J = [
+      ['Review a candidate against evidence', [['Hiring desk','Overview'],['Evidence workspace','Evidence'],['Interview questions','Questions'],['Schedule','Scheduling']], 'Click a requirement to highlight its passage; confirm, correct or disagree; record the review.'],
+      ['Run an agent task with approval', [['Intelligence desk','IntelDesk'],['Agent runs','AgentRuns'],['Audit records','Audit']], 'Watch tool calls, recover from a simulated timeout, then approve or cancel the change.'],
+      ['Open and fill a vacancy', [['Jobs','Jobs'],['Edit vacancy','JobEditor'],['Description','JDEditor'],['Job workspace','JobDetail'],['Pipeline','Pipeline']], 'Requirements are approved by the hiring manager before evidence is matched.'],
+      ['Apply as a candidate', [['Careers','Careers'],['Role','JobPost'],['Apply','Apply'],['Resume','ResumeUpload'],['Your applications','CandDashboard'],['Timeline','Timeline']], 'Mobile-first. Shows what was read from the resume and offers review without AI.']
+    ];
+    const journeys = J.map(([t, st, d]) => ({ t, d, steps: st.map(([l, f], i) => ({ l, href: f + '.dc.html', arrow: i === st.length - 1 ? 'display:none' : '' })) }));
+    const G = [
+      ['Public site', [['01','Landing page','Main','Product story and evidence demo'],['02','Sign in','SignIn','SSO or email, with validation'],['03','Registration','Register','Account and password rules'],['04','Organisation setup','Onboarding','Four steps: org, stages, AI, team'],['05','Workspace selection','Workspaces','Choose Northstar to enter the app']]],
+      ['Recruiter · desk', [['06','Hiring desk','Overview','Reviews, interviews, feedback, processing'],['23','Intelligence desk','IntelDesk','Agent tasks with tool calls and approvals'],['24','Agent runs & approvals','AgentRuns','History, diffs, blocked and failed runs'],['25','Notifications','Notifications','Mentions, approvals, system events'],['22','Analytics','Analytics','Time in stage, sources, AI review rate']]],
+      ['Recruiter · jobs', [['07','Jobs','Jobs','Directory with filters and actions'],['08','Create / edit vacancy','JobEditor','Requirements builder with wording checks'],['09','Job description editor','JDEditor','Writing assistant with accept/dismiss'],['10','Job workspace','JobDetail','Approved requirements, applications, activity'],['17','Pipeline','Pipeline','Board and list; people move candidates']]],
+      ['Recruiter · candidates', [['11','Candidates','Candidates','Searchable directory, bulk actions'],['12','Candidate profile','CandidateProfile','Timeline, skills, documents, notes'],['13','Resume viewer','ResumeViewer','Original document with find-in-page'],['14','Extraction review','Extraction','Accept, edit or reject extracted fields'],['15','Evidence workspace','Evidence','Signature three-panel review'],['16','Semantic search','Search','Plain-language search with passages']]],
+      ['Recruiter · interviews & admin', [['18','Interview scheduling','Scheduling','Week view and shared availability'],['19','Interview questions','Questions','Drafts with guardrails and approval'],['20','Scorecard','Scorecard','Independent scoring, then panel view'],['21','Assessments','Assessments','Assignments and rubric library'],['26','Organisation settings','OrgSettings','AI features and retention'],['27','Team & roles','Team','Members and permission matrix'],['28','Audit & AI records','Audit','Every AI output and human decision']]],
+      ['Candidate portal', [['29','Careers','Careers','Company, roles, how we hire, AI notice'],['30','Job search','JobSearch','Search and filter roles'],['31','Job description','JobPost','Salary, stages, requirements'],['32','Application form','Apply','Validation and review preference'],['33','Resume upload','ResumeUpload','Upload, scan error, “what we read”'],['34','Candidate dashboard','CandDashboard','To-dos, progress, messages'],['35','Status timeline','Timeline','Automated vs person steps; withdraw'],['36','Assessment','Assessment','Choose format, timer, adjustments'],['37','Profile & privacy','Privacy','Choices, data held, deletion']]],
+      ['Reference', [['DS','Design system','DesignSystem','Tokens and live components'],['HO','Handoff spec','Handoff','Fonts, scales, dimensions, breakpoints'],['C1','Recruiter sidebar','Sidebar','Shared navigation with ⌘K palette'],['C2','Candidate header','CandHeader','Shared careers header']]]
+    ];
+    const groups = G.map(([t, items]) => ({ t, items: items.map(([n, tt, f, d]) => ({ n, t: tt, d, href: f + '.dc.html' })) }));
+    return { journeys, groups };
+  }
+}
+</script>
+</body>
+</html>

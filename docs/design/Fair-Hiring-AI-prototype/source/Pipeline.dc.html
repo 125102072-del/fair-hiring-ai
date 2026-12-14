@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipeline — Full Stack Software Engineer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="pipeline" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><span>Hiring</span><span>/</span><span style="color: var(--ink)">Pipeline</span></div>
+      <select class="inp" aria-label="Vacancy" style="width: 280px; height: 30px; margin-left: 12px"><option>J-104 · Full Stack Software Engineer</option><option>J-098 · Senior Backend Engineer</option><option>J-115 · DevOps Engineer</option></select>
+      <div style="margin-left: auto; display: flex; gap: 10px; align-items: center">
+        <span class="muted" style="font-size: 13px; display: flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5" r="3"></circle><path d="M2 15c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"></path></svg>Stages are changed by people only</span>
+        <div class="seg" role="group" aria-label="View"><button class="{{ boardCls }}" onClick="{{ toBoard }}" aria-pressed="{{ isBoardS }}">Board</button><button class="{{ listCls }}" onClick="{{ toList }}" aria-pressed="{{ isListS }}">List</button></div>
+      </div>
+    </div>
+    <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 12px; padding: 20px 24px; overflow-x: auto; align-items: flex-start; flex: 1">
+        <sc-for list="{{ cols }}" as="c" hint-placeholder-count="6">
+          <section aria-label="{{ c.t }}" style="flex: 0 0 236px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px 6px; border-bottom: 2px solid {{ c.rule }}"><h2 class="h3">{{ c.t }}</h2><span class="mono muted tnum" style="font-size: 12px">{{ c.n }}</span></div>
+            <sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="3">
+              <div class="panel" style="padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; position: relative">
+                <div style="display: flex; justify-content: space-between; gap: 6px"><a href="CandidateProfile.dc.html" style="font-weight: 600; color: var(--ink); text-decoration: none; font-size: 13px">{{ k.n }}</a><button class="btn btn-sm btn-ghost" style="height: 22px; padding: 0 6px" onClick="{{ k.menu }}" aria-label="{{ k.aria }}" aria-expanded="{{ k.openS }}">Move</button></div>
+                <div class="muted" style="font-size: 12.5px">{{ k.cur }}</div>
+                <div style="display: flex; gap: 10px; font-size: 12px" class="tnum"><span style="display: inline-flex; gap: 4px; align-items: center"><span class="g g-found"></span>{{ k.f }}</span><span style="display: inline-flex; gap: 4px; align-items: center"><span class="g g-clar"></span>{{ k.c }}</span><span style="display: inline-flex; gap: 4px; align-items: center"><span class="g g-miss"></span>{{ k.m }}</span><span class="mono muted" style="margin-left: auto">{{ k.days }}</span></div>
+                <sc-if value="{{ k.open }}" hint-placeholder-val="{{ false }}">
+                  <div class="menu" style="top: 34px; right: 8px" role="menu"><sc-for list="{{ k.targets }}" as="t" hint-placeholder-count="4"><button role="menuitem" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div>
+                </sc-if>
+              </div>
+            </sc-for>
+            <sc-if value="{{ c.more }}" hint-placeholder-val="{{ false }}"><a href="Candidates.dc.html" class="mono" style="font-size: 12px; padding: 4px 2px">+ {{ c.more }} more</a></sc-if>
+            <sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}"><div class="empty" style="padding: 16px; font-size: 13px">No one here yet</div></sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+      <div class="content"><div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Candidate</th><th>Stage</th><th>Days in stage</th><th>Evidence</th><th></th></tr></thead><tbody>
+        <sc-for list="{{ all }}" as="k" hint-placeholder-count="10"><tr><td><a href="CandidateProfile.dc.html" style="font-weight: 600; color: var(--ink); text-decoration: none">{{ k.n }}</a><div class="muted" style="font-size: 13px">{{ k.cur }}</div></td><td><span class="tag">{{ k.s }}</span></td><td class="mono tnum muted">{{ k.days }}</td><td class="tnum" style="font-size: 13px">{{ k.f }} found · {{ k.c }} clarify · {{ k.m }} not evidenced</td><td style="text-align: right"><button class="btn btn-sm" onClick="{{ k.menu }}">Move…</button></td></tr></sc-for>
+      </tbody></table></div></div>
+    </sc-if>
+  </main>
+  <sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ close }}"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pm-h" onClick="{{ stop }}">
+      <div class="ph"><h2 id="pm-h" class="h2" style="font-size: 18px">Move {{ dName }} to {{ dTo }}?</h2></div>
+      <div class="pb" style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13.5px" class="muted">From {{ dFrom }}. Evidence on file: {{ dEv }}.</div>
+        <div><label class="lbl" for="pr">Reason (required)</label><textarea id="pr" class="{{ rCls }}" value="{{ reason }}" onInput="{{ onReason }}" placeholder="Visible to the hiring team and in the audit log"></textarea><sc-if value="{{ rErr }}" hint-placeholder-val="{{ false }}"><div class="errtx">Add a reason so the decision can be understood later.</div></sc-if></div>
+        <sc-if value="{{ notProg }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13.5px; padding: 10px; background: var(--copper-tint); border-radius: 4px">A person must write the candidate update. Fair Hiring AI never sends automated rejections.</div></sc-if>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)"><button class="btn" onClick="{{ close }}">Cancel</button><button class="btn btn-pri" onClick="{{ confirm }}">Move candidate</button></div>
+    </div></div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ undo }}">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { view: 'board', menu: '', dlg: null, reason: '', tried: false, toast: '', last: null, cards: [
+    ['Niamh O’Connor','Graduate Engineer, Brightwave','Applied',4,2,2,'0 d'],['Fionn Walsh','Contract Developer','Applied',5,2,1,'11 d'],['Daniel Kowalczyk','Engineer, Fernhill','Applied',3,2,3,'6 d'],
+    ['Sara Okonjo-Reid','Senior Engineer, Ledgerline','Screening',6,1,1,'2 d'],['Rahul Menon','Software Engineer, Tessellate','Screening',5,1,2,'0 d'],['Yusuf Kaya','Engineer, Driftwood','Screening',6,0,2,'4 d'],
+    ['Tom Gallagher','Frontend Lead, Quayside','Assessment',6,0,2,'5 d'],['Mei Tanaka','Engineer, Orla Health','Assessment',5,1,2,'3 d'],
+    ['Aisling Fitzgerald','Staff Engineer, Kinfolk Apps','Interview',7,1,0,'1 d'],['Ben Hughes','Senior Engineer, Lantern','Interview',6,2,0,'7 d'],
+    ['Joanna Nowak','Engineer, Tidewell','Offer',7,0,1,'2 d']
+  ].map(([n,cur,s,f,c,m,days]) => ({ n, cur, s, s0: s, f, c, m, days })) }; }
+  renderVals() {
+    const s = this.state;
+    const ST = [['Applied',17,'#C9DDD3'],['Screening',9,'#8FB5A4'],['Assessment',5,'#5B8C78'],['Interview',5,'#2F6A57'],['Offer',2,'#192C29'],['Hired',0,'#192C29']];
+    const NEXT = ['Applied','Screening','Assessment','Interview','Offer','Hired','Not progressing'];
+    const mk = (k) => ({ ...k, aria: 'Move ' + k.n, openS: s.menu === k.n ? 'true' : 'false', open: s.menu === k.n,
+      menu: () => this.setState({ menu: s.menu === k.n ? '' : k.n }),
+      targets: NEXT.filter(t => t !== k.s).map(t => ({ l: t, go: () => this.setState({ menu: '', dlg: { n: k.n, to: t }, reason: '', tried: false }) })) });
+    const cols = ST.map(([t, total, rule]) => { const cards = s.cards.filter(k => k.s === t).map(mk);
+      const n = total + cards.length - s.cards.filter(k => k.s0 === t).length;
+      return { t, rule, n, cards, more: Math.max(0, n - cards.length), empty: n === 0 }; });
+    const d = s.dlg, dk = d ? s.cards.find(k => k.n === d.n) : null;
+    return { isBoard: s.view === 'board', isList: s.view === 'list', isBoardS: s.view === 'board' ? 'true' : 'false', isListS: s.view === 'list' ? 'true' : 'false',
+      boardCls: s.view === 'board' ? 'on' : '', listCls: s.view === 'list' ? 'on' : '', toBoard: () => this.setState({ view: 'board' }), toList: () => this.setState({ view: 'list' }),
+      cols, all: s.cards.map(mk).map(k => ({ ...k, menu: () => this.setState({ dlg: { n: k.n, to: NEXT[NEXT.indexOf(k.s) + 1] || 'Hired' }, reason: '', tried: false }) })),
+      dlg: !!d, dName: d ? d.n : '', dTo: d ? d.to : '', dFrom: dk ? dk.s : '', dEv: dk ? dk.f + ' found, ' + dk.c + ' to clarify, ' + dk.m + ' not evidenced' : '', notProg: d && d.to === 'Not progressing',
+      reason: s.reason, onReason: (e) => this.setState({ reason: e.target.value }), rErr: s.tried && !s.reason.trim(), rCls: s.tried && !s.reason.trim() ? 'inp err' : 'inp',
+      close: () => this.setState({ dlg: null }), stop: (e) => e.stopPropagation(),
+      confirm: () => { if (!s.reason.trim()) { this.setState({ tried: true }); return; }
+        const prev = dk.s; this.setState({ cards: s.cards.map(k => k.n === d.n ? { ...k, s: d.to, days: '0 d' } : k), dlg: null, last: { n: d.n, s: prev }, toast: d.n + ' moved to ' + d.to + ' by you.' }); },
+      toast: s.toast, undo: () => { const l = s.last; this.setState({ cards: s.cards.map(k => k.n === l.n ? { ...k, s: l.s } : k), toast: '' }); } };
+  }
+}
+</script>
+</body>
+</html>

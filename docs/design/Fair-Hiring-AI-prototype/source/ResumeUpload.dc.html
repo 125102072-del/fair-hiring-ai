@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upload your resume — Northstar careers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh cand" style="min-height: 100vh; background: var(--parch); font-size: 15px">
+  <dc-import name="CandHeader" active="jobs" hint-size="100%,72px"></dc-import>
+  <main style="max-width: 560px; margin: 0 auto; padding: 24px 18px 48px; display: flex; flex-direction: column; gap: 18px">
+    <div><a href="Apply.dc.html" style="font-size: 14px; display: inline-flex; min-height: 44px; align-items: center">← Back to application</a>
+      <div class="eyebrow">Step 2 of 4</div><h1 class="serif" style="margin: 4px 0 0; font-size: 30px; font-weight: 500; line-height: 1.15">Your resume</h1>
+      <p class="muted" style="margin: 6px 0 0; line-height: 1.5">PDF or Word, up to 10 MB. We’ll show you what we read from it so you can check it.</p></div>
+
+    <sc-if value="{{ idle }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ choose }}" style="border: 1.5px dashed var(--line-2); background: var(--paper); border-radius: 8px; padding: 36px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; font: inherit; color: var(--ink)">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#245C4B" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v4h16v-4"></path></svg>
+        <span style="font-weight: 600">Choose a file</span><span class="muted" style="font-size: 13px">or drag it here on a computer</span>
+      </button>
+      <button class="btn btn-ghost" onClick="{{ tryScan }}" style="align-self: center; color: var(--stone); font-size: 13px">Prototype: try a scanned PDF</button>
+    </sc-if>
+
+    <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}">
+      <div style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px" aria-live="polite">
+        <div style="display: flex; justify-content: space-between"><strong>{{ fileName }}</strong><span class="mono muted tnum" style="font-size: 13px">{{ pctLabel }}</span></div>
+        <div class="bar" style="height: 6px"><i style="width: {{ pct }}; background: var(--forest); transition: width .3s"></i></div>
+        <div class="muted" style="font-size: 14px">{{ busyLabel }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="background: var(--paper); border: 1px solid #E7C0B8; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; gap: 10px; align-items: center"><span class="g g-err"></span><strong>We couldn’t read the text in scan-2024.pdf</strong></div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2)">It looks like a photo or scan. You can upload a different version, or keep this one — a recruiter will read it directly, and nothing about you will be marked as missing.</p>
+        <div style="display: flex; flex-direction: column; gap: 8px"><button class="btn btn-forest btn-lg" style="min-height: 48px" onClick="{{ reset }}">Upload a different file</button><a class="btn btn-lg" href="Apply.dc.html" style="min-height: 48px">Keep this file and continue</a></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; gap: 12px; align-items: center">
+          <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--forest-tint); display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#245C4B" stroke-width="2" aria-hidden="true"><path d="m3 8 3 3 7-7"></path></svg></span>
+          <div style="flex: 1; min-width: 0"><div style="font-weight: 600">resume.pdf</div><div class="muted" style="font-size: 13px">2 pages · uploaded</div></div>
+          <button class="btn" onClick="{{ reset }}" style="min-height: 44px">Replace</button>
+        </div>
+        <section style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 class="h3" style="font-size: 16px">Here’s what we read</h2><span class="ai">Automated</span></div>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+            <sc-for list="{{ roles }}" as="r" hint-placeholder-count="3"><li style="padding: 10px 0; border-top: 1px solid var(--line)"><div style="font-weight: 600; font-size: 14.5px">{{ r.t }}</div><div class="muted" style="font-size: 13.5px">{{ r.o }} · {{ r.d }}</div></li></sc-for>
+          </ul>
+          <div style="font-size: 13.5px"><span class="muted">Skills mentioned:</span> React, TypeScript, Node.js, PostgreSQL, Jest, Docker, GraphQL</div>
+          <label class="chk" style="font-size: 14px; padding-top: 4px"><input type="checkbox" checked="{{ looksRight }}" onChange="{{ toggleRight }}" style="width: 18px; height: 18px">This looks right</label>
+          <sc-if value="{{ notRight }}" hint-placeholder-val="{{ false }}"><div><label class="lbl" for="fix">What should we correct?</label><textarea id="fix" class="inp" style="font-size: 15px" placeholder="e.g. The Graduate role was a rotation, not a separate job."></textarea><div class="hint">Your note goes to the recruiter with your application.</div></div></sc-if>
+          <p class="muted" style="margin: 0; font-size: 13.5px; line-height: 1.5">We didn’t read your photo, date of birth or address. A recruiter will always see your original file.</p>
+        </section>
+        <a class="btn btn-forest btn-lg" href="Apply.dc.html" style="min-height: 52px; font-size: 16px">Continue</a>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { phase: 'ok', pct: 0, file: 'resume.pdf', looksRight: true }; }
+  componentWillUnmount(){ clearInterval(this.t); }
+  renderVals() {
+    const s = this.state;
+    const run = (file, end) => { clearInterval(this.t); this.setState({ phase: 'busy', pct: 0, file });
+      this.t = setInterval(() => { const n = this.state.pct + 20; if (n > 100) { clearInterval(this.t); this.setState({ phase: end }); } else this.setState({ pct: n }); }, 350); };
+    const roles = [['Senior Software Engineer','Ledgerline','2022 – now'],['Software Engineer','Brightwave Logistics','2019 – 2022'],['Graduate Engineer','Brightwave Logistics','2018 – 2019']].map(([t, o, d]) => ({ t, o, d }));
+    return { idle: s.phase === 'idle', busy: s.phase === 'busy', error: s.phase === 'error', ok: s.phase === 'ok', fileName: s.file,
+      pct: s.pct + '%', pctLabel: s.pct + '%', busyLabel: s.pct < 60 ? 'Uploading…' : 'Checking the text is readable…',
+      choose: () => run('resume.pdf', 'ok'), tryScan: () => run('scan-2024.pdf', 'error'), reset: () => this.setState({ phase: 'idle' }),
+      roles, looksRight: s.looksRight, notRight: !s.looksRight, toggleRight: () => this.setState({ looksRight: !s.looksRight }) };
+  }
+}
+</script>
+</body>
+</html>

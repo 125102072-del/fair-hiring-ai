@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recruiter navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<nav class="fh" aria-label="Workspace" style="background: var(--parch-2); padding: 14px 10px 16px; display: flex; flex-direction: column; gap: 14px; font-family: var(--sans); color: var(--ink)">
+  <a href="Workspaces.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 6px; text-decoration: none; color: var(--ink); border-radius: 4px">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#192C29"></rect><path d="M6 8h12M6 12h7M6 16h9" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.2" fill="#C98257"></circle></svg>
+    <span style="display: flex; flex-direction: column; line-height: 1.2; min-width: 0">
+      <span style="font-weight: 600; font-size: 13px">Northstar Technologies</span>
+      <span class="mono" style="font-size: 11.5px; color: var(--stone)">Talent · switch workspace</span>
+    </span>
+  </a>
+  <button onClick="{{ openPal }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 1px solid var(--line-2); background: var(--paper); border-radius: 4px; font: 400 13.5px var(--sans); color: var(--stone); cursor: pointer; text-align: left">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg>
+    <span style="flex: 1">Jump to…</span><span class="kbd">⌘K</span>
+  </button>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+    <div style="display: flex; flex-direction: column; gap: 1px">
+      <div class="eyebrow" style="font-size: 11.5px; padding: 0 8px 4px">{{ g.label }}</div>
+      <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+        <a href="{{ it.href }}" aria-current="{{ it.cur }}" style="{{ it.style }}">
+          <span style="{{ it.mark }}"></span>
+          <span style="flex: 1">{{ it.label }}</span>
+          <span class="mono" style="font-size: 11.5px; color: var(--stone)">{{ it.count }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-for>
+  <div style="border-top: 1px solid var(--line-2); padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+    <a href="Careers.dc.html" style="font-size: 13px; color: var(--ink-2); padding: 0 8px; text-decoration: none">Candidate portal ↗</a>
+    <div style="display: flex; gap: 8px; align-items: center; padding: 4px 8px">
+      <span class="av">ML</span>
+      <span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 13.5px; font-weight: 600">Maya Lindqvist</span><span style="font-size: 12.5px; color: var(--stone)">Senior Recruiter</span></span>
+    </div>
+  </div>
+
+  <sc-if value="{{ pal }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ closePal }}">
+      <div class="dlg" role="dialog" aria-modal="true" aria-label="Command palette" onClick="{{ stop }}" style="width: min(560px, 100%)">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5C6863" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg>
+          <label for="pal-q" style="position: absolute; left: -9999px">Search screens, jobs and candidates</label>
+          <input id="pal-q" value="{{ q }}" onInput="{{ onQ }}" placeholder="Search screens, jobs, candidates…" style="flex: 1; border: 0; outline: none; font: 400 15px var(--sans); background: transparent; color: var(--ink)">
+          <button class="btn btn-sm btn-ghost" onClick="{{ closePal }}">Esc</button>
+        </div>
+        <div style="max-height: 360px; overflow-y: auto; padding: 6px">
+          <sc-for list="{{ results }}" as="r" hint-placeholder-count="6">
+            <a href="{{ r.href }}" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; text-decoration: none; color: var(--ink); font-size: 13px">
+              <span class="mono" style="font-size: 11.5px; width: 74px; color: var(--stone); text-transform: uppercase">{{ r.kind }}</span>
+              <span style="flex: 1">{{ r.label }}</span>
+            </a>
+          </sc-for>
+          <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 24px; text-align: center; color: var(--stone); font-size: 13px">Nothing matches “{{ q }}”. Try a job title, a candidate name or a screen.</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","default":"overview","options":["overview","desk","notifications","jobs","candidates","pipeline","interviews","assessments","analytics","runs","settings","team","audit"]},"$preview":{"width":224,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pal: false, q: '' }; }
+  renderVals() {
+    const a = this.props.active ?? 'overview';
+    const G = [
+      { label: 'Desk', items: [['overview','Hiring desk','Overview.dc.html','12'],['desk','Intelligence desk','IntelDesk.dc.html',''],['notifications','Notifications','Notifications.dc.html','6']] },
+      { label: 'Hiring', items: [['jobs','Jobs','Jobs.dc.html','5'],['candidates','Candidates','Candidates.dc.html','180'],['pipeline','Pipeline','Pipeline.dc.html',''],['interviews','Interviews','Scheduling.dc.html','4'],['assessments','Assessments','Assessments.dc.html','']] },
+      { label: 'Insight', items: [['analytics','Analytics','Analytics.dc.html',''],['runs','Agent runs','AgentRuns.dc.html','2']] },
+      { label: 'Organisation', items: [['settings','Settings','OrgSettings.dc.html',''],['team','Team & roles','Team.dc.html',''],['audit','Audit & AI records','Audit.dc.html','']] }
+    ];
+    const base = 'display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;font-size:13px;';
+    const groups = G.map(g => ({ label: g.label, items: g.items.map(([k,l,h,c]) => {
+      const on = k === a;
+      return { label: l, href: h, count: c, cur: on ? 'page' : 'false',
+        style: base + (on ? 'background:#FFFFFF;color:#192C29;font-weight:600;box-shadow:0 0 0 1px #E4E1D7' : 'color:#34443F'),
+        mark: 'width:6px;height:6px;flex:none;' + (on ? 'background:#B46D45' : 'background:transparent') };
+    }) }));
+    const ALL = [
+      ['Screen','Hiring desk','Overview.dc.html'],['Screen','Intelligence desk','IntelDesk.dc.html'],['Screen','Agent runs & approvals','AgentRuns.dc.html'],
+      ['Screen','Notifications','Notifications.dc.html'],['Screen','Analytics','Analytics.dc.html'],['Screen','Jobs','Jobs.dc.html'],
+      ['Action','Create vacancy','JobEditor.dc.html'],['Action','Draft job description','JDEditor.dc.html'],['Screen','Candidates','Candidates.dc.html'],
+      ['Action','Search candidate evidence','Search.dc.html'],['Screen','Pipeline','Pipeline.dc.html'],['Screen','Interview scheduling','Scheduling.dc.html'],
+      ['Screen','Interview questions','Questions.dc.html'],['Screen','Scorecards','Scorecard.dc.html'],['Screen','Assessments','Assessments.dc.html'],
+      ['Screen','Organisation settings','OrgSettings.dc.html'],['Screen','Team & roles','Team.dc.html'],['Screen','Audit & AI records','Audit.dc.html'],
+      ['Job','Full Stack Software Engineer · J-104','JobDetail.dc.html'],['Job','Senior Backend Engineer · J-098','JobDetail.dc.html'],['Job','Applied AI Engineer · J-111','JobDetail.dc.html'],
+      ['Candidate','Sara Okonjo-Reid','CandidateProfile.dc.html'],['Candidate','Aisling Fitzgerald','CandidateProfile.dc.html'],['Candidate','Rahul Menon','CandidateProfile.dc.html'],
+      ['Evidence','Sara Okonjo-Reid · J-104 evidence review','Evidence.dc.html'],['Resume','Sara Okonjo-Reid · resume.pdf','ResumeViewer.dc.html'],['Review','Extraction review queue','Extraction.dc.html']
+    ];
+    const q = this.state.q.trim().toLowerCase();
+    const results = ALL.filter(([k,l]) => !q || (k + ' ' + l).toLowerCase().includes(q)).slice(0, 12).map(([kind,label,href]) => ({ kind, label, href }));
+    return { groups, pal: this.state.pal, q: this.state.q, results, none: results.length === 0,
+      openPal: () => this.setState({ pal: true, q: '' }), closePal: () => this.setState({ pal: false }),
+      stop: (e) => e.stopPropagation(), onQ: (e) => this.setState({ q: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

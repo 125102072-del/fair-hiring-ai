@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interview scheduling — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="interviews" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Hiring</span><span>/</span><span style="color: var(--ink)">Interviews</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center"><button class="btn btn-sm" aria-label="Previous week">‹</button><span class="mono" style="font-size: 13px">7 – 11 Dec 2026</span><button class="btn btn-sm" aria-label="Next week">›</button></div></div>
+    <div style="display: flex; flex-wrap: wrap; flex: 1; align-items: stretch">
+      <section style="flex: 3 1 620px; min-width: 0; padding: 20px 24px; overflow-x: auto">
+        <h1 class="pg" style="margin-bottom: 14px">Next week</h1>
+        <div style="display: grid; grid-template-columns: 52px repeat(5, minmax(120px, 1fr)); min-width: 700px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper)">
+          <div style="border-bottom: 1px solid var(--line)"></div>
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="5"><div style="padding: 8px 10px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line)"><span class="mono muted" style="font-size: 11.5px">{{ d.w }}</span> <strong>{{ d.n }}</strong></div></sc-for>
+          <div style="position: relative; height: 448px">
+            <sc-for list="{{ hours }}" as="h" hint-placeholder-count="8"><div class="mono muted" style="position: absolute; top: {{ h.top }}; right: 8px; font-size: 11.5px">{{ h.l }}</div></sc-for>
+          </div>
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+            <div style="position: relative; height: 448px; border-left: 1px solid var(--line); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 55px, #EFEDE4 55px, #EFEDE4 56px)">
+              <sc-for list="{{ d.ev }}" as="e" hint-placeholder-count="1">
+                <a href="{{ e.href }}" style="{{ e.st }}"><strong style="font-size: 13px">{{ e.n }}</strong><span style="font-size: 12px">{{ e.k }}</span><span class="mono" style="font-size: 11.5px; opacity: .8">{{ e.t }}</span></a>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 10px; font-size: 13px" class="muted"><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; background: var(--forest-tint); border: 1px solid #7FA897"></span>Confirmed</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; background: var(--copper-tint); border: 1px dashed var(--copper)"></span>Proposed, awaiting candidate</span></div>
+      </section>
+      <aside aria-label="Schedule an interview" style="flex: 1 1 320px; max-width: 380px; border-left: 1px solid var(--line); background: var(--paper); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h2">Schedule an interview</h2>
+        <div><label class="lbl" for="sc">Candidate</label><select id="sc" class="inp"><option>Aisling Fitzgerald · J-104 · Interview</option><option>Kwame Asante · J-098</option></select></div>
+        <div><label class="lbl" for="st">Interview</label><select id="st" class="inp"><option>Panel · 90 min · scorecard required</option><option>Technical conversation · 60 min</option></select></div>
+        <fieldset style="border: 0; margin: 0; padding: 0"><legend class="lbl">Interviewers</legend>
+          <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+            <sc-for list="{{ people }}" as="p" hint-placeholder-count="3"><label class="chk"><input type="checkbox" checked="{{ p.on }}" onChange="{{ p.toggle }}">{{ p.n }} <span class="muted" style="font-size: 13px">{{ p.r }}</span></label></sc-for>
+          </div></fieldset>
+        <div><div class="lbl">Times when everyone is free</div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{ slots }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" class="{{ o.cls }}" style="justify-content: space-between; width: 100%"><span>{{ o.l }}</span><span class="mono muted" style="font-size: 11.5px">{{ o.note }}</span></button></sc-for>
+          </div>
+          <sc-if value="{{ noSlots }}" hint-placeholder-val="{{ false }}"><div class="errtx">Select at least one interviewer to see shared availability.</div></sc-if></div>
+        <label class="chk" style="font-size: 13px"><input type="checkbox" checked="{{ true }}">Offer the candidate these 3 times to choose from</label>
+        <div style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; font-size: 13.5px; background: var(--parch)"><div class="eyebrow" style="margin-bottom: 4px">Candidate will see</div>Panel interview, 90 minutes, with Aoife Brennan and Tomás Ruiz. We’ll talk through a system you built and how you made trade-offs. No live coding.</div>
+        <button class="btn btn-pri" onClick="{{ send }}" disabled="{{ noSlots }}">Send times to candidate</button>
+      </aside>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 0, ppl: { ab: true, tr: true, ml: false }, sent: false, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const E = [[0,10,60,'Sara Okonjo-Reid','Technical screen · J-104','Scorecard.dc.html'],[0,14.5,90,'Chen Wei','Backend deep-dive · J-098','Scorecard.dc.html'],[1,11,60,'Ines Duarte','ML system design · J-111','Scorecard.dc.html'],[2,9.5,60,'Grace Adeyemi','Design critique · J-087','Scorecard.dc.html']];
+    const SL = [[3,15,'Thu 10 Dec · 15:00–16:30','all 3 free'],[4,10,'Fri 11 Dec · 10:00–11:30','all free'],[4,13.5,'Fri 11 Dec · 13:30–15:00','after lunch']];
+    const fmt = (h) => String(Math.floor(h)).padStart(2, '0') + ':' + (h % 1 ? '30' : '00');
+    const block = (start, mins, proposed) => 'position:absolute;left:4px;right:4px;top:' + ((start - 9) * 56 + 1) + 'px;height:' + (mins / 60 * 56 - 3) + 'px;display:flex;flex-direction:column;gap:1px;padding:5px 7px;border-radius:4px;text-decoration:none;color:#192C29;overflow:hidden;' +
+      (proposed ? 'background:#F5E6DA;border:1px dashed #B46D45' : 'background:#E2EDE7;border:1px solid #7FA897');
+    const days = ['Mon 7','Tue 8','Wed 9','Thu 10','Fri 11'].map((x, i) => { const [w, n] = x.split(' ');
+      const ev = E.filter(e => e[0] === i).map(e => ({ n: e[3], k: e[4], t: fmt(e[1]) + ' · ' + e[2] + ' min', href: e[5], st: block(e[1], e[2], false) }));
+      if (s.sent) SL.filter(o => o[0] === i).forEach(o => ev.push({ n: 'Aisling Fitzgerald', k: 'Panel · proposed', t: fmt(o[1]), href: 'CandidateProfile.dc.html', st: block(o[1], 90, true) }));
+      return { w, n, ev }; });
+    const hours = [9,10,11,12,13,14,15,16].map(h => ({ l: h + ':00', top: ((h - 9) * 56 - 6) + 'px' }));
+    const people = [['ab','Aoife Brennan','Hiring manager'],['tr','Tomás Ruiz','Interviewer'],['ml','Maya Lindqvist','Recruiter']].map(([k, n, r]) => ({ n, r, on: s.ppl[k], toggle: () => this.setState({ ppl: { ...s.ppl, [k]: !s.ppl[k] } }) }));
+    const anyone = Object.values(s.ppl).some(Boolean);
+    const slots = anyone ? SL.map((o, i) => ({ l: o[2], note: o[3], on: s.sel === i ? 'true' : 'false', cls: s.sel === i ? 'btn is-on' : 'btn', pick: () => this.setState({ sel: i }) })) : [];
+    return { days, hours, people, slots, noSlots: !anyone, send: () => this.setState({ sent: true, toast: 'Three times sent to Aisling. They appear as proposed until she picks one.' }),
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

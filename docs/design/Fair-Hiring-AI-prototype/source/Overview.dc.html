@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hiring desk — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="overview" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><span>Northstar</span><span>/</span><span style="color: var(--ink)">Hiring desk</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap">
+        <a class="btn" href="IntelDesk.dc.html">Ask the desk</a>
+        <a class="btn btn-pri" href="JobEditor.dc.html">New vacancy</a>
+      </div>
+    </div>
+    <div class="content">
+      <section style="display: flex; flex-direction: column; gap: 8px; max-width: 980px">
+        <div class="eyebrow">Saturday 5 December · week 49</div>
+        <h1 class="pg">Good afternoon, Maya.</h1>
+        <p class="serif" style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty">
+          <a href="#review" style="color: var(--ink); text-decoration-color: var(--line-2)"><strong class="tnum">12 applications</strong></a> are waiting for evidence review,
+          <a href="Scheduling.dc.html" style="color: var(--ink); text-decoration-color: var(--line-2)"><strong class="tnum">4 interviews</strong></a> are booked for next week, and
+          <a href="Scorecard.dc.html" style="color: var(--ink); text-decoration-color: var(--line-2)"><strong class="tnum">3 scorecards</strong></a> are overdue. One vacancy needs attention.
+        </p>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; gap: 20px; flex: 2 1 640px; min-width: 0">
+          <section id="review" class="panel">
+            <div style="padding: 0 16px"><div class="tabs" role="tablist">
+              <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+                <button role="tab" aria-selected="{{ t.sel }}" class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }} <span class="mono" style="font-size: 12px; color: var(--stone)">{{ t.n }}</span></button>
+              </sc-for>
+            </div></div>
+            <sc-if value="{{ isApps }}" hint-placeholder-val="{{ true }}">
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Candidate</th><th>Vacancy</th><th>Received</th><th>Evidence against requirements</th><th></th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ apps }}" as="a" hint-placeholder-count="5">
+                    <tr>
+                      <td><a href="CandidateProfile.dc.html" style="color: var(--ink); font-weight: 600; text-decoration: none">{{ a.name }}</a><div class="muted" style="font-size: 13px">{{ a.cur }}</div></td>
+                      <td><span class="mono" style="font-size: 12.5px; color: var(--stone)">{{ a.job }}</span></td>
+                      <td class="muted tnum">{{ a.rec }}</td>
+                      <td>
+                        <sc-if value="{{ a.ready }}" hint-placeholder-val="{{ true }}">
+                          <span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px" class="tnum">
+                            <span style="display: inline-flex; gap: 5px; align-items: center; white-space: nowrap"><span class="g g-found"></span>{{ a.f }} found</span>
+                            <span style="display: inline-flex; gap: 5px; align-items: center; white-space: nowrap"><span class="g g-clar"></span>{{ a.c }} clarify</span>
+                            <span style="display: inline-flex; gap: 5px; align-items: center; white-space: nowrap"><span class="g g-miss"></span>{{ a.m }} not evidenced</span>
+                          </span>
+                        </sc-if>
+                        <sc-if value="{{ a.queued }}" hint-placeholder-val="{{ false }}"><span class="tag">Extraction queued</span></sc-if>
+                      </td>
+                      <td style="text-align: right"><a class="btn btn-sm" href="Evidence.dc.html">Review evidence</a></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table></div>
+            </sc-if>
+            <sc-if value="{{ isFb }}" hint-placeholder-val="{{ false }}">
+              <div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Candidate</th><th>Interview</th><th>Interviewer</th><th>Due</th><th></th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ fb }}" as="f" hint-placeholder-count="3">
+                    <tr><td style="font-weight: 600">{{ f.name }}</td><td>{{ f.iv }}</td><td>{{ f.who }}</td><td><span class="{{ f.tag }}">{{ f.due }}</span></td>
+                    <td style="text-align: right"><button class="btn btn-sm" onClick="{{ f.nudge }}">Send reminder</button></td></tr>
+                  </sc-for>
+                </tbody>
+              </table></div>
+            </sc-if>
+            <sc-if value="{{ isAp }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column">
+                <sc-for list="{{ aps }}" as="p" hint-placeholder-count="2">
+                  <div style="display: flex; gap: 16px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap">
+                    <span class="tag t-copper">Changes data</span>
+                    <div style="flex: 1; min-width: 240px"><div style="font-weight: 600">{{ p.t }}</div><div class="muted" style="font-size: 13px">{{ p.d }}</div></div>
+                    <a class="btn btn-sm" href="AgentRuns.dc.html">Review run</a>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </section>
+
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Vacancies needing attention</h2><a href="Jobs.dc.html" style="font-size: 13px">All jobs</a></div>
+            <div class="tbl-wrap"><table class="tbl">
+              <tbody>
+                <tr><td style="width: 34%"><a href="JobDetail.dc.html" style="color: var(--ink); font-weight: 600; text-decoration: none">DevOps Engineer</a><div class="mono muted" style="font-size: 12px">J-115 · Declan Moore</div></td><td><span class="tag t-copper"><span class="g g-clar"></span>Stalled</span></td><td class="muted">15 of 19 applicants unscreened for 9 days</td><td style="text-align: right"><a class="btn btn-sm" href="Pipeline.dc.html">Open pipeline</a></td></tr>
+                <tr><td><a href="JobDetail.dc.html" style="color: var(--ink); font-weight: 600; text-decoration: none">Applied AI Engineer</a><div class="mono muted" style="font-size: 12px">J-111 · Priya Raman</div></td><td><span class="tag"><span class="g g-miss"></span>Awaiting approval</span></td><td class="muted">2 new requirements not yet approved by hiring manager</td><td style="text-align: right"><a class="btn btn-sm" href="JobEditor.dc.html">Review requirements</a></td></tr>
+                <tr><td><a href="JobDetail.dc.html" style="color: var(--ink); font-weight: 600; text-decoration: none">Senior Backend Engineer</a><div class="mono muted" style="font-size: 12px">J-098 · Tomás Ruiz</div></td><td><span class="tag">Closes 9 Dec</span></td><td class="muted">6 in interview, 2 scorecards outstanding</td><td style="text-align: right"><a class="btn btn-sm" href="Scorecard.dc.html">Chase feedback</a></td></tr>
+              </tbody>
+            </table></div>
+          </section>
+
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Active vacancies · pipeline health</h2><span class="muted" style="font-size: 13px">Applied → Screening → Assessment → Interview → Offer</span></div>
+            <div class="pb" style="display: flex; flex-direction: column; gap: 14px">
+              <sc-for list="{{ health }}" as="h" hint-placeholder-count="5">
+                <div style="display: grid; grid-template-columns: minmax(150px, 220px) 1fr 140px; gap: 16px; align-items: center">
+                  <a href="JobDetail.dc.html" style="color: var(--ink); text-decoration: none; font-size: 13px">{{ h.t }} <span class="mono muted" style="font-size: 12px">{{ h.n }}</span></a>
+                  <div class="bar" role="img" aria-label="{{ h.aria }}" style="height: 10px">
+                    <sc-for list="{{ h.segs }}" as="s" hint-placeholder-count="5"><i style="{{ s.st }}"></i></sc-for>
+                  </div>
+                  <span class="mono tnum" style="font-size: 12px; color: var(--stone)">{{ h.lab }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+
+        <aside style="display: flex; flex-direction: column; gap: 20px; flex: 1 1 320px; min-width: 0">
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Next week’s interviews</h2><a href="Scheduling.dc.html" style="font-size: 13px">Schedule</a></div>
+            <sc-for list="{{ ivs }}" as="i" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line)">
+                <div class="mono" style="font-size: 12px; line-height: 1.4"><div style="color: var(--ink)">{{ i.d }}</div><div class="muted">{{ i.t }}</div></div>
+                <div><div style="font-weight: 600">{{ i.n }}</div><div class="muted" style="font-size: 13px">{{ i.k }}</div></div>
+              </div>
+            </sc-for>
+          </section>
+
+          <section class="panel">
+            <div class="ph"><h2 class="h3">AI processing</h2><span class="ai">Simulated</span></div>
+            <div class="pb" style="display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; align-items: baseline; gap: 8px"><span class="num">{{ done }}</span><span class="muted">of 180 resumes extracted</span></div>
+              <div class="bar"><i style="width: {{ pct }}; background: var(--forest)"></i></div>
+              <div class="muted" style="font-size: 13px">3 queued · average 41 s per document</div>
+              <sc-if value="{{ failed }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px; background: var(--brick-tint); border-radius: 4px">
+                  <span class="g g-err" style="margin-top: 5px"></span>
+                  <div style="flex: 1; font-size: 13.5px"><strong>Owen Brady · resume.pdf</strong><br>Scanned image with no text layer. Nothing was extracted, so nothing is shown as missing.</div>
+                  <button class="btn btn-sm" onClick="{{ retry }}">Retry with OCR</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ retrying }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 10px; align-items: center; padding: 10px; background: var(--parch); border-radius: 4px; font-size: 13.5px"><span class="skel" style="width: 14px; height: 14px"></span>Running text recognition on Owen Brady’s resume…</div>
+              </sc-if>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Recent activity</h2><a href="Notifications.dc.html" style="font-size: 13px">All</a></div>
+            <ol style="list-style: none; margin: 0; padding: 4px 16px 8px">
+              <li style="padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px"><strong>Hannah Okafor</strong> approved 8 requirements for Product Designer<div class="mono muted" style="font-size: 11.5px">14:02</div></li>
+              <li style="padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px"><strong>Oisín Kelly</strong> moved Léa Martin to Screening — “Evidence for all must-haves”<div class="mono muted" style="font-size: 11.5px">12:47</div></li>
+              <li style="padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px"><strong>You</strong> disagreed with an AI finding on Rahul Menon · cloud deployment<div class="mono muted" style="font-size: 11.5px">11:15</div></li>
+              <li style="padding: 9px 0; font-size: 13.5px"><strong>Intelligence desk</strong> run R-0193 is waiting for your approval<div class="mono muted" style="font-size: 11.5px">10:58</div></li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'apps', failed: true, retrying: false, done: 176, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const tabs = [['apps','Applications to review','12'],['fb','Feedback pending','3'],['ap','Awaiting your approval','2']].map(([k,l,n]) => ({
+      label: l, n, sel: s.tab === k ? 'true' : 'false', cls: s.tab === k ? 'tab on' : 'tab', pick: () => this.setState({ tab: k }) }));
+    const apps = [
+      ['Sara Okonjo-Reid','Senior Engineer, Ledgerline','J-104 Full Stack','2 days',6,1,1],
+      ['Rahul Menon','Software Engineer, Tessellate','J-104 Full Stack','3 hours',5,1,2],
+      ['Niamh O’Connor','Graduate Engineer, Brightwave','J-104 Full Stack','5 hours',4,2,2],
+      ['Ines Duarte','ML Engineer, Corvid Health','J-111 Applied AI','1 day',7,0,1],
+      ['Chen Wei','Backend Engineer, Parcelpoint','J-098 Sr Backend','1 day',6,2,0],
+      ['Owen Brady','Site Reliability Eng., Halden','J-115 DevOps','2 days',0,0,0]
+    ].map(([name,cur,job,rec,f,c,m]) => ({ name, cur, job, rec, f, c, m, ready: f + c + m > 0, queued: f + c + m === 0 }));
+    const fb = [
+      ['Aisling Fitzgerald','Technical interview · 2 Dec','Tomás Ruiz','1 day overdue','tag t-brick'],
+      ['Kwame Asante','System design · 3 Dec','Priya Raman','Due today','tag t-copper'],
+      ['Grace Adeyemi','Portfolio review · 4 Dec','Hannah Okafor','Due Mon','tag']
+    ].map(([name,iv,who,due,tag]) => ({ name, iv, who, due, tag, nudge: () => this.setState({ toast: 'Reminder sent to ' + who + '.' }) }));
+    const aps = [
+      { t: 'Save interview questions for 3 candidates · J-104', d: 'Proposed by Intelligence desk · run R-0193 · 10:58' },
+      { t: 'Send interview invitation to Aisling Fitzgerald', d: 'Drafted by Intelligence desk · run R-0190 · yesterday' }
+    ];
+    const shades = ['#C9DDD3','#8FB5A4','#5B8C78','#2F6A57','#192C29'];
+    const H = [['Full Stack Software Engineer','J-104',[17,9,5,5,2]],['Senior Backend Engineer','J-098',[26,12,6,6,2]],['Applied AI Engineer','J-111',[14,6,3,3,1]],['Product Designer','J-087',[22,11,5,5,1]],['DevOps Engineer','J-115',[15,4,0,0,0]]];
+    const health = H.map(([t,n,c]) => { const tot = c.reduce((a,b) => a + b, 0);
+      return { t, n, lab: c.join(' · '), aria: t + ': ' + c.join(', ') + ' across five stages',
+        segs: c.map((v,i) => ({ st: 'width:' + (v / tot * 100) + '%;background:' + shades[i] + ';border-right:1px solid #fff' })) }; });
+    const ivs = [['Mon 7','10:00','Sara Okonjo-Reid','Technical screen · J-104'],['Mon 7','14:30','Chen Wei','Backend deep-dive · J-098'],['Tue 8','11:00','Ines Duarte','ML system design · J-111'],['Wed 9','09:30','Grace Adeyemi','Design critique · J-087']].map(([d,t,n,k]) => ({ d, t, n, k }));
+    return { tabs, isApps: s.tab === 'apps', isFb: s.tab === 'fb', isAp: s.tab === 'ap', apps, fb, aps, health, ivs,
+      failed: s.failed, retrying: s.retrying, done: s.done, pct: (s.done / 180 * 100) + '%', toast: s.toast,
+      closeToast: () => this.setState({ toast: '' }),
+      retry: () => { this.setState({ failed: false, retrying: true }); setTimeout(() => this.setState({ retrying: false, done: 177, toast: 'Owen Brady’s resume extracted. Evidence is ready for review.' }), 1800); } };
+  }
+}
+</script>
+</body>
+</html>

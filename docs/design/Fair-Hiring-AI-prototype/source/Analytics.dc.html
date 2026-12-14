@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recruitment analytics — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="analytics" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Insight</span><span>/</span><span style="color: var(--ink)">Analytics</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center"><div class="seg" role="group" aria-label="Period"><sc-for list="{{ periods }}" as="p" hint-placeholder-count="3"><button class="{{ p.cls }}" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.l }}</button></sc-for></div><button class="btn btn-sm" onClick="{{ exp }}">Export CSV</button></div></div>
+    <div class="content">
+      <div style="max-width: 900px"><h1 class="pg">Analytics</h1>
+        <p class="serif" style="margin: 8px 0 0; font-size: 18px; line-height: 1.5; color: var(--ink-2)">{{ lede }}</p></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section class="panel" style="flex: 3 1 560px; min-width: 0">
+          <div class="ph"><h2 class="h3">Applications per week</h2><span class="mono muted" style="font-size: 12px">all open vacancies</span></div>
+          <div class="pb">
+            <div role="img" aria-label="{{ weeksAria }}" style="display: flex; align-items: flex-end; gap: 10px; height: 180px; border-bottom: 1px solid var(--line-2); padding: 0 4px">
+              <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
+                  <span class="mono tnum" style="font-size: 11.5px; color: var(--ink-2)">{{ w.v }}</span>
+                  <span style="width: 100%; max-width: 44px; height: {{ w.h }}; background: {{ w.c }}; border-radius: 2px 2px 0 0"></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 10px; padding: 6px 4px 0"><sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8"><span class="mono muted" style="flex: 1; text-align: center; font-size: 11.5px">{{ w.l }}</span></sc-for></div>
+          </div>
+        </section>
+        <section class="panel" style="flex: 2 1 380px; min-width: 0">
+          <div class="ph"><h2 class="h3">Recruiter review of AI findings</h2><a href="Audit.dc.html" style="font-size: 13px">Records</a></div>
+          <div class="pb" style="display: flex; flex-direction: column; gap: 12px">
+            <div class="bar" style="height: 14px" role="img" aria-label="81% confirmed, 7% disagreed, 12% not yet reviewed"><i style="width: 81%; background: var(--forest)"></i><i style="width: 7%; background: var(--copper)"></i><i style="width: 12%; background: repeating-linear-gradient(45deg, #D2CEC1 0 3px, #EFEDE4 3px 6px)"></i></div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px" class="tnum"><span style="display: flex; gap: 6px; align-items: center"><span class="g g-found"></span>81% confirmed</span><span style="display: flex; gap: 6px; align-items: center"><span class="g g-clar"></span>7% disagreed</span><span style="display: flex; gap: 6px; align-items: center"><span class="g g-miss"></span>12% unreviewed</span></div>
+            <p class="muted" style="margin: 0; font-size: 13.5px">Most disagreements (31 of 44) were “evidence exists elsewhere in the document” — the extractor is missing project sections. Logged for the next model evaluation.</p>
+          </div>
+        </section>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section class="panel" style="flex: 3 1 560px; min-width: 0">
+          <div class="ph"><h2 class="h3">Median days in stage</h2><span class="muted" style="font-size: 13px">target ≤ 5 days per stage</span></div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Vacancy</th><th>Applied → screen</th><th>Screen → next</th><th>Interview → decision</th><th>Time to first review</th></tr></thead><tbody>
+            <sc-for list="{{ tis }}" as="r" hint-placeholder-count="5"><tr><td style="font-weight: 500">{{ r.t }}</td>
+              <sc-for list="{{ r.c }}" as="c" hint-placeholder-count="3"><td><span style="display: flex; gap: 8px; align-items: center"><span style="width: 70px; height: 6px; background: var(--parch-2); display: inline-block"><span style="display: block; height: 100%; width: {{ c.w }}; background: {{ c.col }}"></span></span><span class="mono tnum" style="font-size: 12.5px">{{ c.v }} d</span><sc-if value="{{ c.over }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size: 11.5px; color: var(--copper-ink)">over</span></sc-if></span></td></sc-for>
+              <td class="mono tnum" style="font-size: 12.5px">{{ r.f }}</td></tr></sc-for>
+          </tbody></table></div>
+        </section>
+        <section class="panel" style="flex: 2 1 380px; min-width: 0">
+          <div class="ph"><h2 class="h3">Where applicants come from</h2></div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th style="text-align: right">Applied</th><th style="text-align: right">Reached interview</th></tr></thead><tbody>
+            <tr><td>Careers site</td><td class="mono tnum" style="text-align: right">104</td><td class="mono tnum" style="text-align: right">11</td></tr>
+            <tr><td>LinkedIn</td><td class="mono tnum" style="text-align: right">41</td><td class="mono tnum" style="text-align: right">4</td></tr>
+            <tr><td>Employee referral</td><td class="mono tnum" style="text-align: right">22</td><td class="mono tnum" style="text-align: right">4</td></tr>
+            <tr><td>Agency</td><td class="mono tnum" style="text-align: right">13</td><td class="mono tnum" style="text-align: right">2</td></tr>
+          </tbody></table></div>
+          <div style="padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px" class="muted">Outcome monitoring by demographic group uses voluntary, separately stored survey data and is available to admins in aggregate only.</div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { per: '8w', toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const W = { '8w': [['16 Oct',9],['23 Oct',14],['30 Oct',22],['6 Nov',19],['13 Nov',27],['20 Nov',31],['27 Nov',34],['4 Dec',24]], '4w': [['13 Nov',27],['20 Nov',31],['27 Nov',34],['4 Dec',24]], 'q': [['Sep',38],['Oct',61],['Nov',111],['Dec',24]] }[s.per];
+    const max = Math.max(...W.map(w => w[1]));
+    const weeks = W.map(([l, v], i) => ({ l, v, h: (v / max * 150) + 'px', c: i === W.length - 1 ? 'repeating-linear-gradient(45deg,#8FB5A4 0 3px,#C9DDD3 3px 6px)' : '#5B8C78' }));
+    const T = [['Full Stack Software Engineer',[2.5,4,6],'1.8 d'],['Senior Backend Engineer',[3,5.5,9],'2.6 d'],['Applied AI Engineer',[2,3,4],'1.2 d'],['Product Designer',[4,4.5,7],'3.1 d'],['DevOps Engineer',[9,0,0],'9.0 d']];
+    const tis = T.map(([t, c, f]) => ({ t, f, c: c.map(v => ({ v: v || '—', w: Math.min(100, v / 10 * 100) + '%', col: v > 5 ? '#B46D45' : '#5B8C78', over: v > 5 })) }));
+    const periods = [['4w','4 weeks'],['8w','8 weeks'],['q','Quarter']].map(([k, l]) => ({ l, cls: s.per === k ? 'on' : '', on: s.per === k ? 'true' : 'false', pick: () => this.setState({ per: k }) }));
+    return { weeks, weeksAria: 'Applications per week: ' + W.map(w => w[0] + ' ' + w[1]).join(', ') + '. Last bar is a partial week.', tis, periods,
+      lede: 'Applications are up a third on last month, and most vacancies move within target. DevOps is the exception: applicants wait a median nine days for a first review.',
+      exp: () => this.setState({ toast: 'Export prepared (prototype: no file is created).' }), toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

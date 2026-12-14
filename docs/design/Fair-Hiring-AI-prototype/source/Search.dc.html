@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search candidate evidence — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="candidates" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><a href="Candidates.dc.html">Candidates</a><span>/</span><span style="color: var(--ink)">Search by evidence</span></div><span class="ai" style="margin-left: auto">Simulated semantic search</span></div>
+    <div class="content" style="max-width: 1100px">
+      <div><h1 class="pg">Search by documented experience</h1><p class="muted" style="margin: 4px 0 0">Describe what you’re looking for. Results show the passages that answer it, not a score.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <label for="sq" style="position: absolute; left: -9999px">Search query</label>
+          <input id="sq" class="inp" style="flex: 1 1 480px; height: 44px; font-size: 15px; font-family: var(--serif)" value="{{ q }}" onInput="{{ onQ }}">
+          <button class="btn btn-pri btn-lg" onClick="{{ search }}">Search</button>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13.5px">
+          <select class="inp" style="width: 200px; height: 30px" aria-label="Vacancy scope"><option>All open vacancies</option><option>J-098 Senior Backend</option><option>J-104 Full Stack</option></select>
+          <label class="chk"><input type="checkbox">Include past applicants who consented to be contacted</label>
+          <span class="muted" style="margin-left: auto">Examples:</span>
+          <sc-for list="{{ ex }}" as="x" hint-placeholder-count="3"><button class="btn btn-sm btn-ghost" onClick="{{ x.use }}">{{ x.l }}</button></sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+        <div class="panel pb" style="display: flex; flex-direction: column; gap: 16px" aria-busy="true">
+          <span class="mono muted" style="font-size: 12px">Searching 176 extracted documents…</span>
+          <span class="skel" style="height: 14px; width: 30%"></span><span class="skel" style="height: 40px"></span><span class="skel" style="height: 14px; width: 26%"></span><span class="skel" style="height: 40px"></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid #E7C0B8; background: var(--brick-tint); border-radius: 6px">
+          <span class="g g-err"></span><div style="flex: 1"><strong>Search is temporarily unavailable.</strong> <span style="font-size: 13px">Filters on the Candidates page still work. Nothing was logged as a search result.</span></div><button class="btn btn-sm" onClick="{{ search }}">Try again</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <div class="empty">No documents describe “{{ shownQ }}”. That says nothing about what applicants can do — consider adding it as a screening question on the vacancy.</div>
+      </sc-if>
+      <sc-if value="{{ results }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13.5px">
+            <span class="muted">Interpreted as</span><sc-for list="{{ aspects }}" as="a" hint-placeholder-count="2"><span class="tag t-forest">{{ a }}</span></sc-for>
+            <span class="muted" style="margin-left: auto">{{ count }} · ordered by application date</span>
+            <label class="chk"><input type="checkbox" checked="{{ allOnly }}" onChange="{{ toggleAll }}">Only show candidates with passages for every aspect</label>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+            <article class="panel" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+                <a href="CandidateProfile.dc.html" class="serif" style="font-size: 18px; color: var(--ink); text-decoration: none; font-weight: 500">{{ r.n }}</a>
+                <span class="muted" style="font-size: 13.5px">{{ r.cur }}</span><span class="tag">{{ r.j }} · {{ r.s }}</span>
+                <span style="margin-left: auto; display: flex; gap: 10px; font-size: 13px"><sc-for list="{{ r.cov }}" as="c" hint-placeholder-count="2"><span style="display: inline-flex; gap: 5px; align-items: center"><span class="{{ c.g }}"></span>{{ c.t }}</span></sc-for></span>
+              </div>
+              <sc-for list="{{ r.ps }}" as="p" hint-placeholder-count="2">
+                <div style="display: grid; grid-template-columns: 90px 1fr; gap: 12px; align-items: baseline"><a href="Evidence.dc.html" class="mono" style="font-size: 11.5px">{{ p.ref }}</a><p class="serif" style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2)"><span class="ev">{{ p.t }}</span></p></div>
+              </sc-for>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+      <button class="btn btn-sm btn-ghost" onClick="{{ simErr }}" style="align-self: flex-start; color: var(--stone)">Prototype: simulate a service error</button>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: 'Backend engineers with documented Kafka or event streaming work in payments', phase: 'results', shown: 'A', allOnly: false }; }
+  renderVals() {
+    const s = this.state;
+    const DATA = {
+      A: { aspects: ['Kafka or event streaming', 'Payments domain'], rows: [
+        ['Chen Wei','Backend Engineer, Parcelpoint','J-098','Interview',[1,1],[['p.1 ¶5','Moved parcel-status updates to Kafka topics consumed by 14 services'],['p.1 ¶7','Built the refund ledger used by Parcelpoint’s payments team']]],
+        ['Léa Martin','Software Engineer, Vélo Data','J-098','Screening',[1,0],[['p.1 ¶4','Designed an event-streaming pipeline on Kafka for bike telemetry']]],
+        ['Kwame Asante','Senior Engineer, Marlowe Bank','J-098','Interview',[1,1],[['p.1 ¶3','Card-authorisation events published to Kafka with exactly-once processing'],['p.1 ¶3','Owned settlement services for card payments']]],
+        ['Sara Okonjo-Reid','Senior Engineer, Ledgerline','J-104','Screening',[0,1],[['p.1 ¶8','Designed and built Node.js services for payout reconciliation']]]
+      ] },
+      B: { aspects: ['Shipped accessibility work', 'Product design'], rows: [
+        ['Grace Adeyemi','Senior Product Designer, Lumen','J-087','Interview',[1,1],[['p.1 ¶4','Led the WCAG 2.2 AA redesign of Lumen’s patient booking flow'],['p.2 ¶1','Ran usability sessions with screen-reader users each quarter']]],
+        ['Sara Okonjo-Reid','Senior Engineer, Ledgerline','J-104','Screening',[1,0],[['p.1 ¶9','Ran an accessibility audit of the dashboard against WCAG 2.1 AA']]]
+      ] }
+    };
+    const D = DATA[s.shown] || DATA.A;
+    const rows = D.rows.filter(r => !s.allOnly || r[4].every(Boolean)).map(([n, cur, j, st, cov, ps]) => ({ n, cur, j, s: st,
+      cov: cov.map((c, i) => ({ g: c ? 'g g-found' : 'g g-miss', t: D.aspects[i] + (c ? '' : ' — not evidenced') })), ps: ps.map(([ref, t]) => ({ ref, t })) }));
+    const run = (q) => { const query = q ?? s.q; const key = /kafka|stream|payment/i.test(query) ? 'A' : /access|wcag|design/i.test(query) ? 'B' : 'none';
+      this.setState({ q: query, phase: 'loading' }); setTimeout(() => this.setState({ phase: key === 'none' ? 'empty' : 'results', shown: key }), 900); };
+    const ex = [['Kafka in payments','Backend engineers with documented Kafka or event streaming work in payments'],['Accessibility in design','Designers who have shipped accessibility work'],['Rust firmware','Embedded firmware written in Rust']].map(([l, q]) => ({ l, use: () => run(q) }));
+    return { q: s.q, onQ: (e) => this.setState({ q: e.target.value }), search: () => run(), ex,
+      loading: s.phase === 'loading', error: s.phase === 'error', empty: s.phase === 'empty', results: s.phase === 'results', shownQ: s.q,
+      aspects: D.aspects, rows, count: rows.length + ' candidates', allOnly: s.allOnly, toggleAll: () => this.setState({ allOnly: !s.allOnly }),
+      simErr: () => this.setState({ phase: 'error' }) };
+  }
+}
+</script>
+</body>
+</html>

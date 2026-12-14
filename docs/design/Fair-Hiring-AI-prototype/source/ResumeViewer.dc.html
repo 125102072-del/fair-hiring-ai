@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>resume.pdf — Sara Okonjo-Reid</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="candidates" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><a href="Candidates.dc.html">Candidates</a><span>/</span><a href="CandidateProfile.dc.html">Sara Okonjo-Reid</a><span>/</span><span style="color: var(--ink)">resume.pdf</span></div>
+      <nav aria-label="Candidate views" style="display: flex; gap: 18px; margin-left: 20px">
+        <a class="tab" href="CandidateProfile.dc.html">Profile</a><a class="tab on" href="ResumeViewer.dc.html" aria-current="page">Resume</a><a class="tab" href="Extraction.dc.html">Extraction</a><a class="tab" href="Evidence.dc.html">Evidence</a>
+      </nav>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; background: var(--paper)">
+      <label for="find" style="position: absolute; left: -9999px">Find in document</label>
+      <input id="find" class="inp" style="width: 260px; height: 30px" placeholder="Find in document" value="{{ q }}" onInput="{{ onQ }}">
+      <span class="mono muted" style="font-size: 12px" aria-live="polite">{{ hits }}</span>
+      <div class="seg" role="group" aria-label="Zoom" style="margin-left: auto"><button onClick="{{ zOut }}" aria-label="Zoom out">−</button><button class="tnum">{{ zoom }}%</button><button onClick="{{ zIn }}" aria-label="Zoom in">+</button></div>
+      <button class="btn btn-sm" onClick="{{ dl }}">Download original</button>
+      <a class="btn btn-sm btn-pri" href="Evidence.dc.html">Review evidence</a>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; flex: 1; align-items: stretch">
+      <nav aria-label="Pages" style="flex: 0 0 130px; padding: 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; background: var(--parch)">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="2">
+          <a href="{{ t.href }}" style="display: flex; flex-direction: column; gap: 6px; align-items: center; text-decoration: none; color: var(--ink)">
+            <span style="width: 86px; height: 112px; background: #fff; box-shadow: 0 0 0 1px var(--line); padding: 10px 8px; display: flex; flex-direction: column; gap: 4px">
+              <sc-for list="{{ t.bars }}" as="b" hint-placeholder-count="8"><span style="height: 3px; background: #DAD7CC; width: {{ b }}"></span></sc-for>
+            </span>
+            <span class="mono" style="font-size: 11.5px">Page {{ t.n }}</span>
+          </a>
+        </sc-for>
+      </nav>
+      <section style="flex: 3 1 480px; min-width: 0; background: #ECEAE2; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 20px">
+        <sc-for list="{{ pages }}" as="p" hint-placeholder-count="2">
+          <article id="{{ p.id }}" class="doc" aria-label="{{ p.label }}" style="width: min(100%, 640px); padding: 48px 54px; font-size: {{ fs }}">
+            <sc-for list="{{ p.lines }}" as="l" hint-placeholder-count="10">
+              <div style="{{ l.st }}"><sc-for list="{{ l.parts }}" as="x" hint-placeholder-count="1"><span class="{{ x.cls }}">{{ x.t }}</span></sc-for></div>
+            </sc-for>
+          </article>
+        </sc-for>
+      </section>
+      <aside style="flex: 1 1 260px; max-width: 320px; border-left: 1px solid var(--line); background: var(--paper); padding: 18px; display: flex; flex-direction: column; gap: 18px">
+        <div><div class="eyebrow" style="margin-bottom: 8px">File</div>
+          <dl style="display: grid; grid-template-columns: 90px 1fr; gap: 6px 10px; margin: 0; font-size: 13.5px">
+            <dt class="muted">Name</dt><dd class="mono" style="margin: 0; font-size: 12.5px">resume.pdf</dd><dt class="muted">Size</dt><dd style="margin: 0">184 KB · 2 pages</dd>
+            <dt class="muted">Uploaded</dt><dd style="margin: 0">3 Dec, by candidate</dd><dt class="muted">Text layer</dt><dd style="margin: 0">Present</dd><dt class="muted">Checksum</dt><dd class="mono" style="margin: 0; font-size: 12px">9f1c…a20e</dd>
+          </dl></div>
+        <div><div class="eyebrow" style="margin-bottom: 8px">Processing record</div>
+          <ol style="list-style: none; margin: 0; padding: 0; font-size: 13.5px; display: flex; flex-direction: column; gap: 8px">
+            <li style="display: flex; gap: 8px"><span class="g g-found" style="margin-top: 5px"></span><span>Text extracted · 3 Dec 18:02</span></li>
+            <li style="display: flex; gap: 8px"><span class="g g-found" style="margin-top: 5px"></span><span>Personal details excluded from AI input</span></li>
+            <li style="display: flex; gap: 8px"><span class="g g-found" style="margin-top: 5px"></span><span>Fields extracted · <a href="Extraction.dc.html">review</a></span></li>
+            <li style="display: flex; gap: 8px"><span class="g g-clar" style="margin-top: 5px"></span><span>2 fields await recruiter confirmation</span></li>
+          </ol></div>
+        <div class="muted" style="font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px">The original is never altered. Highlights and corrections are stored separately and linked by page and paragraph.</div>
+      </aside>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: '', zoom: 100, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const H = 'font-family:var(--sans);font-size:20px;font-weight:600;letter-spacing:.06em;margin-bottom:4px', C = 'font-family:var(--sans);font-size:12.5px;color:#5C6863;margin-bottom:8px',
+      S = 'font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#5C6863;border-bottom:1px solid #E4E1D7;padding-bottom:4px;margin:20px 0 8px',
+      R = 'font-family:var(--sans);font-weight:600;font-size:13.5px;margin:12px 0 4px', P = 'margin:0 0 5px', L = 'margin:0 0 5px;padding-left:12px;text-indent:-10px';
+    const P1 = [[H,'SARA OKONJO-REID'],[C,'Dublin, Ireland · sara.okonjoreid@example.com · github.com/sokonjo'],[S,'Profile'],[P,'Full-stack engineer with seven years building customer-facing web products in payments and logistics. I care about clear interfaces, dependable services and teams that review each other’s work with care.'],[S,'Experience'],[R,'Senior Software Engineer — Ledgerline, Dublin · Mar 2022 – present'],
+      [L,'• Led the rebuild of the merchant dashboard in React and TypeScript, now used daily by around 4,000 small businesses.'],[L,'• Designed and built Node.js services for payout reconciliation, cutting the manual exceptions handled by support by roughly a third.'],[L,'• Ran an accessibility audit of the dashboard against WCAG 2.1 AA and fixed more than 60 issues with the design team.'],[L,'• Mentored three engineers and wrote a code review guide since adopted by two other teams.'],[L,'• Introduced contract tests between the dashboard and payout services, which caught breaking API changes before release.']];
+    const P2 = [[R,'Software Engineer — Brightwave Logistics, Cork · Jul 2019 – Feb 2022'],[L,'• Built React interfaces for dispatcher scheduling used across 40 depots.'],[L,'• Wrote Node.js and PostgreSQL services for route assignment; designed the schema for shift and vehicle data.'],[L,'• Moved deployments from manual scripts to a CI pipeline with automated checks.'],[R,'Graduate Engineer — Brightwave Logistics · Sep 2018 – Jun 2019'],[L,'• Rotations across web, data and support engineering teams.'],[S,'Education'],[P,'BSc Computer Science, Trinity College Dublin, 2014–2018.'],[S,'Skills'],[P,'React, TypeScript, Node.js, PostgreSQL, Jest, Docker, GraphQL (basic).']];
+    const q = s.q.trim(); let hits = 0;
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const split = (t) => { if (!q) return [{ t, cls: '' }]; const re = new RegExp('(' + esc(q) + ')', 'ig');
+      return t.split(re).filter(Boolean).map(part => { const m = part.toLowerCase() === q.toLowerCase(); if (m) hits++; return { t: part, cls: m ? 'ev-on' : '' }; }); };
+    const pages = [P1, P2].map((P, i) => ({ id: 'page-' + (i + 1), label: 'Page ' + (i + 1), lines: P.map(([st, t]) => ({ st, parts: split(t) })) }));
+    const bars = (n) => Array.from({ length: n }, (_, i) => (i % 4 === 0 ? 40 : 60 + (i * 13) % 35) + '%');
+    return { q: s.q, onQ: (e) => this.setState({ q: e.target.value }), pages, hits: q ? hits + (hits === 1 ? ' match' : ' matches') : '',
+      thumbs: [{ n: 1, href: '#page-1', bars: bars(14) }, { n: 2, href: '#page-2', bars: bars(11) }],
+      zoom: s.zoom, fs: (13.5 * s.zoom / 100) + 'px', zIn: () => this.setState({ zoom: Math.min(140, s.zoom + 10) }), zOut: () => this.setState({ zoom: Math.max(70, s.zoom - 10) }),
+      dl: () => this.setState({ toast: 'Download logged to the audit trail (prototype: no file is downloaded).' }), toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

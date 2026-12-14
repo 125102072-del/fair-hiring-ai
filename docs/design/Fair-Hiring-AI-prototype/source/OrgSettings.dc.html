@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Organisation settings — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="settings" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Organisation</span><span>/</span><span style="color: var(--ink)">Settings</span></div></div>
+    <div class="content" style="max-width: 1100px">
+      <h1 class="pg">Organisation settings</h1>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+        <nav aria-label="Settings sections" style="flex: 0 1 200px; display: flex; flex-direction: column">
+          <sc-for list="{{ secs }}" as="x" hint-placeholder-count="4"><button onClick="{{ x.pick }}" aria-current="{{ x.cur }}" style="{{ x.st }}">{{ x.l }}</button></sc-for>
+        </nav>
+        <section style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <sc-if value="{{ sGen }}" hint-placeholder-val="{{ false }}">
+            <div class="panel pb" style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+              <div><label class="lbl" for="g1">Organisation name</label><input id="g1" class="inp" value="Northstar Technologies" onInput="{{ dirty }}"></div>
+              <div><label class="lbl" for="g2">Careers site address</label><input id="g2" class="inp mono" value="careers.northstar.example" onInput="{{ dirty }}"></div>
+              <div><label class="lbl" for="g3">Time zone</label><select id="g3" class="inp" onChange="{{ dirty }}"><option>Europe/Dublin</option><option>Europe/London</option></select></div>
+              <div><label class="lbl" for="g4">Data region</label><input id="g4" class="inp" value="Not configured in this prototype" readonly="{{ true }}"><div class="hint">Hosting region is an implementation decision. Nothing here is a residency guarantee.</div></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sAi }}" hint-placeholder-val="{{ true }}">
+            <div class="panel">
+              <div class="ph"><h2 class="h3">AI features</h2><span class="muted" style="font-size: 13px">Defaults for new vacancies</span></div>
+              <sc-for list="{{ ai }}" as="a" hint-placeholder-count="4">
+                <label style="display: flex; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--line); align-items: flex-start; cursor: pointer">
+                  <input type="checkbox" checked="{{ a.on }}" onChange="{{ a.toggle }}" style="width: 16px; height: 16px; margin-top: 2px; accent-color: var(--forest)">
+                  <span style="flex: 1"><span style="font-weight: 600">{{ a.t }}</span><br><span class="muted" style="font-size: 13.5px">{{ a.d }}</span></span>
+                  <span class="mono muted" style="font-size: 11.5px">{{ a.model }}</span>
+                </label>
+              </sc-for>
+            </div>
+            <div class="panel">
+              <div class="ph"><h2 class="h3">Excluded from AI processing by design</h2><span class="tag">Locked</span></div>
+              <div class="pb" style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tag">Photographs</span><span class="tag">Date of birth</span><span class="tag">Home address</span><span class="tag">Gender or title</span><span class="tag">Nationality</span><span class="tag">Marital status</span><span class="tag">Equal-opportunity survey answers</span></div>
+            </div>
+            <div class="panel pb" style="display: flex; flex-direction: column; gap: 10px">
+              <label class="lbl" for="disc" style="margin: 0">Candidate-facing AI notice</label>
+              <textarea id="disc" class="inp" onInput="{{ dirty }}" style="font-family: var(--serif); font-size: 14px" value="{{ notice }}"></textarea>
+              <div class="hint" style="margin: 0">Shown on every application form and in the candidate’s privacy settings.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sData }}" hint-placeholder-val="{{ false }}">
+            <div class="panel pb" style="display: flex; flex-direction: column; gap: 14px">
+              <div><label class="lbl" for="r1">Keep candidate data for</label><select id="r1" class="inp" style="max-width: 320px" onChange="{{ dirty }}"><option>12 months after vacancy closes</option><option>6 months</option><option>24 months, with consent</option></select></div>
+              <div><label class="lbl" for="r2">AI audit records</label><select id="r2" class="inp" style="max-width: 320px" onChange="{{ dirty }}"><option>Keep for 36 months</option><option>Keep for 24 months</option></select><div class="hint">Audit records hold references, not resume text.</div></div>
+              <div style="display: flex; gap: 8px"><button class="btn">Export all data</button><button class="btn btn-danger">Request deletion…</button></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sInt }}" hint-placeholder-val="{{ false }}">
+            <div class="panel">
+              <sc-for list="{{ ints }}" as="i" hint-placeholder-count="3"><div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line)"><span class="av">{{ i.a }}</span><span style="flex: 1"><strong>{{ i.n }}</strong><br><span class="muted" style="font-size: 13.5px">{{ i.d }}</span></span><span class="{{ i.tag }}">{{ i.s }}</span></div></sc-for>
+              <div style="padding: 12px 16px" class="muted">Prototype: integrations are illustrative and not connected.</div>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+    <sc-if value="{{ isDirty }}" hint-placeholder-val="{{ false }}">
+      <div style="position: sticky; bottom: 0; background: var(--ink); color: var(--parch); padding: 10px 28px; display: flex; gap: 10px; align-items: center"><span style="flex: 1; font-size: 13px">You have unsaved changes.</span><button class="btn btn-sm" style="background: transparent; color: var(--parch); border-color: #4C5D59" onClick="{{ discard }}">Discard</button><button class="btn btn-sm" onClick="{{ save }}">Save changes</button></div>
+    </sc-if>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sec: 'ai', dirty: false, ai: { ext: true, ev: true, sem: true, desk: true, jd: true }, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const secs = [['gen','General'],['ai','AI & privacy'],['data','Data & retention'],['int','Integrations']].map(([k, l]) => ({ l, cur: s.sec === k ? 'page' : 'false', pick: () => this.setState({ sec: k }),
+      st: 'text-align:left;padding:9px 10px;border:0;border-radius:4px;font:' + (s.sec === k ? '600' : '400') + ' 13px var(--sans);color:#192C29;cursor:pointer;background:' + (s.sec === k ? '#EFEDE4' : 'transparent') }));
+    const A = [['ext','Resume extraction','Editable, source-linked records from uploaded documents.','extract-v3.2'],['ev','Evidence matching','Finds passages for approved requirements. No scores.','evidence-v2.4'],['sem','Semantic search','Plain-language search over extracted documents.','search-v1.9'],['desk','Intelligence desk','Multi-step tasks. Every data change requires approval.','desk-v0.8'],['jd','Writing assistant','Job description and question drafting.','write-v2.1']];
+    const ai = A.map(([k, t, d, model]) => ({ t, d, model, on: s.ai[k], toggle: () => this.setState({ ai: { ...s.ai, [k]: !s.ai[k] }, dirty: true }) }));
+    const ints = [['GW','Google Workspace','Calendar availability for scheduling','Connected','tag t-forest'],['SL','Slack','Approval requests and mentions','Connected','tag t-forest'],['WD','Workday','Hand over hired candidates','Not connected','tag']].map(([a, n, d, st, tag]) => ({ a, n, d, s: st, tag }));
+    return { secs, sGen: s.sec === 'gen', sAi: s.sec === 'ai', sData: s.sec === 'data', sInt: s.sec === 'int', ai, ints, isDirty: s.dirty,
+      notice: 'Northstar uses software to organise your application and find where your experience matches each requirement. People at Northstar make every decision, and you can ask us to review your application without AI assistance.',
+      dirty: () => this.setState({ dirty: true }), discard: () => this.setState({ dirty: false, ai: { ext: true, ev: true, sem: true, desk: true, jd: true } }),
+      save: () => this.setState({ dirty: false, toast: 'Settings saved. Changes apply to new vacancies; existing ones keep their settings.' }), toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

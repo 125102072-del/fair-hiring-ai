@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh" style="min-height: 100vh; display: flex; flex-wrap: wrap">
+  <section style="flex: 1 1 480px; display: flex; flex-direction: column; padding: 28px 32px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink)">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#192C29"></rect><path d="M6 8h12M6 12h7M6 16h9" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.2" fill="#C98257"></circle></svg>
+      <span style="font-weight: 600; font-size: 15px">Fair Hiring AI</span>
+    </a>
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0">
+      <div style="width: min(380px, 100%); display: flex; flex-direction: column; gap: 18px">
+        <div><h1 class="pg">Sign in</h1><p class="muted" style="margin: 6px 0 0">Welcome back. Use your work account.</p></div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <a class="btn btn-lg" href="Workspaces.dc.html" style="width: 100%">Continue with Google Workspace</a>
+          <a class="btn btn-lg" href="Workspaces.dc.html" style="width: 100%">Continue with Microsoft Entra ID</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px" class="mono muted"><hr class="rule" style="flex: 1"><span style="font-size: 11px">or with email</span><hr class="rule" style="flex: 1"></div>
+        <div><label class="lbl" for="em">Work email</label><input id="em" type="email" autocomplete="username" class="{{ emCls }}" value="{{ email }}" onInput="{{ onEmail }}" aria-invalid="{{ emInvalid }}" aria-describedby="em-e">
+          <sc-if value="{{ emErr }}" hint-placeholder-val="{{ false }}"><div id="em-e" class="errtx">{{ emErr }}</div></sc-if></div>
+        <div><div style="display: flex; justify-content: space-between"><label class="lbl" for="pw">Password</label><a href="SignIn.dc.html" style="font-size: 12px">Forgot password?</a></div>
+          <input id="pw" type="password" autocomplete="current-password" class="{{ pwCls }}" value="{{ pw }}" onInput="{{ onPw }}" aria-invalid="{{ pwInvalid }}">
+          <sc-if value="{{ pwErr }}" hint-placeholder-val="{{ false }}"><div class="errtx">{{ pwErr }}</div></sc-if></div>
+        <sc-if value="{{ valid }}" hint-placeholder-val="{{ true }}"><a class="btn btn-pri btn-lg" href="Workspaces.dc.html" style="width: 100%">Sign in</a></sc-if>
+        <sc-if value="{{ invalid }}" hint-placeholder-val="{{ false }}"><button class="btn btn-pri btn-lg" style="width: 100%" onClick="{{ submit }}">Sign in</button></sc-if>
+        <div style="font-size: 12px; padding: 10px 12px; border: 1px dashed var(--line-2); border-radius: 4px; color: var(--stone)">Prototype: no real credentials are needed or stored. The fields are pre-filled with the demo recruiter.</div>
+        <p style="margin: 0; font-size: 13px">New to Fair Hiring AI? <a href="Register.dc.html">Create an account</a></p>
+      </div>
+    </div>
+  </section>
+  <aside style="flex: 1 1 420px; background: var(--ink); color: var(--parch); padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+    <div class="mono" style="font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #C9D2CE">Principle 2 of 5</div>
+    <blockquote class="serif" style="margin: 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; font-weight: 400; letter-spacing: -.01em">“Absence of evidence in a resume is a question to ask, not an answer to record.”</blockquote>
+    <div style="font-size: 13px; color: #C9D2CE; max-width: 420px">From the Fair Hiring AI design principles. Every finding links to its source; every decision belongs to a named person.</div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { email: 'maya.lindqvist@northstar.example', pw: 'demo-password', tried: false }; }
+  renderVals() {
+    const s = this.state;
+    const emOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email), pwOk = s.pw.length >= 8;
+    const emErr = s.tried && !emOk ? (s.email ? 'Enter an email address like name@company.com.' : 'Enter your work email.') : '';
+    const pwErr = s.tried && !pwOk ? 'Passwords are at least 8 characters.' : '';
+    return { email: s.email, pw: s.pw, onEmail: (e) => this.setState({ email: e.target.value }), onPw: (e) => this.setState({ pw: e.target.value }),
+      emErr, pwErr, emCls: emErr ? 'inp err' : 'inp', pwCls: pwErr ? 'inp err' : 'inp', emInvalid: emErr ? 'true' : 'false', pwInvalid: pwErr ? 'true' : 'false',
+      valid: emOk && pwOk, invalid: !(emOk && pwOk), submit: () => this.setState({ tried: true }) };
+  }
+}
+</script>
+</body>
+</html>

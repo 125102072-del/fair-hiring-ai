@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open roles — Northstar Technologies</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh cand" style="min-height: 100vh; background: var(--paper); font-size: 15px">
+  <dc-import name="CandHeader" active="jobs" hint-size="100%,72px"></dc-import>
+  <main style="max-width: 1160px; margin: 0 auto; padding: 48px 20px 72px; display: flex; flex-direction: column; gap: 24px">
+    <div><h1 class="serif" style="margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -.015em">Open roles</h1><p class="muted" style="margin: 6px 0 0">Every role lists its salary range and what the interviews cover.</p></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end">
+      <div style="flex: 1 1 320px"><label class="lbl" for="js">Search</label><input id="js" class="inp" style="height: 44px; font-size: 15px" placeholder="Role, skill or team" value="{{ q }}" onInput="{{ onQ }}"></div>
+      <div style="flex: 0 1 220px"><label class="lbl" for="jt">Team</label><select id="jt" class="inp" style="height: 44px; font-size: 15px" onChange="{{ onTeam }}"><option value="">All teams</option><option>Engineering</option><option>Platform</option><option>Machine Learning</option><option>Design</option><option>Infrastructure</option></select></div>
+      <fieldset style="border: 0; padding: 0; margin: 0; flex: 0 1 auto"><legend class="lbl">Working pattern</legend>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button class="{{ m.cls }}" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="min-height: 44px">{{ m.l }}</button></sc-for></div></fieldset>
+    </div>
+    <div class="mono muted" style="font-size: 13px" aria-live="polite">{{ count }}</div>
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr))">
+      <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+        <li><a href="JobPost.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--ink); height: 100%; background: var(--paper)">
+          <span class="eyebrow">{{ r.team }}</span>
+          <span class="serif" style="font-size: 23px; font-weight: 500; line-height: 1.2">{{ r.t }}</span>
+          <span style="font-size: 14px; color: var(--ink-2); line-height: 1.5">{{ r.d }}</span>
+          <span style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px"><span class="tag">{{ r.loc }}</span><span class="tag">{{ r.mode }}</span><span class="tag mono">{{ r.pay }}</span></span>
+        </a></li>
+      </sc-for>
+    </ul>
+    <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+      <div class="empty" style="font-size: 15px">No roles match right now. <button class="btn" onClick="{{ reset }}" style="margin-left: 8px">Clear filters</button><div style="margin-top: 12px; font-size: 14px">Want to hear about future roles? <a href="Privacy.dc.html">Join the talent community</a> — you can leave any time.</div></div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: '', team: '', mode: '' }; }
+  renderVals() {
+    const s = this.state;
+    const R = [['Full Stack Software Engineer','Engineering','Dublin','Hybrid','€70k – €88k','React and Node.js across the merchant dashboard and payout services.'],
+      ['Senior Backend Engineer','Platform','EU','Remote','€90k – €110k','Own the ledger and payout scheduling services that move merchants’ money.'],
+      ['Applied AI Engineer','Machine Learning','Dublin','On-site','€85k – €105k','Build and evaluate models for fraud signals and payment routing.'],
+      ['Product Designer','Design','Cork','Hybrid','€62k – €78k','Design onboarding and reporting for merchants who aren’t finance experts.'],
+      ['DevOps Engineer','Infrastructure','Ireland or UK','Remote','€72k – €90k','Keep deployments boring: CI/CD, observability and incident tooling.']];
+    const q = s.q.toLowerCase();
+    const roles = R.filter(r => (!q || (r[0] + r[1] + r[5]).toLowerCase().includes(q)) && (!s.team || r[1] === s.team) && (!s.mode || r[3] === s.mode)).map(([t, team, loc, mode, pay, d]) => ({ t, team, loc, mode, pay, d }));
+    const modes = ['Hybrid','Remote','On-site'].map(l => ({ l, cls: s.mode === l ? 'btn btn-pri' : 'btn', on: s.mode === l ? 'true' : 'false', pick: () => this.setState({ mode: s.mode === l ? '' : l }) }));
+    return { q: s.q, onQ: (e) => this.setState({ q: e.target.value }), onTeam: (e) => this.setState({ team: e.target.value }), modes, roles, none: roles.length === 0,
+      count: roles.length + (roles.length === 1 ? ' role' : ' roles'), reset: () => this.setState({ q: '', team: '', mode: '' }) };
+  }
+}
+</script>
+</body>
+</html>

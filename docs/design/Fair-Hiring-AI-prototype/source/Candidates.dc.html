@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Candidates — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="candidates" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><span>Hiring</span><span>/</span><span style="color: var(--ink)">Candidates</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px"><a class="btn" href="Search.dc.html">Search by evidence</a><button class="btn btn-pri" onClick="{{ addCand }}">Add candidate</button></div>
+    </div>
+    <div class="content">
+      <div><h1 class="pg">Candidates</h1><p class="muted" style="margin: 4px 0 0">180 across 5 open vacancies. Sorted by most recent application.</p></div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <label for="cq" style="position: absolute; left: -9999px">Filter by name</label>
+        <input id="cq" class="inp" style="width: 240px; height: 30px" placeholder="Filter by name or employer" value="{{ q }}" onInput="{{ onQ }}">
+        <label for="cv" style="position: absolute; left: -9999px">Vacancy</label>
+        <select id="cv" class="inp" style="width: 230px; height: 30px" onChange="{{ onJob }}"><option value="">All vacancies</option><option value="J-104">J-104 Full Stack</option><option value="J-098">J-098 Senior Backend</option><option value="J-111">J-111 Applied AI</option><option value="J-087">J-087 Product Designer</option><option value="J-115">J-115 DevOps</option></select>
+        <div class="seg" role="group" aria-label="Stage"><sc-for list="{{ stages }}" as="g" hint-placeholder-count="5"><button class="{{ g.cls }}" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}">{{ g.l }}</button></sc-for></div>
+        <sc-if value="{{ sel }}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 13.5px"><strong>{{ selN }} selected</strong><button class="btn btn-sm" onClick="{{ bulkMsg }}">Message</button><a class="btn btn-sm" href="Pipeline.dc.html">Move in pipeline…</a></span></sc-if>
+      </div>
+      <div class="panel">
+        <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px"><span class="skel" style="height: 14px; width: 40%"></span><span class="skel" style="height: 14px; width: 70%"></span><span class="skel" style="height: 14px; width: 55%"></span><span class="skel" style="height: 14px; width: 62%"></span></div>
+        </sc-if>
+        <sc-if value="{{ show }}" hint-placeholder-val="{{ true }}">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th style="width: 32px"><span style="position: absolute; left: -9999px">Select</span></th><th>Candidate</th><th>Vacancy</th><th>Stage</th><th>Evidence against requirements</th><th>Source</th><th>Applied</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="c" hint-placeholder-count="10">
+                <tr>
+                  <td><input type="checkbox" checked="{{ c.on }}" onChange="{{ c.toggle }}" aria-label="{{ c.aria }}" style="accent-color: var(--forest); width: 15px; height: 15px"></td>
+                  <td><a href="CandidateProfile.dc.html" style="color: var(--ink); font-weight: 600; text-decoration: none">{{ c.n }}</a><div class="muted" style="font-size: 13px">{{ c.cur }}</div></td>
+                  <td class="mono muted" style="font-size: 12.5px">{{ c.j }}</td>
+                  <td><span class="tag">{{ c.s }}</span></td>
+                  <td class="tnum" style="font-size: 13px"><a href="Evidence.dc.html" style="color: var(--ink-2); text-decoration: none">{{ c.e }}</a></td>
+                  <td class="muted">{{ c.src }}</td>
+                  <td class="mono muted" style="font-size: 12px">{{ c.d }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table></div>
+          <div style="display: flex; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px" class="muted"><span>{{ shown }}</span><span>Page 1 of 15</span></div>
+        </sc-if>
+        <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+          <div class="empty" style="margin: 16px">No candidates match. Try a different stage, or <a href="Search.dc.html">search by documented experience</a>.</div>
+        </sc-if>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: '', job: '', stage: 'All', sel: {}, loading: false, toast: '' }; }
+  renderVals() {
+    const s = this.state;
+    const C = [
+      ['Niamh O’Connor','Graduate Engineer, Brightwave','J-104','Applied','4 found · 2 clarify · 2 not evidenced','Careers site','5 Dec'],
+      ['Rahul Menon','Software Engineer, Tessellate','J-104','Screening','5 found · 1 clarify · 2 not evidenced','Referral','5 Dec'],
+      ['Ines Duarte','ML Engineer, Corvid Health','J-111','Applied','7 found · 0 clarify · 1 not evidenced','LinkedIn','4 Dec'],
+      ['Chen Wei','Backend Engineer, Parcelpoint','J-098','Interview','6 found · 2 clarify · 0 not evidenced','Careers site','4 Dec'],
+      ['Sara Okonjo-Reid','Senior Engineer, Ledgerline','J-104','Screening','6 found · 1 clarify · 1 not evidenced','Careers site','3 Dec'],
+      ['Owen Brady','Site Reliability Eng., Halden','J-115','Applied','Extraction failed — retry','Careers site','3 Dec'],
+      ['Aisling Fitzgerald','Staff Engineer, Kinfolk Apps','J-104','Interview','7 found · 1 clarify · 0 not evidenced','Referral','1 Dec'],
+      ['Grace Adeyemi','Senior Product Designer, Lumen','J-087','Interview','6 found · 1 clarify · 1 not evidenced','Careers site','30 Nov'],
+      ['Léa Martin','Software Engineer, Vélo Data','J-098','Screening','5 found · 2 clarify · 1 not evidenced','LinkedIn','29 Nov'],
+      ['Tom Gallagher','Frontend Lead, Quayside','J-104','Assessment','6 found · 0 clarify · 2 not evidenced','Careers site','28 Nov'],
+      ['Kwame Asante','Senior Engineer, Marlowe Bank','J-098','Interview','6 found · 1 clarify · 1 not evidenced','Agency','26 Nov'],
+      ['Marco Bianchi','Platform Engineer, Ferrovia','J-115','Screening','5 found · 1 clarify · 2 not evidenced','Careers site','25 Nov'],
+      ['Fionn Walsh','Contract Developer','J-104','Applied','5 found · 2 clarify · 1 not evidenced','Careers site','24 Nov']
+    ];
+    const q = s.q.toLowerCase();
+    const list = C.filter(c => (!q || (c[0] + c[1]).toLowerCase().includes(q)) && (!s.job || c[2] === s.job) && (s.stage === 'All' || c[3] === s.stage));
+    const rows = list.map(([n, cur, j, st, e, src, d]) => ({ n, cur, j, s: st, e, src, d, on: !!s.sel[n], aria: 'Select ' + n,
+      toggle: () => { const x = { ...s.sel }; if (x[n]) delete x[n]; else x[n] = true; this.setState({ sel: x }); } }));
+    const refilter = (patch) => { this.setState({ ...patch, loading: true }); setTimeout(() => this.setState({ loading: false }), 450); };
+    const stages = ['All','Applied','Screening','Assessment','Interview'].map(l => ({ l, cls: s.stage === l ? 'on' : '', on: s.stage === l ? 'true' : 'false', pick: () => refilter({ stage: l }) }));
+    const selN = Object.keys(s.sel).length;
+    return { q: s.q, onQ: (e) => this.setState({ q: e.target.value }), onJob: (e) => refilter({ job: e.target.value }), stages,
+      rows, loading: s.loading, show: !s.loading && rows.length > 0, none: !s.loading && rows.length === 0, shown: 'Showing ' + rows.length + ' of 180',
+      sel: selN > 0, selN, bulkMsg: () => this.setState({ toast: 'Draft message opened for ' + selN + ' candidates. Nothing is sent until you press Send.' }),
+      addCand: () => this.setState({ toast: 'Upload a resume or enter details manually — opens in the add-candidate dialog.' }),
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

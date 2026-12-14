@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your applications — Northstar careers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh cand" style="min-height: 100vh; background: var(--parch); font-size: 15px">
+  <dc-import name="CandHeader" active="account" hint-size="100%,72px"></dc-import>
+  <main style="max-width: 720px; margin: 0 auto; padding: 24px 18px 48px; display: flex; flex-direction: column; gap: 20px">
+    <div><div class="eyebrow">Signed in as sara.okonjoreid@example.com</div><h1 class="serif" style="margin: 6px 0 0; font-size: 30px; font-weight: 500; line-height: 1.15">Hello, Sara</h1></div>
+
+    <section aria-labelledby="todo-h" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 id="todo-h" class="eyebrow">To do</h2>
+      <sc-for list="{{ todos }}" as="t" hint-placeholder-count="2">
+        <a href="{{ t.href }}" style="display: flex; gap: 12px; align-items: center; padding: 16px; background: var(--paper); border: 1px solid {{ t.border }}; border-radius: 8px; text-decoration: none; color: var(--ink); min-height: 44px">
+          <span class="{{ t.g }}"></span>
+          <span style="flex: 1"><span style="font-weight: 600; display: block">{{ t.t }}</span><span class="muted" style="font-size: 13.5px">{{ t.d }}</span></span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </sc-for>
+    </section>
+
+    <section aria-labelledby="app-h" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 id="app-h" class="eyebrow">Applications</h2>
+      <article style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden">
+        <div style="padding: 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><span class="serif" style="font-size: 21px; font-weight: 500">Full Stack Software Engineer</span></div>
+          <div class="muted" style="font-size: 13.5px">Applied 3 Dec · Dublin, hybrid</div>
+        </div>
+        <ol aria-label="Progress" style="list-style: none; margin: 0; padding: 0 18px 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 1px; background: {{ s.c }}"></span><span style="font-size: 12.5px; color: {{ s.tc }}; font-weight: {{ s.w }}">{{ s.l }}</span></li></sc-for>
+        </ol>
+        <div style="border-top: 1px solid var(--line); padding: 14px 18px; background: #FBFAF6; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-weight: 600">Technical conversation · Mon 7 Dec, 10:00</div>
+          <div class="muted" style="font-size: 13.5px">60 minutes on video with Aoife Brennan and Maya Lindqvist. No live coding.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px"><button class="btn" style="min-height: 44px" onClick="{{ cal }}">Add to calendar</button><button class="btn" style="min-height: 44px" onClick="{{ resched }}">Ask to reschedule</button></div>
+        </div>
+        <a href="Timeline.dc.html" style="display: flex; justify-content: space-between; padding: 14px 18px; border-top: 1px solid var(--line); text-decoration: none; min-height: 44px; align-items: center"><span>See full timeline</span><span aria-hidden="true">→</span></a>
+      </article>
+      <article style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: flex; justify-content: space-between; gap: 12px; align-items: center">
+        <div><div style="font-weight: 600">Frontend Engineer</div><div class="muted" style="font-size: 13.5px">March 2025 · you withdrew</div></div><span class="tag">Closed</span>
+      </article>
+    </section>
+
+    <section aria-labelledby="msg-h" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 id="msg-h" class="eyebrow">Messages</h2>
+      <div style="background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; display: flex; gap: 12px">
+        <span class="av">ML</span><div><div style="font-size: 13.5px"><strong>Maya Lindqvist</strong> <span class="muted">· Recruiter · 5 Dec</span></div><p style="margin: 4px 0 0; font-size: 14.5px; line-height: 1.55">Hi Sara — thanks for applying. We’d love to talk on Monday. The conversation will cover your Node.js work and how you approach testing. Reply here if anything would make the day easier.</p></div>
+      </div>
+    </section>
+    <a href="Privacy.dc.html" style="font-size: 14px; display: inline-flex; min-height: 44px; align-items: center">Profile and privacy settings</a>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="left: 16px; right: 16px"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1250}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { toast: '' }; }
+  renderVals() {
+    const steps = ['Applied','Review','Talk','Panel','Decision'].map((l, i) => ({ l, c: i < 2 ? '#245C4B' : i === 2 ? '#B46D45' : '#E4E1D7', tc: i <= 2 ? '#192C29' : '#5C6863', w: i === 2 ? '600' : '400' }));
+    const todos = [['Choose your technical format','Take-home exercise or talk through past work · by 9 Dec','Assessment.dc.html','g g-clar','#E7C7B1'],['Optional equal-opportunities survey','Stored separately. Never seen by the hiring team.','Privacy.dc.html','g g-miss','#E4E1D7']]
+      .map(([t, d, href, g, border]) => ({ t, d, href, g, border }));
+    return { steps, todos, cal: () => this.setState({ toast: 'Calendar file ready (prototype).' }), resched: () => this.setState({ toast: 'Maya has been asked to suggest new times.' }), toast: this.state.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

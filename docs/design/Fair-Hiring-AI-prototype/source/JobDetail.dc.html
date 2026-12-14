@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Full Stack Software Engineer — job workspace</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="jobs" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><a href="Jobs.dc.html">Jobs</a><span>/</span><span style="color: var(--ink)">J-104</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap"><a class="btn" href="JobPost.dc.html">Public posting ↗</a><a class="btn" href="JobEditor.dc.html">Edit vacancy</a><a class="btn btn-pri" href="Pipeline.dc.html">Open pipeline</a></div>
+    </div>
+    <div class="content">
+      <header style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; gap: 10px; align-items: center"><span class="tag t-forest">Open</span><span class="mono muted" style="font-size: 12px">posted 18 Nov · closes 19 Dec · Engineering</span></div>
+        <h1 class="pg" style="font-size: 32px">Full Stack Software Engineer</h1>
+        <div style="display: flex; gap: 8px 28px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2)">
+          <span>Dublin · hybrid</span><span>€70,000 – €88,000</span><span>Hiring manager <strong>Aoife Brennan</strong></span><span>Recruiter <strong>Maya Lindqvist</strong></span>
+        </div>
+      </header>
+      <div style="display: flex; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); flex-wrap: wrap">
+        <sc-for list="{{ stages }}" as="g" hint-placeholder-count="6">
+          <a href="Pipeline.dc.html" style="flex: 1 1 120px; padding: 12px 16px; border-right: 1px solid var(--line); text-decoration: none; color: var(--ink)"><div class="eyebrow" style="font-size: 11.5px">{{ g.l }}</div><div class="num" style="margin-top: 6px">{{ g.n }}</div></a>
+        </sc-for>
+      </div>
+      <div class="tabs" role="tablist"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+
+      <sc-if value="{{ tReq }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+          <section class="panel" style="flex: 2 1 560px; min-width: 0">
+            <div class="ph"><h2 class="h3">Approved requirements · v3</h2><span class="mono muted" style="font-size: 12px">Aoife Brennan · 26 Nov</span></div>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Requirement</th><th>Priority</th><th>Documented in</th></tr></thead><tbody>
+              <sc-for list="{{ reqs }}" as="r" hint-placeholder-count="8"><tr><td>{{ r.t }}</td><td><span class="{{ r.pc }}">{{ r.p }}</span></td><td class="tnum" style="font-size: 13px">{{ r.c }} of 31 extracted resumes</td></tr></sc-for>
+            </tbody></table></div>
+            <div style="padding: 10px 16px; font-size: 13px; border-top: 1px solid var(--line)" class="muted">“Documented in” counts resumes where a passage was found. It describes the documents, not the applicant pool’s ability.</div>
+          </section>
+          <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+            <section class="panel"><div class="ph"><h2 class="h3">Requirement approvals</h2><a href="JobEditor.dc.html" style="font-size: 13px">Propose a change</a></div>
+              <ol style="list-style: none; margin: 0; padding: 4px 16px 10px">
+                <li style="padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px"><span class="tag t-forest">v3 · approved</span> <strong>Aoife Brennan</strong> · 26 Nov<div class="muted" style="font-size: 13px">Removed “degree required”. Current version used for evidence review.</div></li>
+                <li style="padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px"><span class="tag">v2 · edited</span> <strong>Maya Lindqvist</strong> · 21 Nov<div class="muted" style="font-size: 13px">Moved cloud deployment to nice-to-have.</div></li>
+                <li style="padding: 8px 0; font-size: 13.5px"><span class="tag">v1 · drafted</span> <strong>Maya Lindqvist</strong> · 18 Nov<div class="muted" style="font-size: 13px">4 of 6 AI-suggested requirements accepted.</div></li>
+              </ol></section>
+            <section class="panel"><div class="ph"><h2 class="h3">Interview plan</h2><a href="Questions.dc.html" style="font-size: 13px">Edit questions</a></div>
+              <ol style="margin: 0; padding: 8px 16px 12px 34px; font-size: 13px; display: flex; flex-direction: column; gap: 8px"><li>Recruiter screen · 30 min</li><li>Technical conversation · 60 min · Aoife Brennan</li><li>Take-home review · <span class="muted">optional</span></li><li>Panel · 90 min · scorecard required</li></ol></section>
+            <section class="panel"><div class="ph"><h2 class="h3">Next interviews</h2></div>
+              <div class="pb" style="font-size: 13px; display: flex; flex-direction: column; gap: 8px"><div><span class="mono">Mon 7 · 10:00</span> Sara Okonjo-Reid</div><div><a href="Scheduling.dc.html">Aisling Fitzgerald</a> <span class="muted">· panel not yet scheduled</span></div></div></section>
+          </aside>
+        </div>
+      </sc-if>
+      <sc-if value="{{ tCand }}" hint-placeholder-val="{{ false }}">
+        <section class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Candidate</th><th>Stage</th><th>Evidence</th><th>Applied</th><th></th></tr></thead><tbody>
+          <sc-for list="{{ cands }}" as="c" hint-placeholder-count="6"><tr><td><a href="CandidateProfile.dc.html" style="font-weight: 600; color: var(--ink); text-decoration: none">{{ c.n }}</a></td><td><span class="tag">{{ c.s }}</span></td><td class="tnum" style="font-size: 13px">{{ c.e }}</td><td class="mono muted" style="font-size: 12px">{{ c.d }}</td><td style="text-align: right"><a class="btn btn-sm" href="Evidence.dc.html">Evidence</a></td></tr></sc-for>
+        </tbody></table></section>
+      </sc-if>
+      <sc-if value="{{ tAct }}" hint-placeholder-val="{{ false }}">
+        <section class="panel"><ol style="list-style: none; margin: 0; padding: 4px 16px">
+          <sc-for list="{{ acts }}" as="a" hint-placeholder-count="5"><li style="display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px"><span class="mono muted" style="font-size: 12px">{{ a.w }}</span><span>{{ a.t }}</span></li></sc-for>
+        </ol></section>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'req' }; }
+  renderVals() {
+    const s = this.state;
+    const tabs = [['req','Requirements & plan'],['cand','Candidates 38'],['act','Activity']].map(([k,l]) => ({ l, cls: s.tab === k ? 'tab on' : 'tab', sel: s.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k }) }));
+    const stages = [['Applied',17],['Screening',9],['Assessment',5],['Interview',5],['Offer',2],['Hired',0]].map(([l,n]) => ({ l, n }));
+    const reqs = [['3+ years building production apps in React','Must',24],['Server-side development with Node.js','Must',19],['TypeScript in production code','Must',21],['Relational database design','Must',16],['Automated testing practice','Must',11],['Cloud deployment (AWS or GCP)','Nice',13],['Accessibility (WCAG) experience','Nice',5],['Mentoring or code review','Nice',14]]
+      .map(([t,p,c]) => ({ t, p, c, pc: p === 'Must' ? 'tag t-ink' : 'tag' }));
+    const cands = [['Niamh O’Connor','Applied','4 found · 2 clarify · 2 not evidenced','5 Dec'],['Rahul Menon','Screening','5 found · 1 clarify · 2 not evidenced','5 Dec'],['Sara Okonjo-Reid','Screening','6 found · 1 clarify · 1 not evidenced','3 Dec'],['Aisling Fitzgerald','Interview','7 found · 1 clarify · 0 not evidenced','1 Dec'],['Tom Gallagher','Assessment','6 found · 0 clarify · 2 not evidenced','28 Nov'],['Fionn Walsh','Applied','5 found · 2 clarify · 1 not evidenced','24 Nov']].map(([n,s2,e,d]) => ({ n, s: s2, e, d }));
+    const acts = [['Today 14:20','Maya Lindqvist recorded an evidence review for Sara Okonjo-Reid'],['Today 10:58','Intelligence desk proposed saving questions for 3 candidates (awaiting approval)'],['Yesterday','Oisín Kelly moved Aisling Fitzgerald to Interview — “all must-haves confirmed”'],['26 Nov','Aoife Brennan approved requirements v3 (removed “degree required”)'],['18 Nov','Vacancy published on the careers site']].map(([w,t]) => ({ w, t }));
+    return { tabs, stages, reqs, cands, acts, tReq: s.tab === 'req', tCand: s.tab === 'cand', tAct: s.tab === 'act' };
+  }
+}
+</script>
+</body>
+</html>

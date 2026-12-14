@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Choose a workspace — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 10px; padding: 16px 32px; border-bottom: 1px solid var(--line)">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#192C29"></rect><path d="M6 8h12M6 12h7M6 16h9" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.2" fill="#C98257"></circle></svg>
+    <span style="font-weight: 600">Fair Hiring AI</span>
+    <span class="muted" style="margin-left: auto; font-size: 13px">maya.lindqvist@northstar.example</span><a href="SignIn.dc.html" style="font-size: 13px">Sign out</a>
+  </header>
+  <main style="width: min(720px, 100%); margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 24px">
+    <div><h1 class="pg" style="font-size: 34px">Choose a workspace</h1><p class="muted" style="margin: 6px 0 0">Each workspace keeps its own candidates, settings and audit log.</p></div>
+    <div style="border-top: 1px solid var(--ink)">
+      <sc-for list="{{ ws }}" as="w" hint-placeholder-count="2">
+        <a href="Overview.dc.html" style="display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+          <span style="width: 44px; height: 44px; border-radius: 6px; background: {{ w.bg }}; color: #F7F6F1; display: flex; align-items: center; justify-content: center" class="mono">{{ w.ini }}</span>
+          <span><span class="serif" style="font-size: 20px; font-weight: 500">{{ w.n }}</span><br><span class="muted" style="font-size: 12.5px">{{ w.d }}</span></span>
+          <span style="display: flex; gap: 10px; align-items: center"><span class="tag">{{ w.role }}</span><span aria-hidden="true">→</span></span>
+        </a>
+      </sc-for>
+      <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; padding: 18px 4px; border-bottom: 1px solid var(--line)">
+          <span style="width: 44px; height: 44px; border-radius: 6px; border: 1.5px dashed var(--line-2); display: flex; align-items: center; justify-content: center" class="mono muted">HL</span>
+          <span><span class="serif" style="font-size: 20px; font-weight: 500">Halden Labs</span><br><span class="muted" style="font-size: 12.5px">Invited by Rory Doyle as Interviewer · expires 12 Dec</span></span>
+          <span style="display: flex; gap: 8px"><button class="btn btn-sm" onClick="{{ decline }}">Decline</button><button class="btn btn-sm btn-pri" onClick="{{ accept }}">Accept</button></span>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 13px; padding: 10px 12px; background: var(--forest-tint); border-radius: 4px">{{ msg }}</div></sc-if>
+    <a class="btn" href="Onboarding.dc.html" style="align-self: flex-start">Create a new organisation</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pending: true, joined: false, msg: '' }; }
+  renderVals() {
+    const s = this.state;
+    const ws = [['NT','#192C29','Northstar Technologies · Talent','5 open vacancies · 180 candidates · last opened today','Senior Recruiter'],
+                ['NG','#245C4B','Northstar · Graduate programme','2 open vacancies · 61 candidates','Recruiter']];
+    if (s.joined) ws.push(['HL','#8E512E','Halden Labs','1 vacancy assigned to you','Interviewer']);
+    return { ws: ws.map(([ini, bg, n, d, role]) => ({ ini, bg, n, d, role })), pending: s.pending, msg: s.msg,
+      accept: () => this.setState({ pending: false, joined: true, msg: 'You joined Halden Labs as an Interviewer.' }),
+      decline: () => this.setState({ pending: false, msg: 'Invitation declined. Rory Doyle has been told.' }) };
+  }
+}
+</script>
+</body>
+</html>

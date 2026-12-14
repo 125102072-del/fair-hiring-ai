@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Extraction review — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="candidates" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><a href="Candidates.dc.html">Candidates</a><span>/</span><a href="CandidateProfile.dc.html">Sara Okonjo-Reid</a><span>/</span><span style="color: var(--ink)">Extraction review</span></div>
+      <nav aria-label="Candidate views" style="display: flex; gap: 18px; margin-left: 20px">
+        <a class="tab" href="CandidateProfile.dc.html">Profile</a><a class="tab" href="ResumeViewer.dc.html">Resume</a><a class="tab on" href="Extraction.dc.html" aria-current="page">Extraction</a><a class="tab" href="Evidence.dc.html">Evidence</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 8px"><button class="btn" onClick="{{ acceptClear }}">Accept all clear fields</button><a class="btn btn-pri" href="Evidence.dc.html">Continue to evidence</a></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; flex: 1; align-items: stretch">
+      <nav aria-label="Review queue" style="flex: 1 1 220px; max-width: 250px; border-right: 1px solid var(--line); padding: 16px 0; background: var(--parch)">
+        <div class="eyebrow" style="padding: 0 16px 8px">Queue · 4 documents</div>
+        <sc-for list="{{ queue }}" as="d" hint-placeholder-count="4">
+          <a href="Extraction.dc.html" aria-current="{{ d.cur }}" style="{{ d.st }}"><span style="font-weight: 600; font-size: 13px">{{ d.n }}</span><span class="muted" style="font-size: 12.5px">{{ d.m }}</span></a>
+        </sc-for>
+      </nav>
+      <section style="flex: 3 1 600px; min-width: 0; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; gap: 16px; align-items: end; flex-wrap: wrap">
+          <div style="flex: 1"><h1 class="pg">Extracted record</h1><p class="muted" style="margin: 4px 0 0">From resume.pdf · model extract-v3.2 <span class="ai" style="margin-left: 6px">simulated</span></p></div>
+          <div style="width: 240px"><div style="display: flex; justify-content: space-between; font-size: 13px"><span>Reviewed</span><span class="mono tnum">{{ done }} / {{ total }}</span></div><div class="bar" style="margin-top: 6px"><i style="width: {{ pct }}; background: var(--forest)"></i></div></div>
+        </div>
+        <div style="font-size: 13.5px; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); border-radius: 6px; display: flex; gap: 10px; align-items: center">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#5C6863" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>
+          Name, contact details, photo and date of birth are stored but were <strong>not</strong> sent to the extraction model.
+        </div>
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+          <section class="panel">
+            <div class="ph"><h2 class="h3">{{ g.t }}</h2><span class="mono muted" style="font-size: 12px">{{ g.n }} fields</span></div>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th style="width: 18%">Field</th><th>Extracted value</th><th style="width: 30%">Source</th><th style="width: 200px">Review</th></tr></thead><tbody>
+              <sc-for list="{{ g.rows }}" as="f" hint-placeholder-count="3">
+                <tr>
+                  <td class="muted" style="font-size: 13.5px">{{ f.k }}</td>
+                  <td>
+                    <sc-if value="{{ f.editing }}" hint-placeholder-val="{{ false }}"><input class="inp" value="{{ f.v }}" onInput="{{ f.onV }}" aria-label="{{ f.aria }}" style="height: 30px"></sc-if>
+                    <sc-if value="{{ f.view }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 500">{{ f.v }}</span></sc-if>
+                    <sc-if value="{{ f.unsure }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--copper-ink); margin-top: 3px"><span class="g g-clar"></span>{{ f.unsure }}</div></sc-if>
+                  </td>
+                  <td><a href="ResumeViewer.dc.html" class="mono" style="font-size: 11.5px">{{ f.src }}</a><div class="serif muted" style="font-size: 13px; line-height: 1.4">“{{ f.q }}”</div></td>
+                  <td>
+                    <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
+                      <sc-if value="{{ f.pending }}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 4px"><button class="btn btn-sm btn-forest" onClick="{{ f.ok }}">Accept</button><button class="btn btn-sm" onClick="{{ f.edit }}">{{ f.editLabel }}</button><button class="btn btn-sm btn-ghost" onClick="{{ f.rej }}" aria-label="{{ f.rejAria }}">Reject</button></span></sc-if>
+                      <sc-if value="{{ f.decided }}" hint-placeholder-val="{{ false }}"><span class="{{ f.tag }}">{{ f.state }}</span><button class="btn btn-sm btn-ghost" onClick="{{ f.reset }}">Change</button></sc-if>
+                    </div>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody></table></div>
+          </section>
+        </sc-for>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { st: {}, vals: {}, editing: '' }; }
+  renderVals() {
+    const s = this.state;
+    const G = [
+      ['Work history', [
+        ['w1','Role','Senior Software Engineer, Ledgerline','p.1 ¶6','Senior Software Engineer — Ledgerline, Dublin',''],
+        ['w2','Dates','Mar 2022 – present','p.1 ¶6','Mar 2022 – present',''],
+        ['w3','Role','Software Engineer, Brightwave Logistics','p.2 ¶1','Software Engineer — Brightwave Logistics, Cork',''],
+        ['w4','Role','Graduate Engineer, Brightwave Logistics','p.2 ¶5','Graduate Engineer — Brightwave Logistics','Rotational programme; may not be a distinct role'],
+        ['w5','Total experience','7 years 3 months','computed','Sep 2018 – present','Includes graduate programme']
+      ]],
+      ['Education', [['e1','Degree','BSc Computer Science','p.2 ¶8','BSc Computer Science, Trinity College Dublin',''],['e2','Institution','Trinity College Dublin','p.2 ¶8','Trinity College Dublin, 2014–2018','']]],
+      ['Skills', [['s1','Languages & frameworks','React, TypeScript, Node.js','p.1 ¶7, ¶8 · p.2 ¶3','React and TypeScript… Node.js services',''],['s2','Data','PostgreSQL','p.2 ¶3','Node.js and PostgreSQL services',''],['s3','Tools','Jest, Docker','p.2 ¶10','Jest, Docker',''],['s4','GraphQL','Basic','p.2 ¶10','GraphQL (basic)','Self-described level; not verified by any passage']]]
+    ];
+    const set = (id, v) => this.setState({ st: { ...s.st, [id]: v }, editing: s.editing === id ? '' : s.editing });
+    let done = 0, total = 0;
+    const lab = { ok: ['Accepted', 'tag t-forest'], ed: ['Edited by you', 'tag t-copper'], rej: ['Rejected', 'tag'] };
+    const groups = G.map(([t, rows]) => ({ t, n: rows.length, rows: rows.map(([id, k, v0, src, q, unsure]) => { total++; const st = s.st[id]; if (st) done++;
+      const v = s.vals[id] ?? v0, editing = s.editing === id;
+      return { k, v, src, q, unsure, editing, view: !editing, pending: !st, decided: !!st, state: st ? lab[st][0] : '', tag: st ? lab[st][1] : '',
+        aria: 'Edit ' + k, rejAria: 'Reject ' + k, editLabel: editing ? 'Save' : 'Edit',
+        onV: (e) => this.setState({ vals: { ...s.vals, [id]: e.target.value } }),
+        ok: () => set(id, 'ok'), rej: () => set(id, 'rej'), reset: () => { const x = { ...s.st }; delete x[id]; this.setState({ st: x }); },
+        edit: () => editing ? this.setState({ editing: '', st: { ...s.st, [id]: 'ed' } }) : this.setState({ editing: id }) }; }) }));
+    const queue = [['Sara Okonjo-Reid','J-104 · 2 fields uncertain',true],['Rahul Menon','J-104 · 1 field uncertain',false],['Niamh O’Connor','J-104 · ready',false],['Owen Brady','J-115 · OCR in progress',false]]
+      .map(([n, m, cur]) => ({ n, m, cur: cur ? 'page' : 'false', st: 'display:flex;flex-direction:column;padding:10px 16px;text-decoration:none;color:#192C29;' + (cur ? 'background:#FFFFFF;box-shadow:inset 2px 0 0 #B46D45' : '') }));
+    const accClear = () => { const x = { ...s.st }; G.forEach(([, rows]) => rows.forEach(r => { if (!r[5] && !x[r[0]]) x[r[0]] = 'ok'; })); this.setState({ st: x }); };
+    return { groups, queue, done, total, pct: (done / total * 100) + '%', acceptClear: accClear };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up your organisation — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh" style="min-height: 100vh; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 12px; padding: 16px 32px; border-bottom: 1px solid var(--line)">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#192C29"></rect><path d="M6 8h12M6 12h7M6 16h9" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.2" fill="#C98257"></circle></svg>
+    <span style="font-weight: 600">Organisation setup</span><span class="mono muted" style="font-size: 11px">step {{ n }} of 4</span>
+    <a href="Workspaces.dc.html" style="margin-left: auto; font-size: 13px">Save and finish later</a>
+  </header>
+  <div style="flex: 1; display: flex; flex-wrap: wrap; max-width: 1100px; width: 100%; margin: 0 auto; padding: 40px 32px; gap: 48px">
+    <nav aria-label="Setup steps" style="flex: 0 1 220px">
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+          <li><button onClick="{{ st.go }}" aria-current="{{ st.cur }}" style="{{ st.style }}"><span class="mono" style="font-size: 11px; width: 22px">{{ st.num }}</span>{{ st.t }}</button></li>
+        </sc-for>
+      </ol>
+    </nav>
+    <section style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+      <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 18px; max-width: 560px">
+          <div><h1 class="pg">Tell us about your organisation</h1><p class="muted" style="margin: 6px 0 0">This becomes your workspace and careers site name.</p></div>
+          <div><label class="lbl" for="on">Organisation name</label><input id="on" class="{{ onCls }}" value="{{ org }}" onInput="{{ onOrg }}"><sc-if value="{{ orgErr }}" hint-placeholder-val="{{ false }}"><div class="errtx">Enter your organisation’s name.</div></sc-if></div>
+          <div><label class="lbl" for="sub">Workspace address</label><div style="display: flex"><input id="sub" class="inp" value="{{ slug }}" style="border-radius: 4px 0 0 4px" readonly="{{ true }}"><span class="mono" style="display: flex; align-items: center; padding: 0 10px; border: 1px solid var(--line-2); border-left: 0; border-radius: 0 4px 4px 0; background: var(--parch-2); font-size: 12px">.fairhiring.app</span></div></div>
+          <div style="display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))">
+            <div><label class="lbl" for="sz">Company size</label><select id="sz" class="inp"><option>51–200 people</option><option>201–1,000</option><option>1–50</option></select></div>
+            <div><label class="lbl" for="hq">Primary hiring country</label><select id="hq" class="inp"><option>Ireland</option><option>United Kingdom</option><option>Germany</option></select><div class="hint">Sets the default time zone and currency.</div></div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
+          <div><h1 class="pg">Your hiring stages</h1><p class="muted" style="margin: 6px 0 0">The default pipeline for new vacancies. People move candidates between stages; the AI never does.</p></div>
+          <ol style="list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--paper)">
+            <sc-for list="{{ stages }}" as="g" hint-placeholder-count="6">
+              <li style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line)"><span class="mono muted" style="font-size: 11px; width: 18px">{{ g.i }}</span><span style="flex: 1; font-weight: 500">{{ g.t }}</span><span class="muted" style="font-size: 12px">{{ g.d }}</span><button class="btn btn-sm btn-ghost" onClick="{{ g.rm }}" aria-label="{{ g.aria }}">Remove</button></li>
+            </sc-for>
+          </ol>
+          <div style="display: flex; gap: 8px"><label for="ns" style="position: absolute; left: -9999px">New stage name</label><input id="ns" class="inp" placeholder="Add a stage, e.g. Reference check" value="{{ newStage }}" onInput="{{ onNew }}" style="max-width: 320px"><button class="btn" onClick="{{ addStage }}">Add stage</button></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+          <div><h1 class="pg">AI assistance and privacy</h1><p class="muted" style="margin: 6px 0 0">Switch features on for the whole organisation. Each can be turned off per vacancy later.</p></div>
+          <div style="border: 1px solid var(--line); border-radius: 6px; background: var(--paper)">
+            <sc-for list="{{ ai }}" as="a" hint-placeholder-count="5">
+              <label style="display: flex; gap: 14px; padding: 14px; border-bottom: 1px solid var(--line); cursor: pointer; align-items: flex-start">
+                <input type="checkbox" checked="{{ a.on }}" onChange="{{ a.toggle }}" disabled="{{ a.locked }}" style="width: 16px; height: 16px; margin-top: 2px; accent-color: var(--forest)">
+                <span style="flex: 1"><span style="font-weight: 600">{{ a.t }}</span><br><span class="muted" style="font-size: 12.5px">{{ a.d }}</span></span>
+                <span class="mono" style="font-size: 10.5px; color: var(--stone)">{{ a.st }}</span>
+              </label>
+            </sc-for>
+          </div>
+          <div><label class="lbl" for="ret">Keep candidate data for</label><select id="ret" class="inp" style="max-width: 260px"><option>12 months after the vacancy closes</option><option>6 months</option><option>24 months, with consent</option></select></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
+          <div><h1 class="pg">Invite your team</h1><p class="muted" style="margin: 6px 0 0">You can change roles any time in Team &amp; roles.</p></div>
+          <sc-for list="{{ invites }}" as="v" hint-placeholder-count="3">
+            <div style="display: grid; grid-template-columns: 1fr 180px; gap: 8px"><input class="inp" value="{{ v.e }}" aria-label="Email address"><select class="inp" aria-label="Role"><option>{{ v.r }}</option><option>Recruiter</option><option>Hiring manager</option><option>Interviewer</option><option>Admin</option></select></div>
+          </sc-for>
+          <div class="hint" style="margin-top: 0">Invitations are sent when you finish. Hiring managers only see their own vacancies.</div>
+        </div>
+      </sc-if>
+      <div style="display: flex; gap: 8px; border-top: 1px solid var(--line); padding-top: 18px; max-width: 640px">
+        <button class="btn" onClick="{{ back }}" disabled="{{ atFirst }}">Back</button>
+        <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button class="btn btn-pri" onClick="{{ next }}" style="margin-left: auto">Continue</button></sc-if>
+        <sc-if value="{{ last }}" hint-placeholder-val="{{ false }}"><a class="btn btn-pri" href="Overview.dc.html" style="margin-left: auto">Finish and open workspace</a></sc-if>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { n: 1, org: 'Northstar Technologies', tried: false, newStage: '',
+    stages: [['Applied','Automatic on submission'],['Screening','Evidence review'],['Assessment','Optional per vacancy'],['Interview','Panel and scorecards'],['Offer','Approval required'],['Hired','Closes the application']],
+    ai: { ext: true, ev: true, sem: true, desk: true } }; }
+  renderVals() {
+    const s = this.state;
+    const T = ['Organisation','Hiring stages','AI and privacy','Team'];
+    const steps = T.map((t, i) => { const k = i + 1, cur = k === s.n, done = k < s.n;
+      return { t, num: done ? '✓' : '0' + k, cur: cur ? 'step' : 'false', go: () => this.setState({ n: k }),
+        style: 'display:flex;gap:6px;align-items:center;width:100%;text-align:left;padding:10px 0;border:0;border-top:1px solid #E4E1D7;background:none;font:' + (cur ? '600' : '400') + ' 14px var(--sans);color:' + (cur || done ? '#192C29' : '#5C6863') + ';cursor:pointer' }; });
+    const stages = s.stages.map(([t, d], i) => ({ t, d, i: i + 1, aria: 'Remove ' + t, rm: () => this.setState({ stages: s.stages.filter((_, j) => j !== i) }) }));
+    const A = [['ext','Resume extraction','Turn uploaded resumes into editable, source-linked records.'],['ev','Evidence matching','Find passages for each approved requirement. Never produces a score.'],['sem','Semantic search','Search candidates by documented experience in plain language.'],['desk','Intelligence desk','Multi-step assistant. Changes always need approval.'],['pii','Exclude photos, date of birth and home address','Always on. These are never sent to AI models.']];
+    const ai = A.map(([k, t, d]) => { const locked = k === 'pii'; const on = locked || s.ai[k];
+      return { t, d, on, locked, st: locked ? 'required' : on ? 'on' : 'off', toggle: () => this.setState({ ai: { ...s.ai, [k]: !s.ai[k] } }) }; });
+    const invites = [['oisin.kelly@northstar.example','Recruiter'],['aoife.brennan@northstar.example','Hiring manager'],['tomas.ruiz@northstar.example','Hiring manager']].map(([e, r]) => ({ e, r }));
+    const orgErr = s.tried && !s.org.trim();
+    return { n: s.n, steps, s1: s.n === 1, s2: s.n === 2, s3: s.n === 3, s4: s.n === 4, org: s.org, onOrg: (e) => this.setState({ org: e.target.value }),
+      slug: (s.org.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-org'), orgErr, onCls: orgErr ? 'inp err' : 'inp',
+      stages, newStage: s.newStage, onNew: (e) => this.setState({ newStage: e.target.value }),
+      addStage: () => { if (s.newStage.trim()) this.setState({ stages: [...s.stages, [s.newStage.trim(), 'Custom']], newStage: '' }); },
+      ai, invites, atFirst: s.n === 1, notLast: s.n < 4, last: s.n === 4, back: () => this.setState({ n: Math.max(1, s.n - 1) }),
+      next: () => { if (s.n === 1 && !s.org.trim()) { this.setState({ tried: true }); return; } this.setState({ n: s.n + 1 }); } };
+  }
+}
+</script>
+</body>
+</html>

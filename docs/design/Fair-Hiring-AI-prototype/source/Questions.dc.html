@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interview questions — Sara Okonjo-Reid</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="interviews" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><a href="Scheduling.dc.html">Interviews</a><span>/</span><a href="CandidateProfile.dc.html">Sara Okonjo-Reid</a><span>/</span><span style="color: var(--ink)">Technical screen · questions</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center"><span class="mono muted" style="font-size: 12px">{{ approvedN }} of {{ total }} approved</span><button class="btn btn-pri" onClick="{{ share }}">Share with panel</button></div></div>
+    <div style="display: flex; flex-wrap: wrap; flex: 1; align-items: stretch">
+      <aside style="flex: 1 1 260px; max-width: 300px; border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 16px; background: var(--parch)">
+        <div><div class="eyebrow">Mon 7 Dec · 10:00 · 60 min</div><h1 class="pg" style="font-size: 22px; margin-top: 4px">Technical screen</h1><div class="muted" style="font-size: 13.5px">Aoife Brennan, Maya Lindqvist · J-104</div></div>
+        <div><div class="eyebrow" style="margin-bottom: 8px">Focus areas from evidence review</div>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px">
+            <li style="display: flex; gap: 8px"><span class="g g-clar" style="margin-top: 5px"></span>Automated testing practice</li>
+            <li style="display: flex; gap: 8px"><span class="g g-miss" style="margin-top: 5px"></span>Cloud deployment — not evidenced</li>
+            <li style="display: flex; gap: 8px"><span class="g g-found" style="margin-top: 5px"></span>Node.js services — go deeper</li>
+          </ul></div>
+        <div style="font-size: 13px; padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper)"><strong>Guardrail.</strong> Questions never touch age, family, health, nationality, religion or other protected characteristics. The checker flags wording that does, including in your edits.</div>
+        <div><div class="eyebrow" style="margin-bottom: 6px">Generate more</div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><button class="btn btn-sm" onClick="{{ genCloud }}" style="justify-content: flex-start">For cloud deployment</button><button class="btn btn-sm" onClick="{{ genA11y }}" style="justify-content: flex-start">For accessibility work</button></div></div>
+      </aside>
+      <section style="flex: 3 1 560px; min-width: 0; padding: 20px 28px 40px; display: flex; flex-direction: column; gap: 12px; max-width: 900px">
+        <div style="display: flex; gap: 8px; align-items: center"><h2 class="h2">Questions</h2><span class="ai">AI drafts · simulated</span><span class="muted" style="font-size: 13px; margin-left: auto">Edit anything. Only approved questions are shared.</span></div>
+        <sc-for list="{{ qs }}" as="q" hint-placeholder-count="4">
+          <article class="panel" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="mono muted" style="font-size: 12px">Q{{ q.i }}</span><span class="tag">{{ q.req }}</span><span class="{{ q.tagCls }}">{{ q.state }}</span>
+              <span style="margin-left: auto; display: flex; gap: 2px"><button class="btn btn-sm btn-ghost" onClick="{{ q.up }}" aria-label="{{ q.upAria }}">↑</button><button class="btn btn-sm btn-ghost" onClick="{{ q.down }}" aria-label="{{ q.downAria }}">↓</button></span></div>
+            <label for="{{ q.id }}" style="position: absolute; left: -9999px">{{ q.aria }}</label>
+            <textarea id="{{ q.id }}" class="inp" value="{{ q.t }}" onInput="{{ q.edit }}" style="font-family: var(--serif); font-size: 15px; min-height: 64px; border-color: {{ q.border }}"></textarea>
+            <sc-if value="{{ q.flag }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13.5px; padding: 8px 10px; background: var(--brick-tint); border-radius: 4px; color: var(--brick)"><strong>Can’t be approved:</strong> {{ q.flag }}</div></sc-if>
+            <div style="font-size: 13px; color: var(--ink-2)"><span class="muted">Based on</span> <a href="Evidence.dc.html" class="mono" style="font-size: 11.5px">{{ q.src }}</a> · <span class="muted">A strong answer covers:</span> {{ q.good }}</div>
+            <div style="display: flex; gap: 6px"><button class="btn btn-sm btn-forest" onClick="{{ q.approve }}" disabled="{{ q.blocked }}">Approve</button><button class="btn btn-sm btn-ghost" onClick="{{ q.remove }}">Remove</button></div>
+          </article>
+        </sc-for>
+        <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div class="panel pb" style="display: flex; flex-direction: column; gap: 8px"><span class="skel" style="height: 12px; width: 30%"></span><span class="skel" style="height: 40px"></span></div></sc-if>
+      </section>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { loading: false, toast: '', qs: [
+    { id: 'q1', req: 'Automated testing', t: 'You introduced contract tests between the dashboard and payout services. How did you decide what those tests should cover, and what did they miss?', src: 'p.1 ¶11', good: 'scope, ownership, a concrete failure caught or missed', ok: true },
+    { id: 'q2', req: 'Node.js services', t: 'Walk us through the payout reconciliation service. Where did the manual exceptions come from, and what changed to reduce them?', src: 'p.1 ¶8', good: 'data flow, failure handling, measurable outcome', ok: false },
+    { id: 'q3', req: 'Cloud deployment', t: 'Your resume doesn’t mention where your services ran. Tell us about how your code got to production at Ledgerline.', src: 'not evidenced in the documents', good: 'environments, deployment process, on-call involvement', ok: false },
+    { id: 'q4', req: 'React', t: 'What would you do differently if you rebuilt the merchant dashboard today?', src: 'p.1 ¶7', good: 'trade-offs, state management, accessibility', ok: false }
+  ] }; }
+  renderVals() {
+    const s = this.state;
+    const check = (t) => { const l = t.toLowerCase();
+      if (/\b(age|how old|born)\b/.test(l)) return 'asks about age.'; if (/children|kids|pregnan|family plans|married/.test(l)) return 'asks about family or relationship status.';
+      if (/nationality|where are you (really )?from|accent|native/.test(l)) return 'asks about national origin.'; if (/religio|church|pray/.test(l)) return 'asks about religion.';
+      if (/health|disab|sick/.test(l)) return 'asks about health or disability.'; return ''; };
+    const upd = (i, patch) => this.setState({ qs: s.qs.map((q, j) => j === i ? { ...q, ...patch } : q) });
+    const move = (i, d) => { const a = [...s.qs]; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; this.setState({ qs: a }); };
+    const qs = s.qs.map((q, i) => { const flag = check(q.t);
+      return { ...q, i: i + 1, flag, blocked: !!flag, aria: 'Question ' + (i + 1), upAria: 'Move question ' + (i + 1) + ' up', downAria: 'Move question ' + (i + 1) + ' down',
+        state: q.ok ? 'Approved' : 'Draft', tagCls: q.ok ? 'tag t-forest' : 'tag t-copper', border: flag ? '#9E3A2C' : '#D2CEC1',
+        edit: (e) => upd(i, { t: e.target.value, ok: false }), approve: () => upd(i, { ok: true }), remove: () => this.setState({ qs: s.qs.filter((_, j) => j !== i) }),
+        up: () => move(i, -1), down: () => move(i, 1) }; });
+    const gen = (q) => { this.setState({ loading: true }); setTimeout(() => this.setState({ loading: false, qs: [...this.state.qs, q] }), 1000); };
+    return { qs, loading: s.loading, total: s.qs.length, approvedN: s.qs.filter(q => q.ok).length,
+      genCloud: () => gen({ id: 'q' + Date.now(), req: 'Cloud deployment', t: 'Describe the infrastructure behind one service you owned. What would you check first if it slowed down in production?', src: 'not evidenced in the documents', good: 'hosting, observability, a real incident', ok: false }),
+      genA11y: () => gen({ id: 'q' + Date.now(), req: 'Accessibility', t: 'In the WCAG audit, which issue was hardest to fix and why?', src: 'p.1 ¶9', good: 'specific criterion, collaboration with design, verification', ok: false }),
+      share: () => this.setState({ toast: s.qs.filter(q => q.ok).length + ' approved questions shared with Aoife Brennan. Drafts stay private to you.' }),
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

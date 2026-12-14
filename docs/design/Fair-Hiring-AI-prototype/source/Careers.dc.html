@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Careers at Northstar Technologies</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh cand" style="min-height: 100vh; background: var(--paper); font-size: 15px">
+  <dc-import name="CandHeader" active="home" hint-size="100%,72px"></dc-import>
+  <section style="max-width: 1160px; margin: 0 auto; padding: 72px 20px 56px; display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); align-items: end">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <div class="eyebrow">Careers · Dublin, Cork and remote across the EU</div>
+      <h1 class="serif" style="margin: 0; font-size: clamp(38px, 5vw, 58px); line-height: 1.04; font-weight: 500; letter-spacing: -.02em; text-wrap: balance">Help 4,000 small businesses get paid on time.</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 520px">Northstar builds payments and payout software for independent merchants across Ireland and the UK. We’re 140 people, and we’re hiring five roles this winter.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap"><a class="btn btn-forest btn-lg" href="JobSearch.dc.html" style="min-height: 44px">See open roles</a><a class="btn btn-lg" href="#hire" style="min-height: 44px">How we hire</a></div>
+    </div>
+    <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink)">
+      <div style="padding: 16px 0; border-bottom: 1px solid var(--line)"><dt class="eyebrow">Founded</dt><dd class="serif" style="margin: 4px 0 0; font-size: 26px">2017, Dublin</dd></div>
+      <div style="padding: 16px 0 16px 16px; border-bottom: 1px solid var(--line)"><dt class="eyebrow">Hybrid</dt><dd class="serif" style="margin: 4px 0 0; font-size: 26px">2 office days</dd></div>
+      <div style="padding: 16px 0; border-bottom: 1px solid var(--line)"><dt class="eyebrow">Salary ranges</dt><dd class="serif" style="margin: 4px 0 0; font-size: 26px">On every role</dd></div>
+      <div style="padding: 16px 0 16px 16px; border-bottom: 1px solid var(--line)"><dt class="eyebrow">Decision time</dt><dd class="serif" style="margin: 4px 0 0; font-size: 26px">≈ 3 weeks</dd></div>
+    </dl>
+  </section>
+
+  <section style="background: var(--parch); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 56px 20px">
+      <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap"><h2 class="serif" style="margin: 0; font-size: 32px; font-weight: 500">Open roles</h2><a href="JobSearch.dc.html" style="font-size: 14px">Search and filter roles</a></div>
+      <ul style="list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--ink)">
+        <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+          <li><a href="JobPost.dc.html" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); align-items: baseline; min-height: 44px">
+            <span class="serif" style="font-size: 21px; font-weight: 500">{{ r.t }}</span><span class="muted">{{ r.team }} · {{ r.loc }}</span><span class="mono" style="font-size: 13.5px; color: var(--ink-2)">{{ r.pay }}</span>
+          </a></li>
+        </sc-for>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hire" style="max-width: 1160px; margin: 0 auto; padding: 64px 20px; display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr))">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <h2 class="serif" style="margin: 0; font-size: 32px; font-weight: 500">How we hire</h2>
+      <ol style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-top: 1px solid var(--line)"><span class="mono" style="color: var(--copper-ink); font-size: 13px">{{ s.n }}</span><div><div style="font-weight: 600">{{ s.t }}</div><div class="muted" style="font-size: 14px">{{ s.d }}</div></div></li>
+        </sc-for>
+      </ol>
+    </div>
+    <div style="background: var(--parch); border: 1px solid var(--line); border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 14px; align-self: start">
+      <div class="eyebrow">How we use AI in hiring</div>
+      <p class="serif" style="margin: 0; font-size: 20px; line-height: 1.45">Software reads your resume so our recruiters can find where your experience matches each requirement. People make every decision.</p>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--ink-2)"><li>We never score or rank applicants automatically.</li><li>Photos, date of birth and address are never processed by AI.</li><li>If something isn’t in your resume, we ask — we don’t assume.</li><li>You can ask for your application to be reviewed without AI assistance.</li></ul>
+      <a href="Privacy.dc.html" style="font-size: 14px">Read how your data is used</a>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid var(--line)"><div style="max-width: 1160px; margin: 0 auto; padding: 24px 20px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--stone)"><span>© 2026 Northstar Technologies (fictional)</span><a href="Privacy.dc.html" style="color: var(--stone)">Candidate privacy</a><a href="CandDashboard.dc.html" style="color: var(--stone)">Your applications</a><span style="margin-left: auto" class="mono">Hiring powered by Fair Hiring AI</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const roles = [['Full Stack Software Engineer','Engineering','Dublin · hybrid','€70,000 – €88,000'],['Senior Backend Engineer','Platform','Remote · EU','€90,000 – €110,000'],['Applied AI Engineer','Machine Learning','Dublin · on-site','€85,000 – €105,000'],['Product Designer','Design','Cork · hybrid','€62,000 – €78,000'],['DevOps Engineer','Infrastructure','Remote · Ireland or UK','€72,000 – €90,000']]
+      .map(([t, team, loc, pay]) => ({ t, team, loc, pay }));
+    const steps = [['01','Apply in about 10 minutes','A resume and three short questions. No cover letter required.'],['02','A recruiter reads your application','Within 5 working days. You’ll see each step in your account.'],['03','Talk about real work','A conversation about something you’ve built. Any exercise is capped at two hours, and adjustments are available on request.'],['04','Meet the team','A panel with the people you’d work with, then a decision within a week.']]
+      .map(([n, t, d]) => ({ n, t, d }));
+    return { roles, steps };
+  }
+}
+</script>
+</body>
+</html>

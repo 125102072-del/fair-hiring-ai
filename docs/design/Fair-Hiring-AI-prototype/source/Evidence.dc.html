@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evidence workspace — Sara Okonjo-Reid — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="candidates" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><a href="Candidates.dc.html">Candidates</a><span>/</span><a href="CandidateProfile.dc.html">Sara Okonjo-Reid</a><span>/</span><span style="color: var(--ink)">Evidence · J-104</span></div>
+      <nav aria-label="Candidate views" style="display: flex; gap: 18px; margin-left: 20px">
+        <a class="tab" href="CandidateProfile.dc.html">Profile</a><a class="tab" href="ResumeViewer.dc.html">Resume</a><a class="tab" href="Extraction.dc.html">Extraction</a><a class="tab on" href="Evidence.dc.html" aria-current="page">Evidence</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+        <span class="mono muted" style="font-size: 12px">3 of 12 in review queue</span>
+        <a class="btn btn-sm" href="Evidence.dc.html" aria-label="Previous candidate">‹</a><a class="btn btn-sm" href="Evidence.dc.html" aria-label="Next candidate">›</a>
+        <button class="btn btn-pri" onClick="{{ openRecord }}">Record review</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; flex: 1; min-height: 0; align-items: stretch">
+      <!-- LEFT: candidate context -->
+      <aside aria-label="Candidate overview" style="flex: 1 1 250px; max-width: 290px; border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 20px; background: var(--parch)">
+        <div style="display: flex; gap: 12px; align-items: center">
+          <span class="av av-lg">{{ initials }}</span>
+          <div><div class="serif" style="font-size: 19px; font-weight: 500; line-height: 1.2">{{ shownName }}</div><div class="muted" style="font-size: 13px">Senior Software Engineer · Ledgerline</div></div>
+        </div>
+        <dl style="display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; margin: 0; font-size: 13.5px">
+          <dt class="muted">Applied</dt><dd style="margin: 0">3 Dec · careers site</dd>
+          <dt class="muted">Application</dt><dd class="mono" style="margin: 0; font-size: 12.5px">A-7730</dd>
+          <dt class="muted">Stage</dt><dd style="margin: 0"><span class="tag">Screening</span></dd>
+          <dt class="muted">Notice</dt><dd style="margin: 0">1 month (stated)</dd>
+        </dl>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 10px">Experience timeline</div>
+          <ol style="list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 12px">
+            <sc-for list="{{ timeline }}" as="e" hint-placeholder-count="4">
+              <li style="position: relative">
+                <span style="position: absolute; left: -18.5px; top: 5px; width: 8px; height: 8px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%"></span>
+                <div style="font-weight: 600; font-size: 13.5px">{{ e.role }}</div>
+                <div class="muted" style="font-size: 13px">{{ e.org }} · {{ e.when }}</div>
+                <button onClick="{{ e.go }}" class="mono" style="border: 0; background: none; padding: 0; color: var(--forest); font-size: 11.5px; cursor: pointer; text-decoration: underline">source {{ e.ref }}</button>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 8px; display: flex; justify-content: space-between">Extracted skills <span class="ai">AI</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{ skills }}" as="k" hint-placeholder-count="7"><span class="tag">{{ k.n }} <span class="mono muted" style="font-size: 11.5px">×{{ k.c }}</span></span></sc-for>
+          </div>
+          <div class="hint">× = passages mentioning the skill. Edit in <a href="Extraction.dc.html">extraction review</a>.</div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 8px">Application answers</div>
+          <div style="font-size: 13.5px; display: flex; flex-direction: column; gap: 6px">
+            <div>Right to work in Ireland: <strong>Yes</strong> <span class="muted">(self-declared)</span></div>
+            <div>Hybrid, 2 days in Dublin: <strong>Yes</strong></div>
+            <div class="muted" style="display: flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"></rect><path d="M5 7V5a3 3 0 0 1 6 0v2"></path></svg>Salary expectation hidden during evidence review</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTRE: document -->
+      <section aria-label="Resume document" style="flex: 3 1 440px; min-width: 0; display: flex; flex-direction: column; background: #ECEAE2">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--parch); flex-wrap: wrap">
+          <span class="mono" style="font-size: 12.5px">resume.pdf</span><span class="mono muted" style="font-size: 12px">2 pages · uploaded 3 Dec</span>
+          <div style="display: flex; gap: 4px; align-items: center; margin-left: auto">
+            <button class="btn btn-sm btn-ghost" onClick="{{ prevPage }}" aria-label="Previous page" disabled="{{ atFirst }}">‹</button>
+            <span class="mono tnum" style="font-size: 12.5px">Page {{ page }} of 2</span>
+            <button class="btn btn-sm btn-ghost" onClick="{{ nextPage }}" aria-label="Next page" disabled="{{ atLast }}">›</button>
+          </div>
+          <div class="seg" role="group" aria-label="Zoom"><button onClick="{{ zOut }}" aria-label="Zoom out">−</button><button aria-live="polite" class="tnum">{{ zoom }}%</button><button onClick="{{ zIn }}" aria-label="Zoom in">+</button></div>
+          <label class="chk" style="font-size: 13px"><input type="checkbox" checked="{{ hl }}" onChange="{{ toggleHl }}">Highlights</label>
+          <label class="chk" style="font-size: 13px"><input type="checkbox" checked="{{ redact }}" onChange="{{ toggleRedact }}">Reduce identifying details</label>
+        </div>
+        <div style="flex: 1; overflow: auto; padding: 24px 20px 32px; display: flex; justify-content: center">
+          <article class="doc" style="width: min(100%, 620px); min-height: 760px; padding: 48px 52px; font-size: {{ fs }}">
+            <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="12">
+              <div style="{{ b.st }}"><sc-for list="{{ b.segs }}" as="s" hint-placeholder-count="2"><span class="{{ s.cls }}">{{ s.t }}</span></sc-for></div>
+            </sc-for>
+            <div class="mono" style="margin-top: 32px; font-size: 11.5px; color: var(--stone-2); text-align: center">— {{ page }} —</div>
+          </article>
+        </div>
+        <div style="border-top: 1px solid var(--line); background: var(--paper); padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px">
+          <span class="eyebrow">Source references</span>
+          <sc-for list="{{ refs }}" as="r" hint-placeholder-count="2">
+            <button class="btn btn-sm" onClick="{{ r.go }}"><span class="mono" style="font-size: 11.5px">{{ r.loc }}</span> {{ r.ex }}</button>
+          </sc-for>
+          <sc-if value="{{ noRefs }}" hint-placeholder-val="{{ false }}"><span class="muted">No passage in the submitted documents for this requirement.</span></sc-if>
+        </div>
+      </section>
+
+      <!-- RIGHT: requirements + review -->
+      <aside aria-label="Requirements and review" style="flex: 1 1 340px; max-width: 400px; border-left: 1px solid var(--line); background: var(--paper); display: flex; flex-direction: column">
+        <div style="padding: 16px 16px 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2">Requirements</h2><span class="mono muted" style="font-size: 12px">J-104 · approved by A. Brennan</span></div>
+          <div class="seg" role="group" aria-label="Filter requirements" style="align-self: flex-start">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button class="{{ f.cls }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for>
+          </div>
+        </div>
+        <div style="flex: 1; overflow: auto">
+          <sc-for list="{{ reqs }}" as="r" hint-placeholder-count="8">
+            <div style="border-bottom: 1px solid var(--line); {{ r.bg }}">
+              <button onClick="{{ r.pick }}" aria-expanded="{{ r.on }}" style="display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; width: 100%; padding: 11px 16px; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; align-items: start">
+                <span class="{{ r.g }}" style="margin-top: 5px"></span>
+                <span><span style="font-weight: 600; font-size: 13px">{{ r.label }}</span><br><span class="muted" style="font-size: 12.5px">{{ r.kind }} · {{ r.stLabel }}</span></span>
+                <span class="{{ r.revTag }}">{{ r.rev }}</span>
+              </button>
+              <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 0 16px 14px 40px; display: flex; flex-direction: column; gap: 10px">
+                  <div style="font-size: 13.5px; line-height: 1.5; color: var(--ink-2)"><span class="ai" style="margin-right: 6px">AI · simulated</span>{{ r.why }}</div>
+                  <sc-if value="{{ r.wasCorrected }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size: 13px; padding: 8px 10px; background: var(--copper-tint); border-radius: 4px">AI finding: <s>{{ r.aiLabel }}</s> → corrected by you to <strong>{{ r.stLabel }}</strong>{{ r.corRef }}</div>
+                  </sc-if>
+                  <sc-if value="{{ r.isMiss }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size: 13px; padding: 8px 10px; background: var(--parch); border-radius: 4px; border: 1px solid var(--line)"><strong>Not evidenced is not a no.</strong> The documents don’t mention it; the candidate may still have the experience. Ask before drawing a conclusion.</div>
+                  </sc-if>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <button class="btn btn-sm btn-forest" onClick="{{ r.confirm }}">Confirm finding</button>
+                    <button class="btn btn-sm" onClick="{{ r.correct }}">Correct…</button>
+                    <button class="btn btn-sm" onClick="{{ r.disagree }}">Disagree…</button>
+                    <button class="btn btn-sm" onClick="{{ r.ask }}">Add interview question</button>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border-top: 1px solid var(--line); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: var(--parch)">
+          <label class="lbl" for="ev-note" style="margin: 0">Recruiter notes <span class="muted" style="font-weight: 400">— visible to the hiring team</span></label>
+          <textarea id="ev-note" class="inp" style="min-height: 64px" value="{{ note }}" onInput="{{ onNote }}" placeholder="What you checked, and anything to raise at interview"></textarea>
+          <div class="muted" style="font-size: 12.5px">{{ progress }} · Reviewing evidence never changes the candidate’s stage.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <sc-if value="{{ dlgDis }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ closeDlg }}">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dis-h" onClick="{{ stop }}">
+        <div class="ph"><h2 id="dis-h" class="h2" style="font-size: 18px">Disagree with this finding</h2></div>
+        <div class="pb" style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 13px"><span class="muted">Requirement:</span> <strong>{{ selLabel }}</strong></div>
+          <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+            <legend class="lbl">Reason</legend>
+            <sc-for list="{{ reasons }}" as="o" hint-placeholder-count="3">
+              <label class="chk" style="font-size: 13px"><input type="radio" name="reason" checked="{{ o.on }}" onChange="{{ o.pick }}">{{ o.t }}</label>
+            </sc-for>
+          </fieldset>
+          <div><label class="lbl" for="dis-n">Explain for the audit record</label><textarea id="dis-n" class="{{ disCls }}" value="{{ disNote }}" onInput="{{ onDisNote }}" placeholder="e.g. Cloud deployment is described in the side-projects section on page 2."></textarea>
+          <sc-if value="{{ disErr }}" hint-placeholder-val="{{ false }}"><div class="errtx" role="alert">Add a short explanation so colleagues can follow your reasoning.</div></sc-if></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)">
+          <button class="btn" onClick="{{ closeDlg }}">Cancel</button><button class="btn btn-pri" onClick="{{ saveDis }}">Record disagreement</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ dlgCor }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ closeDlg }}">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cor-h" onClick="{{ stop }}">
+        <div class="ph"><h2 id="cor-h" class="h2" style="font-size: 18px">Correct this finding</h2></div>
+        <div class="pb" style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 14px"><span class="muted">Requirement:</span> <strong>{{ selLabel }}</strong><br><span class="muted">AI finding:</span> {{ selAiLabel }}</div>
+          <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+            <legend class="lbl">Correct finding</legend>
+            <sc-for list="{{ corOpts }}" as="o" hint-placeholder-count="3">
+              <label class="chk" style="font-size: 14px"><input type="radio" name="corst" checked="{{ o.on }}" onChange="{{ o.pick }}"><span class="{{ o.g }}" style="margin-top: 5px"></span>{{ o.t }}</label>
+            </sc-for>
+          </fieldset>
+          <div><label class="lbl" for="cor-ref">Where in the documents? <span class="muted" style="font-weight: 400">optional</span></label><input id="cor-ref" class="inp" value="{{ corRef }}" onInput="{{ onCorRef }}" placeholder="e.g. p.2 ¶4"></div>
+          <div><label class="lbl" for="cor-n">Note for the audit record</label><textarea id="cor-n" class="{{ corCls }}" value="{{ corNote }}" onInput="{{ onCorNote }}" placeholder="What the AI missed or misread"></textarea>
+          <sc-if value="{{ corErr }}" hint-placeholder-val="{{ false }}"><div class="errtx" role="alert">{{ corErr }}</div></sc-if></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)">
+          <button class="btn" onClick="{{ closeDlg }}">Cancel</button><button class="btn btn-pri" onClick="{{ saveCor }}">Save correction</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ dlgRec }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ closeDlg }}">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rec-h" onClick="{{ stop }}">
+        <div class="ph"><h2 id="rec-h" class="h2" style="font-size: 18px">Record evidence review</h2></div>
+        <div class="pb" style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+          <div>You reviewed <strong>{{ reviewedN }} of 8</strong> requirements for Sara Okonjo-Reid.</div>
+          <ul style="margin: 0; padding-left: 18px; color: var(--ink-2)"><li>{{ confN }} confirmed · {{ corN }} corrected · {{ disN }} disagreed · {{ askN }} sent to interview questions</li><li>Unreviewed findings stay marked as AI-only.</li></ul>
+          <div style="padding: 10px; background: var(--parch); border: 1px solid var(--line); border-radius: 4px">This saves your review to the audit log. It does <strong>not</strong> shortlist, reject or move the candidate — that is a separate decision in the pipeline.</div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)">
+          <button class="btn" onClick="{{ closeDlg }}">Cancel</button><button class="btn btn-pri" onClick="{{ saveRec }}">Record review</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status"><span>{{ toast }}</span><sc-if value="{{ toastLink }}" hint-placeholder-val="{{ false }}"><a href="Pipeline.dc.html" style="color: #E8C3A9; font-weight: 600; font-size: 13px">Open pipeline</a></sc-if><button onClick="{{ closeToast }}">Dismiss</button></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { sel: 'r1', page: 1, zoom: 100, hl: true, redact: false, filter: 'all',
+    rev: { r1: 'conf' }, corr: {}, corSt: 'found', corRef: '', corNote: '', corErr: '', dlg: '', reason: 0, disNote: '', disErr: false, note: '', toast: '', toastLink: false }; }
+  renderVals() {
+    const s = this.state;
+    const REQ = [
+      { id: 'r1', label: '3+ years building production apps in React', kind: 'Must have', st: 'found', why: 'Two roles describe React work in production: the Ledgerline merchant dashboard (2022–present) and Brightwave dispatcher tools (2019–2022).' },
+      { id: 'r2', label: 'Server-side development with Node.js', kind: 'Must have', st: 'found', why: 'Node.js services are described at both Ledgerline (payout reconciliation) and Brightwave (route assignment).' },
+      { id: 'r3', label: 'TypeScript in production code', kind: 'Must have', st: 'found', why: 'One passage: the dashboard rebuild “in React and TypeScript”. Depth of TypeScript use is not described.' },
+      { id: 'r4', label: 'Relational database design', kind: 'Must have', st: 'found', why: 'Designed the PostgreSQL schema for shift and vehicle data at Brightwave.' },
+      { id: 'r5', label: 'Automated testing practice', kind: 'Must have', st: 'clar', why: 'Mentions contract tests and lists Jest, but not the scope of testing or who owned it. Worth a clarifying question.' },
+      { id: 'r6', label: 'Cloud deployment (AWS or GCP)', kind: 'Nice to have', st: 'miss', why: 'No passage mentions a cloud provider. Page 2 describes moving to a CI pipeline, which is related but does not establish cloud deployment.' },
+      { id: 'r7', label: 'Accessibility (WCAG) experience', kind: 'Nice to have', st: 'found', why: 'Ran a WCAG 2.1 AA audit of the merchant dashboard and fixed the issues with design.' },
+      { id: 'r8', label: 'Mentoring or code review', kind: 'Nice to have', st: 'found', why: 'Mentored three engineers and wrote a code review guide adopted by other teams.' }
+    ];
+    const stLab = { found: 'Evidence found', clar: 'Needs clarification', miss: 'Not evidenced' };
+    const revLab = { conf: ['Confirmed', 'tag t-forest'], cor: ['Corrected', 'tag t-ink'], dis: ['Disagreed', 'tag t-copper'], ask: ['To interview', 'tag'] };
+    const eff = (r) => (s.corr[r.id] && s.corr[r.id].st) || r.st;
+    const pii = (t) => s.redact ? t.replace(/[^\s·@.,]/g, '█') : t;
+    const P = {
+      1: [
+        ['h', [{ t: 'SARA OKONJO-REID', pii: 1 }]],
+        ['c', [{ t: 'Dublin, Ireland · ' }, { t: 'sara.okonjoreid@example.com', pii: 1 }, { t: ' · ' }, { t: 'github.com/sokonjo', pii: 1 }]],
+        ['s', [{ t: 'Profile' }]],
+        ['p', [{ t: 'Full-stack engineer with seven years building customer-facing web products in payments and logistics. I care about clear interfaces, dependable services and teams that review each other’s work with care.' }]],
+        ['s', [{ t: 'Experience' }]],
+        ['r', [{ t: 'Senior Software Engineer — Ledgerline, Dublin' }, { t: '   Mar 2022 – present' }]],
+        ['li', [{ t: '• ' }, { t: 'Led the rebuild of the merchant dashboard in React and TypeScript, now used daily by around 4,000 small businesses.', ev: ['r1', 'r3'] }]],
+        ['li', [{ t: '• ' }, { t: 'Designed and built Node.js services for payout reconciliation', ev: ['r2'] }, { t: ', cutting the manual exceptions handled by support by roughly a third.' }]],
+        ['li', [{ t: '• ' }, { t: 'Ran an accessibility audit of the dashboard against WCAG 2.1 AA', ev: ['r7'] }, { t: ' and fixed more than 60 issues with the design team.' }]],
+        ['li', [{ t: '• ' }, { t: 'Mentored three engineers and wrote a code review guide since adopted by two other teams.', ev: ['r8'] }]],
+        ['li', [{ t: '• ' }, { t: 'Introduced contract tests between the dashboard and payout services', ev: ['r5'] }, { t: ', which caught breaking API changes before release.' }]]
+      ],
+      2: [
+        ['r', [{ t: 'Software Engineer — Brightwave Logistics, Cork' }, { t: '   Jul 2019 – Feb 2022' }]],
+        ['li', [{ t: '• ' }, { t: 'Built React interfaces for dispatcher scheduling used across 40 depots.', ev: ['r1'] }]],
+        ['li', [{ t: '• ' }, { t: 'Wrote Node.js and PostgreSQL services for route assignment', ev: ['r2', 'r4'] }, { t: '; ' }, { t: 'designed the schema for shift and vehicle data.', ev: ['r4'] }]],
+        ['li', [{ t: '• Moved deployments from manual scripts to a CI pipeline with automated checks.' }]],
+        ['r', [{ t: 'Graduate Engineer — Brightwave Logistics' }, { t: '   Sep 2018 – Jun 2019' }]],
+        ['li', [{ t: '• Rotations across web, data and support engineering teams.' }]],
+        ['s', [{ t: 'Education' }]],
+        ['p', [{ t: 'BSc Computer Science, Trinity College Dublin, 2014–2018.' }]],
+        ['s', [{ t: 'Skills' }]],
+        ['p', [{ t: 'React, TypeScript, Node.js, PostgreSQL, ' }, { t: 'Jest', ev: ['r5'] }, { t: ', Docker, GraphQL (basic).' }]]
+      ]
+    };
+    const ST = { h: 'font-family:var(--sans);font-size:20px;font-weight:600;letter-spacing:.06em;margin:0 0 4px', c: 'font-family:var(--sans);font-size:12.5px;color:#5C6863;margin-bottom:8px',
+      s: 'font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#5C6863;border-bottom:1px solid #E4E1D7;padding-bottom:4px;margin:20px 0 8px',
+      p: 'margin:0 0 6px', r: 'font-family:var(--sans);font-weight:600;font-size:13.5px;margin:12px 0 4px;white-space:pre-wrap', li: 'margin:0 0 5px;padding-left:12px;text-indent:-10px' };
+    const blocks = P[s.page].map(([k, segs]) => ({ st: ST[k], segs: segs.map(g => {
+      const hit = g.ev && g.ev.includes(s.sel); const any = g.ev && s.hl;
+      return { t: g.pii ? pii(g.t) : g.t, cls: hit ? 'ev-on' : (any ? 'ev' : '') }; }) }));
+    const refsFor = (id) => { const out = []; [1, 2].forEach(pg => P[pg].forEach((b, i) => b[1].forEach(g => {
+      if (g.ev && g.ev.includes(id)) out.push({ pg, loc: 'p.' + pg + ' ¶' + (i + 1), ex: g.t.slice(0, 34) + '…' }); }))); return out; };
+    const go = (id) => { const r = refsFor(id); this.setState({ sel: id, page: r.length ? r[0].pg : s.page }); };
+    const setRev = (id, v, msg) => this.setState({ rev: { ...s.rev, [id]: v }, toast: msg, toastLink: false });
+    const counts = { all: 8, found: 0, clar: 0, miss: 0 }; REQ.forEach(r => counts[eff(r)]++);
+    const filters = [['all','All'],['found','Found'],['clar','Clarify'],['miss','Not evidenced']].map(([k,l]) => ({ label: l + ' ' + counts[k], cls: s.filter === k ? 'on' : '', on: s.filter === k ? 'true' : 'false', pick: () => this.setState({ filter: k }) }));
+    const reqs = REQ.filter(r => s.filter === 'all' || eff(r) === s.filter).map(r => { const on = r.id === s.sel; const rv = s.rev[r.id]; const st = eff(r); const c = s.corr[r.id];
+      return { ...r, g: 'g g-' + st, stLabel: stLab[st], aiLabel: stLab[r.st], wasCorrected: !!c, corRef: c && c.ref ? ' · source ' + c.ref : '', on: on ? 'true' : 'false', open: on, isMiss: st === 'miss',
+        correct: () => this.setState({ sel: r.id, dlg: 'cor', corSt: st === 'found' ? 'clar' : 'found', corRef: '', corNote: '', corErr: '' }),
+        bg: on ? 'background:#FBF6F1' : '', rev: rv ? revLab[rv][0] : 'Unreviewed', revTag: rv ? revLab[rv][1] : 'tag',
+        pick: () => go(r.id), confirm: () => setRev(r.id, 'conf', 'Finding confirmed by you.'),
+        disagree: () => this.setState({ sel: r.id, dlg: 'dis', disNote: '', disErr: false, reason: 0 }),
+        ask: () => setRev(r.id, 'ask', 'Added to Sara’s interview questions as a draft.') }; });
+    const selR = REQ.find(r => r.id === s.sel);
+    const refs = refsFor(s.sel).map(r => ({ ...r, go: () => this.setState({ page: r.pg }) }));
+    const vals = Object.values(s.rev);
+    const reasons = ['Evidence exists elsewhere in the documents', 'The passage does not support this requirement', 'Other'].map((t, i) => ({ t, on: s.reason === i, pick: () => this.setState({ reason: i }) }));
+    const timeline = [['Senior Software Engineer','Ledgerline','2022–now','p.1',1],['Software Engineer','Brightwave Logistics','2019–2022','p.2',2],['Graduate Engineer','Brightwave Logistics','2018–2019','p.2',2],['BSc Computer Science','Trinity College Dublin','2014–2018','p.2',2]]
+      .map(([role, org, when, ref, pg]) => ({ role, org, when, ref, go: () => this.setState({ page: pg }) }));
+    const skills = [['React',2],['TypeScript',2],['Node.js',3],['PostgreSQL',2],['Accessibility',1],['Jest',1],['Docker',1],['GraphQL',1]].map(([n,c]) => ({ n, c }));
+    return { initials: s.redact ? '··' : 'SO', shownName: s.redact ? 'Candidate C-2291' : 'Sara Okonjo-Reid', timeline, skills,
+      page: s.page, atFirst: s.page === 1, atLast: s.page === 2, prevPage: () => this.setState({ page: 1 }), nextPage: () => this.setState({ page: 2 }),
+      zoom: s.zoom, fs: (13.5 * s.zoom / 100) + 'px', zIn: () => this.setState({ zoom: Math.min(130, s.zoom + 10) }), zOut: () => this.setState({ zoom: Math.max(80, s.zoom - 10) }),
+      hl: s.hl, toggleHl: () => this.setState({ hl: !s.hl }), redact: s.redact, toggleRedact: () => this.setState({ redact: !s.redact }),
+      blocks, refs, noRefs: refs.length === 0, filters, reqs, selLabel: selR.label,
+      note: s.note, onNote: (e) => this.setState({ note: e.target.value }),
+      progress: vals.length + ' of 8 reviewed by you',
+      dlgCor: s.dlg === 'cor', selAiLabel: stLab[selR.st],
+      corOpts: [['found','Evidence found'],['clar','Needs clarification'],['miss','Not evidenced']].map(([k,t]) => ({ t, g: 'g g-' + k, on: s.corSt === k, pick: () => this.setState({ corSt: k }) })),
+      corRef: s.corRef, onCorRef: (e) => this.setState({ corRef: e.target.value }), corNote: s.corNote, onCorNote: (e) => this.setState({ corNote: e.target.value, corErr: '' }),
+      corErr: s.corErr, corCls: s.corErr ? 'inp err' : 'inp', corN: vals.filter(v => v === 'cor').length,
+      saveCor: () => { if (s.corSt === selR.st) { this.setState({ corErr: 'That matches the AI finding. Use Confirm instead.' }); return; }
+        if (!s.corNote.trim()) { this.setState({ corErr: 'Add a short note so colleagues can follow the correction.' }); return; }
+        this.setState({ dlg: '', corr: { ...s.corr, [s.sel]: { st: s.corSt, ref: s.corRef.trim() } }, rev: { ...s.rev, [s.sel]: 'cor' }, toast: 'Correction saved. The original AI finding is kept in the audit log.', toastLink: false }); },
+      dlgDis: s.dlg === 'dis', dlgRec: s.dlg === 'rec', closeDlg: () => this.setState({ dlg: '' }), stop: (e) => e.stopPropagation(),
+      reasons, disNote: s.disNote, onDisNote: (e) => this.setState({ disNote: e.target.value, disErr: false }), disErr: s.disErr, disCls: s.disErr ? 'inp err' : 'inp',
+      saveDis: () => { if (!s.disNote.trim()) { this.setState({ disErr: true }); return; } this.setState({ dlg: '', rev: { ...s.rev, [s.sel]: 'dis' }, toast: 'Disagreement recorded in the audit log (AIR-2026-12-05-0124).', toastLink: false }); },
+      openRecord: () => this.setState({ dlg: 'rec' }), reviewedN: vals.length,
+      confN: vals.filter(v => v === 'conf').length, disN: vals.filter(v => v === 'dis').length, askN: vals.filter(v => v === 'ask').length,
+      saveRec: () => this.setState({ dlg: '', toast: 'Review recorded. Stage decisions are made in the pipeline.', toastLink: true }),
+      toast: s.toast, toastLink: s.toastLink, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intelligence desk — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="desk" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><span>Desk</span><span>/</span><span style="color: var(--ink)">Intelligence desk</span><span class="mono" style="margin-left: 8px">run R-0193</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center"><span class="ai">AI outputs simulated</span><a class="btn" href="AgentRuns.dc.html">Run history</a></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; flex: 1; align-items: stretch">
+      <!-- task -->
+      <section aria-label="Task" style="flex: 1 1 300px; max-width: 340px; padding: 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px">
+        <div>
+          <h1 class="pg" style="font-size: 24px">Intelligence desk</h1>
+          <p class="muted" style="margin: 6px 0 0; font-size: 13.5px">Describe a task. The desk shows each tool it uses, and asks before it changes anything.</p>
+        </div>
+        <div><label class="lbl" for="job">Context</label>
+          <select id="job" class="inp"><option>J-104 · Full Stack Software Engineer</option><option>J-098 · Senior Backend Engineer</option><option>J-111 · Applied AI Engineer</option><option>All open vacancies</option></select></div>
+        <div><label class="lbl" for="task">Task</label>
+          <textarea id="task" class="inp" style="min-height: 120px; font-size: 13.5px" value="{{ task }}" onInput="{{ onTask }}"></textarea></div>
+        <div style="display: flex; gap: 8px"><button class="btn btn-pri" onClick="{{ run }}" disabled="{{ running }}">{{ runLabel }}</button><button class="btn" onClick="{{ stopRun }}" disabled="{{ notRunning }}">Stop</button></div>
+        <label class="chk" style="font-size: 13px; color: var(--stone)"><input type="checkbox" checked="{{ simFail }}" onChange="{{ toggleSim }}">Prototype: make the search tool time out once on the next run</label>
+        <div style="border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: var(--paper); font-size: 13px; display: flex; flex-direction: column; gap: 8px">
+          <div class="eyebrow">What this desk may do</div>
+          <div style="display: flex; gap: 8px"><span class="tag">Read</span><span>Jobs, candidates, documents, interview plans</span></div>
+          <div style="display: flex; gap: 8px"><span class="tag t-forest">Draft</span><span>Questions, summaries, messages — never sent</span></div>
+          <div style="display: flex; gap: 8px"><span class="tag t-copper">Change</span><span>Only after a person approves each action</span></div>
+          <div style="display: flex; gap: 8px"><span class="tag t-brick">Never</span><span>Reject, rank, or move candidates between stages</span></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 6px">Try</div>
+          <sc-for list="{{ sugg }}" as="g" hint-placeholder-count="3">
+            <button onClick="{{ g.use }}" style="display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: none; padding: 8px 0; font: 400 13.5px var(--sans); color: var(--ink-2); cursor: pointer">{{ g.t }}</button>
+          </sc-for>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom: 6px; display: flex; justify-content: space-between">Execution history <a href="AgentRuns.dc.html" style="text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 13px">All runs</a></div>
+          <sc-for list="{{ hist }}" as="h" hint-placeholder-count="4">
+            <a href="AgentRuns.dc.html" style="display: flex; flex-direction: column; gap: 3px; padding: 8px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink)">
+              <span style="display: flex; gap: 8px; align-items: center"><span class="mono muted" style="font-size: 12px">{{ h.id }}</span><span class="{{ h.tag }}">{{ h.st }}</span><span class="mono muted" style="font-size: 12px; margin-left: auto">{{ h.w }}</span></span>
+              <span style="font-size: 13.5px; color: var(--ink-2); line-height: 1.4">{{ h.t }}</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- execution -->
+      <section aria-label="Execution timeline" style="flex: 2 1 380px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid var(--line)">
+        <div style="display: flex; align-items: baseline; justify-content: space-between"><h2 class="h2">Execution</h2><span class="mono muted tnum" style="font-size: 12px">{{ status }}</span></div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
+            <li style="display: grid; grid-template-columns: 22px 1fr; gap: 12px">
+              <div style="display: flex; flex-direction: column; align-items: center">
+                <span style="{{ st.dot }}"></span><span style="flex: 1; width: 1px; background: var(--line-2); margin: 4px 0"></span>
+              </div>
+              <div style="padding-bottom: 18px; min-width: 0">
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+                  <span style="font-weight: 600">{{ st.title }}</span><span class="{{ st.tagCls }}">{{ st.tag }}</span>
+                  <span class="mono muted" style="font-size: 11.5px; margin-left: auto">{{ st.meta }}</span>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center; margin-top: 2px; flex-wrap: wrap"><span class="mono" style="font-size: 12px; color: var(--stone)">{{ st.tool }}</span>
+                  <sc-if value="{{ st.canIo }}" hint-placeholder-val="{{ true }}"><button onClick="{{ st.toggleIo }}" aria-expanded="{{ st.ioS }}" style="border: 0; background: none; padding: 0; font: 500 12.5px var(--sans); color: var(--forest); cursor: pointer; text-decoration: underline">{{ st.ioLab }}</button></sc-if></div>
+                <sc-if value="{{ st.io }}" hint-placeholder-val="{{ false }}">
+                  <pre class="mono" style="margin: 8px 0 0; padding: 10px 12px; background: #0F1E1B; color: #CFD8D4; border-radius: 4px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-x: auto">{{ st.ioText }}</pre>
+                </sc-if>
+                <sc-if value="{{ st.failed }}" hint-placeholder-val="{{ false }}">
+                  <div role="alert" style="margin-top: 8px; padding: 10px 12px; background: var(--brick-tint); border: 1px solid #E7C0B8; border-radius: 4px; display: flex; flex-direction: column; gap: 8px">
+                    <div style="font-size: 13.5px"><strong>Tool call failed.</strong> evidence.search timed out after 30 s (attempt 1 of 3). Nothing was changed; the completed read-only step is kept.</div>
+                    <div style="display: flex; gap: 8px"><button class="btn btn-sm btn-pri" onClick="{{ retry }}">Retry step</button><button class="btn btn-sm" onClick="{{ stopRun }}">Stop run</button></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ st.showOut }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top: 8px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font-size: 13.5px; color: var(--ink-2)">{{ st.out }}</div>
+                </sc-if>
+                <sc-if value="{{ st.running }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px"><span class="skel" style="height: 10px; width: 70%"></span><span class="skel" style="height: 10px; width: 45%"></span></div>
+                </sc-if>
+                <sc-if value="{{ st.approval }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top: 8px; border: 1px solid #E7C7B1; background: #FDF8F4; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+                    <div style="font-size: 13px"><strong>Save interview questions for 3 candidates</strong></div>
+                    <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2)"><li>Writes 9 draft questions to the interview plans of Sara Okonjo-Reid, Rahul Menon and Aisling Fitzgerald.</li><li>Does not change any stage, and does not contact candidates.</li></ul>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">{{ approvalNote }}
+                      <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 8px"><button class="btn btn-sm btn-pri" onClick="{{ askApprove }}">Approve…</button><button class="btn btn-sm" onClick="{{ askCancel }}">Cancel action</button></span></sc-if>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <!-- results -->
+      <section aria-label="Results" style="flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; background: var(--paper)">
+        <div style="padding: 0 20px"><div class="tabs" role="tablist">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
+        </div></div>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="empty" style="margin: 20px">Results appear here as each step finishes.</div></sc-if>
+        <sc-if value="{{ tCand }}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 12px 20px; display: flex; flex-direction: column">
+            <div class="muted" style="font-size: 13px; padding-bottom: 8px">7 candidates with documented React <em>and</em> Node.js passages. Listed by application date — not ranked.</div>
+            <sc-for list="{{ cands }}" as="c" hint-placeholder-count="5">
+              <div style="padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px">
+                <div style="display: flex; gap: 8px; align-items: center"><a href="Evidence.dc.html" style="font-weight: 600; color: var(--ink); text-decoration: none">{{ c.n }}</a><span class="tag">{{ c.stage }}</span><span class="mono muted" style="font-size: 11.5px; margin-left: auto">applied {{ c.d }}</span></div>
+                <div class="serif" style="font-size: 13px; line-height: 1.5; color: var(--ink-2)"><span class="ev">“{{ c.r }}”</span> <span class="mono muted" style="font-size: 11.5px">{{ c.rr }}</span></div>
+                <div class="serif" style="font-size: 13px; line-height: 1.5; color: var(--ink-2)"><span class="ev">“{{ c.no }}”</span> <span class="mono muted" style="font-size: 11.5px">{{ c.nr }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ tQ }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; gap: 8px; align-items: center"><span class="tag t-forest">Draft</span><span class="muted" style="font-size: 13px">Edit freely. Nothing is saved until the action is approved.</span></div>
+            <sc-for list="{{ qs }}" as="q" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <div style="font-weight: 600">{{ q.n }} <span class="mono muted" style="font-size: 11.5px">based on {{ q.basis }}</span></div>
+                <textarea class="inp" aria-label="{{ q.aria }}" style="min-height: 62px; font-family: var(--serif); font-size: 13.5px" defaultValue="{{ q.q }}"></textarea>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ tSrc }}" hint-placeholder-val="{{ false }}">
+          <div class="tbl-wrap" style="padding: 8px 8px"><table class="tbl"><thead><tr><th>Source</th><th>Used in step</th></tr></thead><tbody>
+            <tr><td>J-104 requirements v3 (approved 26 Nov)</td><td class="mono">1</td></tr>
+            <tr><td>31 extracted resumes · J-104</td><td class="mono">2</td></tr>
+            <tr><td>14 resume passages (7 candidates)</td><td class="mono">3, 4</td></tr>
+            <tr><td>Interview plan template · Engineering</td><td class="mono">4</td></tr>
+          </tbody></table></div>
+        </sc-if>
+      </section>
+    </div>
+  </main>
+
+  <sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ closeDlg }}">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ap-h" onClick="{{ stop }}">
+        <div class="ph"><h2 id="ap-h" class="h2" style="font-size: 18px">{{ dlgTitle }}</h2></div>
+        <div class="pb" style="font-size: 13px; display: flex; flex-direction: column; gap: 10px">{{ dlgBody }}
+          <div class="mono muted" style="font-size: 12px">Logged as {{ dlgLog }} · Maya Lindqvist</div></div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)">
+          <button class="btn" onClick="{{ closeDlg }}">Go back</button><button class="btn btn-pri" onClick="{{ confirmDlg }}">{{ dlgCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { step: 5, running: false, failed: false, retried: true, simFail: true, io: { 1: true }, tab: 'cand', decision: 'pending', dlg: '', toast: '',
+    task: 'Find candidates with documented React and Node.js experience for the Full Stack Engineer vacancy and prepare interview questions for review.' }; }
+  componentWillUnmount(){ clearInterval(this.t); }
+  renderVals() {
+    const s = this.state;
+    const S = [
+      ['Retrieve job requirements','jobs.get_requirements(vacancy="J-104")','Read-only','tag','0.4 s','8 approved requirements (5 must-have). React and Node.js are both must-haves. Approved by Aoife Brennan, 26 Nov.'],
+      ['Search candidate evidence','evidence.search(all_of=["React","Node.js"], vacancy="J-104")','Read-only','tag','2.1 s','Searched 31 of 38 applications. 7 have passages for both. 7 skipped: documents still being extracted — they are not counted as non-matches.'],
+      ['Retrieve supporting passages','evidence.get_passages(candidates=7)','Read-only','tag','1.3 s','14 passages retrieved with page references. Shown in Results.'],
+      ['Draft interview questions','questions.draft(candidates=3, stage="Screening")','Draft','tag t-forest','3.8 s','9 draft questions for the 3 candidates already in Screening, built from their passages and the one “needs clarification” item each.'],
+      ['Propose saving questions','interview_plans.save(candidates=3)','Changes data','tag t-copper','—','']
+    ];
+    const IO = [
+      ['{ "vacancy": "J-104", "status": "approved" }','{ "version": 3, "requirements": 8, "must_have": 5,\n  "approved_by": "Aoife Brennan", "approved_at": "2026-11-26" }'],
+      ['{ "all_of": ["React", "Node.js"], "vacancy": "J-104",\n  "scope": "extracted_documents" }','{ "searched": 31, "matched": 7, "skipped": 7,\n  "skipped_reason": "extraction_pending" }'],
+      ['{ "candidates": ["C-2291", "C-2288", "C-2296", "C-2240",\n  "C-2231", "C-2219", "C-2302"], "max_per_requirement": 2 }','{ "passages": 14, "with_page_refs": 14 }'],
+      ['{ "candidates": 3, "stage": "Screening",\n  "basis": ["passages", "needs_clarification"] }','{ "drafts": 9, "saved": false }'],
+      ['{ "plans": 3, "questions": 9 }','{ "status": "awaiting_approval", "requires": "recruiter" }']
+    ];
+    const steps = S.map(([title, tool, tag, tagCls, dur, out], i) => {
+      const done = i < s.step, cur = i === s.step && s.running, last = i === 4, failed = i === s.step && s.failed;
+      const dot = 'width:14px;height:14px;flex:none;border-radius:' + (last ? '2px' : '50%') + ';' +
+        (failed ? 'background:#9E3A2C' : done ? (last ? 'background:#B46D45' : 'background:#245C4B') : cur ? 'border:2px solid #245C4B;background:#fff' : 'border:1.5px solid #8E9893;background:#fff');
+      const ioOn = !!s.io[i] && (done || failed);
+      return { title, tool, tag, tagCls, dot, failed, meta: failed ? 'failed · attempt 1' : done ? (last ? 'awaiting approval' : 'done · ' + dur + (i === 1 && s.retried ? ' · retried once' : '')) : cur ? (i === 1 && s.retried ? 'retrying… attempt 2' : 'running…') : 'waiting',
+        out, showOut: done && !last, running: cur, approval: done && last,
+        canIo: done || failed, io: ioOn, ioS: ioOn ? 'true' : 'false', ioLab: ioOn ? 'Hide tool call' : 'Show tool call',
+        ioText: '→ input\n' + IO[i][0] + '\n\n← ' + (failed ? 'error\n{ "error": "timeout", "after_ms": 30000, "attempt": 1 }' : 'result\n' + IO[i][1]),
+        toggleIo: () => this.setState({ io: { ...s.io, [i]: !s.io[i] } }) };
+    });
+    const hist = [['R-0193','Awaiting approval','tag t-copper','10:58','React and Node.js candidates for J-104 + interview questions'],['R-0190','Awaiting approval','tag t-copper','yesterday','Draft panel invitation for Aisling Fitzgerald'],['R-0188','Completed','tag t-forest','3 Dec','Summarise J-098 interview feedback'],['R-0181','Blocked by policy','tag t-brick','1 Dec','Move React candidates to Interview'],['R-0179','Failed · retried','tag t-brick','2 Dec','J-111 applicants with production ML']]
+      .map(([id, st, tag, w, t]) => ({ id, st, tag, w, t }));
+    const tabs = [['cand','Candidates 7'],['q','Draft questions'],['src','Sources']].map(([k,l]) => ({ label: l, cls: s.tab === k ? 'tab on' : 'tab', sel: s.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k }) }));
+    const cands = [
+      ['Sara Okonjo-Reid','Screening','3 Dec','Led the rebuild of the merchant dashboard in React and TypeScript','p.1 ¶7','Designed and built Node.js services for payout reconciliation','p.1 ¶8'],
+      ['Aisling Fitzgerald','Screening','1 Dec','Maintained a React Native and React web codebase shared across two apps','p.1 ¶5','Owned the Node.js GraphQL gateway serving 30 internal clients','p.1 ¶6'],
+      ['Rahul Menon','Screening','5 Dec','Built booking flows in React with server-side rendering','p.1 ¶4','Node.js and Express APIs for availability and payments','p.1 ¶5'],
+      ['Tom Gallagher','Assessment','28 Nov','Frontend lead for a React design system used by six teams','p.1 ¶6','Node.js tooling for component releases and visual tests','p.2 ¶2'],
+      ['Kwame Asante','Interview','26 Nov','Introduced React to a legacy JSP application, page by page','p.2 ¶3','Node.js backend-for-frontend layer in front of Spring services','p.2 ¶4'],
+      ['Fionn Walsh','Applied','24 Nov','Contract work: React admin tools for three retail clients','p.1 ¶4','Node.js integrations with Shopify and Stripe webhooks','p.1 ¶5'],
+      ['Niamh O’Connor','Applied','5 Dec','Final-year project: React app for a campus food bank','p.1 ¶6','Node.js API with PostgreSQL, deployed for 200 student users','p.1 ¶6']
+    ].map(([n,stage,d,r,rr,no,nr]) => ({ n, stage, d, r, rr, no, nr }));
+    const qs = [
+      ['Sara Okonjo-Reid','p.1 ¶11 · testing (needs clarification)','You introduced contract tests between the dashboard and payout services. How did you decide what those tests should cover, and what did they miss?'],
+      ['Aisling Fitzgerald','p.1 ¶6 · Node.js gateway','Walk us through a change to the GraphQL gateway that affected many clients. How did you roll it out safely?'],
+      ['Rahul Menon','p.1 ¶5 · payments APIs','Describe how your availability API handled two people booking the same slot at once.']
+    ].map(([n,basis,q]) => ({ n, basis, q, aria: 'Draft question for ' + n }));
+    const sugg = ['Summarise interview feedback for J-098 and list open questions', 'Which J-111 applicants document production ML deployment?', 'Draft a rejection-free status update for candidates waiting over 14 days'].map(t => ({ t, use: () => this.setState({ task: t }) }));
+    const dlgs = {
+      approve: ['Approve this change?', 'The desk will save 9 questions to three interview plans. Interviewers can still edit them. No candidate is notified and no stage changes.', 'Approve and save', 'AIR-2026-12-05-0131'],
+      cancel: ['Cancel the proposed action?', 'The draft questions stay visible in this run for 30 days but are not saved to any interview plan.', 'Cancel action', 'AIR-2026-12-05-0132']
+    }[s.dlg] || ['', '', '', ''];
+    const tick = () => { clearInterval(this.t); this.t = setInterval(() => { const st = this.state;
+        if (st.step === 1 && st.simFail && !st.retried) { clearInterval(this.t); this.setState({ failed: true, running: false, io: { ...st.io, 1: true } }); return; }
+        const n = st.step + 1; if (n >= 5) { clearInterval(this.t); this.setState({ step: 5, running: false }); } else this.setState({ step: n }); }, 1100); };
+    const run = () => { this.setState({ step: 0, running: true, failed: false, retried: false, decision: 'pending', tab: 'cand', io: {} }); tick(); };
+    return { task: s.task, onTask: (e) => this.setState({ task: e.target.value }), run, running: s.running, notRunning: !s.running,
+      runLabel: s.running ? 'Running…' : (s.step === 5 || s.failed ? 'Run again' : 'Run task'),
+      stopRun: () => { clearInterval(this.t); this.setState({ running: false, failed: false, toast: 'Run stopped. Completed read-only steps are kept.' }); },
+      retry: () => { this.setState({ failed: false, retried: true, running: true }); tick(); },
+      simFail: s.simFail, toggleSim: () => this.setState({ simFail: !s.simFail }), hist,
+      status: s.running ? 'step ' + (s.step + 1) + ' of 5' : s.failed ? 'paused · step 2 failed' : (s.step === 5 ? 'finished · 9.8 s · 4 tools · 1 retry' : 'stopped'), steps, sugg, tabs,
+      empty: s.step < 2, tCand: s.tab === 'cand' && s.step >= 2, tQ: s.tab === 'q' && s.step >= 4, tSrc: s.tab === 'src' && s.step >= 2, cands, qs,
+      pending: s.decision === 'pending', approvalNote: s.decision === 'approved' ? 'Approved by you · saved to 3 interview plans.' : s.decision === 'cancelled' ? 'Cancelled by you · nothing was saved.' : '',
+      askApprove: () => this.setState({ dlg: 'approve' }), askCancel: () => this.setState({ dlg: 'cancel' }),
+      dlg: !!s.dlg, dlgTitle: dlgs[0], dlgBody: dlgs[1], dlgCta: dlgs[2], dlgLog: dlgs[3],
+      closeDlg: () => this.setState({ dlg: '' }), stop: (e) => e.stopPropagation(),
+      confirmDlg: () => this.setState(s.dlg === 'approve' ? { dlg: '', decision: 'approved', toast: 'Saved. Interviewers will see the questions in each plan.' } : { dlg: '', decision: 'cancelled', toast: 'Action cancelled. Nothing was changed.' }),
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit vacancy — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="jobs" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><a href="Jobs.dc.html">Jobs</a><span>/</span><span style="color: var(--ink)">New vacancy</span><span class="tag" style="margin-left: 8px">Draft · autosaved 16:41</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px"><a class="btn btn-ghost" href="Jobs.dc.html">Cancel</a><button class="btn" onClick="{{ saveDraft }}">Save draft</button><button class="btn btn-pri" onClick="{{ submit }}">Send requirements for approval</button></div>
+    </div>
+    <div class="content" style="max-width: 1180px">
+      <div><h1 class="pg">Engineering Manager, Payments</h1><p class="muted" style="margin: 4px 0 0">J-119 · requirements must be approved by the hiring manager before candidates are reviewed against them.</p></div>
+      <sc-if value="{{ errs }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="border: 1px solid #E7C0B8; background: var(--brick-tint); border-radius: 6px; padding: 12px 14px; font-size: 13px"><strong>Fix {{ errN }} before sending:</strong>
+          <ul style="margin: 6px 0 0; padding-left: 18px"><sc-for list="{{ errList }}" as="e" hint-placeholder-count="2"><li>{{ e }}</li></sc-for></ul></div>
+      </sc-if>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Basics</h2></div>
+            <div class="pb" style="display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+              <div style="grid-column: 1 / -1"><label class="lbl" for="t">Job title</label><input id="t" class="{{ tCls }}" value="{{ title }}" onInput="{{ onTitle }}"></div>
+              <div><label class="lbl" for="d">Department</label><select id="d" class="inp"><option>Engineering</option><option>Platform</option></select></div>
+              <div><label class="lbl" for="l">Location</label><select id="l" class="inp"><option>Dublin · hybrid (2 days)</option><option>Remote · EU</option></select></div>
+              <div><label class="lbl" for="sal">Salary range (published)</label><input id="sal" class="inp" value="€105,000 – €125,000"></div>
+              <div><label class="lbl" for="cd">Closing date</label><input id="cd" class="inp" value="16 January 2027"></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Requirements <span class="muted" style="font-weight: 400">· evidence is checked against these</span></h2><span class="tag">Awaiting Aoife Brennan</span></div>
+            <div>
+              <sc-for list="{{ reqs }}" as="r" hint-placeholder-count="5">
+                <div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap">
+                  <span class="mono muted" style="font-size: 12px; width: 20px; padding-top: 8px">{{ r.i }}</span>
+                  <div style="flex: 1; min-width: 240px">
+                    <input class="inp" value="{{ r.t }}" onInput="{{ r.edit }}" aria-label="{{ r.aria }}">
+                    <sc-if value="{{ r.flag }}" hint-placeholder-val="{{ false }}">
+                      <div style="margin-top: 6px; font-size: 13px; padding: 8px 10px; background: var(--copper-tint); border-radius: 4px; color: var(--ink)"><strong>Check this wording.</strong> {{ r.flag }}</div>
+                    </sc-if>
+                  </div>
+                  <div class="seg" role="group" aria-label="Priority"><button class="{{ r.mCls }}" onClick="{{ r.must }}">Must</button><button class="{{ r.nCls }}" onClick="{{ r.nice }}">Nice</button></div>
+                  <button class="btn btn-sm btn-ghost" onClick="{{ r.rm }}" aria-label="{{ r.rmAria }}">Remove</button>
+                </div>
+              </sc-for>
+              <div style="padding: 12px 16px"><button class="btn btn-sm" onClick="{{ add }}">Add requirement</button></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Description</h2><a class="btn btn-sm" href="JDEditor.dc.html">Open description editor</a></div>
+            <div class="pb serif" style="font-size: 14px; color: var(--ink-2); line-height: 1.6">You’ll lead the six-person Payments team that moves money for Northstar’s merchants — reconciliation, payouts and the APIs partners build on…</div>
+          </section>
+        </div>
+        <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Suggested requirements</h2><span class="ai">AI · simulated</span></div>
+            <div class="pb" style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px">
+              <div class="muted">From the description and 3 past Northstar manager roles. Add only what the role truly needs.</div>
+              <sc-for list="{{ sugg }}" as="g" hint-placeholder-count="3">
+                <div style="display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding-top: 10px"><span style="flex: 1">{{ g.t }}</span><button class="btn btn-sm" onClick="{{ g.add }}">Add</button></div>
+              </sc-for>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="ph"><h2 class="h3">AI for this vacancy</h2></div>
+            <div class="pb" style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+              <label class="chk"><input type="checkbox" checked="{{ true }}">Resume extraction</label>
+              <label class="chk"><input type="checkbox" checked="{{ true }}">Evidence matching against approved requirements</label>
+              <label class="chk"><input type="checkbox" checked="{{ true }}">Draft interview questions</label>
+              <label class="chk"><input type="checkbox">Include in semantic search across vacancies</label>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Hiring team</h2></div>
+            <div class="pb" style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+              <div style="display: flex; gap: 8px; align-items: center"><span class="av">AB</span>Aoife Brennan<span class="tag" style="margin-left: auto">Hiring manager</span></div>
+              <div style="display: flex; gap: 8px; align-items: center"><span class="av">ML</span>Maya Lindqvist<span class="tag" style="margin-left: auto">Recruiter</span></div>
+              <div style="display: flex; gap: 8px; align-items: center"><span class="av">TR</span>Tomás Ruiz<span class="tag" style="margin-left: auto">Interviewer</span></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { title: 'Engineering Manager, Payments', tried: false, toast: '', reqs: [
+    { t: 'Has managed a team of four or more engineers', m: true },
+    { t: 'Delivered payment, ledger or reconciliation systems', m: true },
+    { t: 'Native English speaker', m: true },
+    { t: 'Experience with PCI DSS or similar compliance', m: false }
+  ], sugg: ['Hiring and growing engineers through structured interviews', 'Partnered with product on quarterly planning', 'Incident management for customer-facing systems'] }; }
+  renderVals() {
+    const s = this.state;
+    const check = (t) => { const l = t.toLowerCase();
+      if (/native|mother tongue/.test(l)) return 'Requiring a native speaker can exclude people by national origin. Try “Professional working proficiency in English”.';
+      if (/young|recent graduate|digital native|\d+\s*-\s*\d+\s*years old/.test(l)) return 'Age-related wording. Describe the skill or experience instead.';
+      if (/\b1[0-9]\+? years\b/.test(l)) return 'Long minimum tenure can screen out capable people. Consider describing the scope of work instead.';
+      return ''; };
+    const set = (i, patch) => this.setState({ reqs: s.reqs.map((r, j) => j === i ? { ...r, ...patch } : r) });
+    const reqs = s.reqs.map((r, i) => ({ i: String(i + 1).padStart(2, '0'), t: r.t, flag: check(r.t), aria: 'Requirement ' + (i + 1), rmAria: 'Remove requirement ' + (i + 1),
+      mCls: r.m ? 'on' : '', nCls: r.m ? '' : 'on', must: () => set(i, { m: true }), nice: () => set(i, { m: false }),
+      edit: (e) => set(i, { t: e.target.value }), rm: () => this.setState({ reqs: s.reqs.filter((_, j) => j !== i) }) }));
+    const errList = [];
+    if (!s.title.trim()) errList.push('Add a job title.');
+    if (!s.reqs.some(r => r.m && r.t.trim())) errList.push('Add at least one must-have requirement.');
+    if (s.reqs.some(r => check(r.t))) errList.push('Review the flagged requirement wording.');
+    const sugg = s.sugg.map(t => ({ t, add: () => this.setState({ reqs: [...s.reqs, { t, m: false }], sugg: s.sugg.filter(x => x !== t) }) }));
+    return { title: s.title, onTitle: (e) => this.setState({ title: e.target.value }), tCls: s.tried && !s.title.trim() ? 'inp err' : 'inp',
+      reqs, sugg, add: () => this.setState({ reqs: [...s.reqs, { t: '', m: false }] }),
+      errs: s.tried && errList.length > 0, errList, errN: errList.length === 1 ? '1 issue' : errList.length + ' issues',
+      saveDraft: () => this.setState({ toast: 'Draft saved.' }),
+      submit: () => { if (errList.length) { this.setState({ tried: true }); return; } this.setState({ tried: false, toast: 'Sent to Aoife Brennan for approval. You’ll be notified when she responds.' }); },
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

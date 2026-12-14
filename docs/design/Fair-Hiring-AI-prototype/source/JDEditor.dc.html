@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job description editor — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="jobs" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><a href="Jobs.dc.html">Jobs</a><span>/</span><a href="JobDetail.dc.html">J-104</a><span>/</span><span style="color: var(--ink)">Description</span></div>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center"><span class="mono muted" style="font-size: 12px">{{ words }} words · ~{{ mins }} min read</span><a class="btn" href="JobPost.dc.html">Preview posting</a><button class="btn btn-pri" onClick="{{ publish }}">Save changes</button></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; flex: 1; align-items: stretch">
+      <section style="flex: 3 1 560px; min-width: 0; padding: 28px; display: flex; justify-content: center; background: #ECEAE2">
+        <article class="doc" style="width: min(100%, 720px); padding: 44px 52px; display: flex; flex-direction: column; gap: 6px">
+          <div class="eyebrow" style="font-family: var(--mono)">Northstar Technologies · Engineering · Dublin, hybrid</div>
+          <h1 class="serif" style="margin: 0 0 12px; font-size: 34px; font-weight: 500; letter-spacing: -.01em">Full Stack Software Engineer</h1>
+          <sc-for list="{{ secs }}" as="x" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 10px">
+              <label class="mono" for="{{ x.id }}" style="font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--stone)">{{ x.h }}</label>
+              <textarea id="{{ x.id }}" value="{{ x.body }}" onInput="{{ x.edit }}" style="{{ x.st }}"></textarea>
+            </div>
+          </sc-for>
+        </article>
+      </section>
+      <aside aria-label="Writing assistant" style="flex: 1 1 320px; max-width: 400px; border-left: 1px solid var(--line); background: var(--paper); display: flex; flex-direction: column">
+        <div class="ph"><h2 class="h3">Writing assistant</h2><span class="ai">AI · simulated</span></div>
+        <div class="pb" style="display: flex; flex-direction: column; gap: 8px">
+          <button class="btn" onClick="{{ check }}" style="justify-content: flex-start">Check language and clarity</button>
+          <button class="btn" onClick="{{ fromReqs }}" style="justify-content: flex-start">Draft “What you’ll bring” from approved requirements</button>
+          <div class="hint" style="margin: 0">Suggestions are proposals. Nothing changes until you accept one.</div>
+        </div>
+        <hr class="rule">
+        <div style="flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px"><span class="skel" style="height: 12px; width: 60%"></span><span class="skel" style="height: 40px"></span><span class="skel" style="height: 40px"></span></div>
+          </sc-if>
+          <sc-if value="{{ idle }}" hint-placeholder-val="{{ true }}">
+            <div class="empty" style="padding: 20px; font-size: 13.5px">Run a check to see suggestions. The assistant looks for exclusionary wording, jargon and requirements that don’t match the approved list.</div>
+          </sc-if>
+          <sc-for list="{{ sug }}" as="g" hint-placeholder-count="3">
+            <div style="border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; gap: 8px; align-items: center"><span class="tag">{{ g.kind }}</span><span class="mono muted" style="font-size: 11.5px">{{ g.where }}</span></div>
+              <div style="font-size: 13px"><del style="color: var(--brick)">{{ g.from }}</del> → <ins style="text-decoration: none; background: var(--forest-tint); padding: 0 2px">{{ g.to }}</ins></div>
+              <div class="muted" style="font-size: 13px">{{ g.why }}</div>
+              <div style="display: flex; gap: 6px"><button class="btn btn-sm btn-forest" onClick="{{ g.accept }}">Accept</button><button class="btn btn-sm" onClick="{{ g.dismiss }}">Dismiss</button></div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ clean }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; padding: 12px; background: var(--forest-tint); border-radius: 6px">No further suggestions. A person should still read it as a candidate would.</div></sc-if>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { phase: 'idle', done: [], toast: '', secs: {
+    about: 'We’re looking for a rockstar engineer to join our fast-paced product team and own features end to end, from database to interface. You’ll work on the merchant platform that 4,000 small businesses use to get paid.',
+    do: 'Build and ship features across our React front end and Node.js services.\nWork with design and product to shape what we build next.\nReview code and help keep our systems dependable.',
+    bring: 'Strong full-stack skills.\nA degree in Computer Science.\nYou work hard, play hard.',
+    hire: 'A 30-minute call with a recruiter, a technical conversation about work you’ve done, and a panel interview. No take-home tests over two hours, and we tell you which skills each stage looks at.'
+  } }; }
+  renderVals() {
+    const s = this.state;
+    const H = [['about','About the role'],['do','What you’ll do'],['bring','What you’ll bring'],['hire','How we hire']];
+    const secs = H.map(([k, h]) => ({ id: 'jd-' + k, h, body: s.secs[k], edit: (e) => this.setState({ secs: { ...s.secs, [k]: e.target.value } }),
+      st: 'width:100%;border:1px solid transparent;border-radius:4px;background:transparent;font:400 15px/1.65 var(--serif);color:#22302D;padding:4px 6px;margin:0 -6px;resize:vertical;min-height:' + (Math.max(2, s.secs[k].split('\n').length + Math.floor(s.secs[k].length / 80)) * 25 + 12) + 'px' }));
+    const S = [
+      { id: 'a', k: 'about', kind: 'Exclusionary', where: 'About the role', from: 'rockstar engineer', to: 'full-stack engineer', why: '“Rockstar” reads as a personality filter and tends to discourage qualified applicants.' },
+      { id: 'b', k: 'about', kind: 'Clarity', where: 'About the role', from: 'fast-paced product team', to: 'product team that ships weekly', why: 'Describe the actual pace so candidates can judge fit.' },
+      { id: 'c', k: 'bring', kind: 'Not in requirements', where: 'What you’ll bring', from: 'A degree in Computer Science.', to: 'A computer science degree or equivalent practical experience.', why: 'The approved requirements don’t include a degree. Requiring one here would contradict them.' },
+      { id: 'd', k: 'bring', kind: 'Exclusionary', where: 'What you’ll bring', from: 'You work hard, play hard.', to: 'You care about sustainable pace and dependable software.', why: 'Can signal long hours and a narrow social culture.' }
+    ];
+    const R = { id: 'r', k: 'bring', kind: 'From requirements', where: 'What you’ll bring', from: 'Strong full-stack skills.', to: '3+ years building production apps in React; server-side Node.js; TypeScript; relational database design; a habit of automated testing.', why: 'Mirrors the 5 must-haves approved by Aoife Brennan on 26 Nov.' };
+    const pool = s.phase === 'check' ? S : s.phase === 'reqs' ? [R] : [];
+    const sug = pool.filter(g => !s.done.includes(g.id) && s.secs[g.k].includes(g.from)).map(g => ({ ...g,
+      accept: () => this.setState({ secs: { ...s.secs, [g.k]: s.secs[g.k].replace(g.from, g.to) }, done: [...s.done, g.id] }),
+      dismiss: () => this.setState({ done: [...s.done, g.id] }) }));
+    const all = Object.values(s.secs).join(' '); const words = all.split(/\s+/).filter(Boolean).length;
+    const go = (phase) => { this.setState({ phase: 'loading' }); setTimeout(() => this.setState({ phase }), 1100); };
+    return { secs, sug, loading: s.phase === 'loading', idle: s.phase === 'idle', clean: (s.phase === 'check' || s.phase === 'reqs') && sug.length === 0,
+      check: () => go('check'), fromReqs: () => go('reqs'), words, mins: Math.max(1, Math.round(words / 200)),
+      publish: () => this.setState({ toast: 'Description saved. The public posting updates within a minute.' }), toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

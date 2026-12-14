@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fair Hiring AI — Human decisions. AI assistance.</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh" style="min-height: 100vh">
+  <header style="border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink)">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="#192C29"></rect><path d="M6 8h12M6 12h7M6 16h9" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"></path><circle cx="17" cy="12" r="2.2" fill="#C98257"></circle></svg>
+        <span style="font-weight: 600; font-size: 15px; letter-spacing: -.01em">Fair Hiring AI</span>
+      </a>
+      <nav aria-label="Primary" style="display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px">
+        <a href="#how" style="color: var(--ink-2); text-decoration: none">Product</a>
+        <a href="#evidence" style="color: var(--ink-2); text-decoration: none">Evidence review</a>
+        <a href="#responsible" style="color: var(--ink-2); text-decoration: none">Responsible AI</a>
+        <a href="Careers.dc.html" style="color: var(--ink-2); text-decoration: none">For candidates</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 8px">
+        <a class="btn btn-ghost" href="SignIn.dc.html">Sign in</a>
+        <a class="btn btn-pri" href="Register.dc.html">Create a workspace</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px; display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <div class="eyebrow">Recruitment management · talent intelligence</div>
+      <h1 class="serif" style="margin: 0; font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance">Human decisions.<br><em style="font-weight: 400; color: var(--forest)">AI assistance.</em></h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 520px; text-wrap: pretty">Fair Hiring AI reads every resume against the requirements your team approved, shows you the exact passage behind each finding, and leaves every hiring decision with a person. No overall scores. No automatic rejections.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <a class="btn btn-pri btn-lg" href="Register.dc.html">Create a workspace</a>
+        <a class="btn btn-lg" href="Overview.dc.html">Open the demo workspace</a>
+      </div>
+      <div class="mono muted" style="font-size: 11.5px">Demo uses Northstar Technologies, a fictional company. AI outputs in the demo are simulated.</div>
+    </div>
+
+    <div id="evidence" class="panel" style="overflow: hidden; box-shadow: 0 30px 60px -30px rgba(25,44,41,.35)">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--parch)">
+        <span class="mono" style="font-size: 11px; color: var(--stone)">Full Stack Software Engineer · S. Okonjo-Reid · resume p.1</span>
+        <span class="ai">AI · simulated</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))">
+        <div style="padding: 14px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px">
+          <div class="eyebrow" style="margin-bottom: 6px">Approved requirements</div>
+          <sc-for list="{{ reqs }}" as="r" hint-placeholder-count="4">
+            <button onClick="{{ r.pick }}" class="{{ r.cls }}" aria-pressed="{{ r.on }}" style="display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 8px; border: 0; border-radius: 4px; font: 500 13px var(--sans); color: var(--ink); cursor: pointer">
+              <span class="{{ r.g }}"></span>
+              <span style="flex: 1">{{ r.label }}</span>
+              <span class="mono" style="font-size: 10.5px; color: var(--stone)">{{ r.state }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="padding: 18px 20px; background: #FCFBF8">
+          <p class="serif" style="margin: 0 0 10px; font-size: 13.5px; line-height: 1.65; color: #22302D">
+            <sc-for list="{{ segs }}" as="s" hint-placeholder-count="6"><span class="{{ s.cls }}">{{ s.t }}</span></sc-for>
+          </p>
+          <div style="font-size: 12px; color: var(--stone); border-top: 1px solid var(--line); padding-top: 10px">{{ caption }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))">
+      <div>
+        <div class="eyebrow">The division of labour</div>
+        <h2 class="serif" style="font-weight: 500; font-size: 34px; line-height: 1.1; margin: 10px 0 0; letter-spacing: -.01em">Clear about what the software does, and what it never does.</h2>
+      </div>
+      <div>
+        <div class="h3" style="display: flex; gap: 8px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--ink)"><span class="g g-found"></span>The assistant will</div>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px">
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Extract experience and skills from resumes, with page references</li>
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Find passages that support each approved requirement</li>
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Search candidates by what they have documented, in plain language</li>
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Draft interview questions and job descriptions for your review</li>
+        </ul>
+      </div>
+      <div>
+        <div class="h3" style="display: flex; gap: 8px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--ink)"><span class="g g-miss"></span>The assistant will never</div>
+        <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px">
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Reject a candidate or move anyone between stages</li>
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Produce an overall suitability score or a ranking</li>
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Treat missing evidence as proof a skill is absent</li>
+          <li style="padding: 11px 0; border-bottom: 1px solid var(--line)">Infer age, gender, ethnicity or other protected characteristics</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px">
+    <div class="eyebrow">One workspace for the hiring team</div>
+    <div style="display: grid; gap: 0 40px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); margin-top: 20px">
+      <sc-for list="{{ modules }}" as="m" hint-placeholder-count="6">
+        <div style="display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 20px 0; border-top: 1px solid var(--line-2)">
+          <span class="mono" style="font-size: 12px; color: var(--copper-ink); padding-top: 3px">{{ m.n }}</span>
+          <div>
+            <div class="serif" style="font-size: 20px; font-weight: 500; line-height: 1.25">{{ m.t }}</div>
+            <p style="margin: 6px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.55">{{ m.d }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="responsible" style="background: var(--ink); color: var(--parch)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div class="mono" style="font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #C9D2CE">Responsible AI</div>
+        <h2 class="serif" style="font-weight: 500; font-size: 36px; line-height: 1.1; margin: 0; letter-spacing: -.01em">Every AI output leaves a record a person can read.</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D9DFDC">Each extraction, search and draft is logged with its inputs, model version and the person who reviewed it. Recruiters can correct or disagree with any finding, and that disagreement is kept. We do not claim AI removes bias; we make its work inspectable so your team can check it.</p>
+        <div><a class="btn" href="Audit.dc.html" style="background: transparent; color: var(--parch); border-color: #4C5D59">View a sample audit record</a></div>
+      </div>
+      <pre class="mono" style="margin: 0; background: #0F1E1B; border: 1px solid #2E403C; border-radius: 6px; padding: 18px; font-size: 12px; line-height: 1.7; color: #CFD8D4; white-space: pre-wrap">event        evidence.extracted
+record       AIR-2026-11-28-0417
+candidate    C-2291  (application A-7730)
+vacancy      J-104  Full Stack Software Engineer
+model        extract-v3.2  (simulated in demo)
+inputs       resume.pdf · 2 pages · sha 9f1c…a20e
+findings     6 found · 1 needs clarification · 1 not evidenced
+excluded     photo, date of birth, address (not processed)
+reviewed by  Maya Lindqvist · 28 Nov 2026 14:12
+decision     none — evidence only</pre>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: end; justify-content: space-between">
+    <h2 class="serif" style="font-weight: 500; font-size: 40px; line-height: 1.05; margin: 0; max-width: 640px; letter-spacing: -.015em">Spend review time on candidates, not on searching their documents.</h2>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap">
+      <a class="btn btn-pri btn-lg" href="Register.dc.html">Create a workspace</a>
+      <a class="btn btn-lg" href="SignIn.dc.html">Sign in</a>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid var(--line)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; gap: 24px; flex-wrap: wrap; font-size: 12px; color: var(--stone)">
+      <span>© 2026 Fair Hiring AI — prototype</span>
+      <a href="#responsible" style="color: var(--stone)">AI transparency</a>
+      <a href="Privacy.dc.html" style="color: var(--stone)">Candidate privacy</a>
+      <a href="Careers.dc.html" style="color: var(--stone)">Example careers site</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { on: 'react' }; }
+  renderVals() {
+    const on = this.state.on;
+    const R = [
+      { id: 'react', label: 'React in production', st: 'found' },
+      { id: 'node', label: 'Server-side Node.js', st: 'found' },
+      { id: 'test', label: 'Automated testing', st: 'clar' },
+      { id: 'cloud', label: 'Cloud deployment', st: 'miss' }
+    ];
+    const lab = { found: 'Found', clar: 'Clarify', miss: 'Not evidenced' };
+    const reqs = R.map(r => ({ ...r, state: lab[r.st], g: 'g g-' + r.st, on: r.id === on ? 'true' : 'false',
+      cls: r.id === on ? 'is-on' : '', pick: () => this.setState({ on: r.id }) }));
+    const S = [
+      { t: 'Senior Software Engineer, Ledgerline — Dublin. 2022–present. ' },
+      { t: 'Led the rebuild of the merchant dashboard in React and TypeScript, used by 4,000 businesses', ev: 'react' },
+      { t: '. ' },
+      { t: 'Designed Node.js services for payout reconciliation', ev: 'node' },
+      { t: ', reducing manual exceptions by a third. ' },
+      { t: 'Introduced contract tests with Jest', ev: 'test' },
+      { t: ' and mentored three engineers through code review.' }
+    ];
+    const segs = S.map(s => ({ t: s.t, cls: !s.ev ? '' : (s.ev === on ? 'ev-on' : 'ev') }));
+    const cap = {
+      react: 'Passage found on page 1, lines 3–4. A recruiter confirms or disagrees.',
+      node: 'Passage found on page 1, line 4. Also referenced on page 2.',
+      test: 'Mentions a tool, but not the scope of testing. Suggested as a clarifying interview question.',
+      cloud: 'No passage found. This is not evidence the candidate lacks the skill — ask, don’t assume.'
+    }[on];
+    const modules = [
+      { n: '01', t: 'Applicant tracking', d: 'Vacancies, stages and a pipeline your team moves by hand, with a reason recorded for every change.' },
+      { n: '02', t: 'Resume processing', d: 'Experience, skills and education extracted into an editable record, each field linked to its source line.' },
+      { n: '03', t: 'Evidence matching', d: 'Requirements approved by the hiring manager are checked against documents: evidence found, not evidenced or needs clarification.' },
+      { n: '04', t: 'Semantic search', d: 'Ask for “documented Kafka work in payments” and get candidates with the passages that answer it.' },
+      { n: '05', t: 'Interview preparation', d: 'Draft questions built from each candidate’s gaps and claims, edited and approved by the panel.' },
+      { n: '06', t: 'Intelligence Desk', d: 'An assistant that runs multi-step tasks, shows every tool it used and asks before it changes anything.' }
+    ];
+    return { reqs, segs, caption: cap, modules };
+  }
+}
+</script>
+</body>
+</html>

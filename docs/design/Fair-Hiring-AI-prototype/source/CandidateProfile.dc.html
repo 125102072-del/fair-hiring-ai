@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sara Okonjo-Reid — candidate profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="candidates" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top">
+      <div class="crumb"><a href="Candidates.dc.html">Candidates</a><span>/</span><span style="color: var(--ink)">Sara Okonjo-Reid</span></div>
+      <nav aria-label="Candidate views" style="display: flex; gap: 18px; margin-left: 20px">
+        <a class="tab on" href="CandidateProfile.dc.html" aria-current="page">Profile</a><a class="tab" href="ResumeViewer.dc.html">Resume</a><a class="tab" href="Extraction.dc.html">Extraction</a><a class="tab" href="Evidence.dc.html">Evidence</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 8px"><a class="btn" href="Scheduling.dc.html">Schedule interview</a><button class="btn btn-pri" onClick="{{ openMove }}">Move stage…</button></div>
+    </div>
+    <div class="content">
+      <header style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap">
+        <span class="av" style="width: 56px; height: 56px; font-size: 15px">SO</span>
+        <div style="flex: 1; min-width: 260px">
+          <h1 class="pg">Sara Okonjo-Reid</h1>
+          <div style="display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-top: 4px"><span>Senior Software Engineer, Ledgerline</span><span>Dublin</span><span class="mono" style="font-size: 13px">sara.okonjoreid@example.com</span></div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center"><span class="eyebrow">J-104</span><span class="tag">{{ stage }}</span></div>
+      </header>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Summary</h2><span style="display: flex; gap: 8px; align-items: center"><span class="ai">AI draft · edited by Maya</span><button class="btn btn-sm btn-ghost" onClick="{{ toggleEdit }}">{{ editLabel }}</button></span></div>
+            <div class="pb">
+              <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><label for="sum" style="position: absolute; left: -9999px">Summary</label><textarea id="sum" class="inp" style="font-family: var(--serif); font-size: 15px; min-height: 100px" value="{{ summary }}" onInput="{{ onSum }}"></textarea></sc-if>
+              <sc-if value="{{ reading }}" hint-placeholder-val="{{ true }}"><p class="serif" style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2)">{{ summary }}</p></sc-if>
+              <div class="hint">Summaries describe documented experience only. They never include a recommendation.</div>
+            </div>
+          </section>
+          <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+            <section class="panel" style="flex: 1 1 300px; min-width: 0">
+              <div class="ph"><h2 class="h3">Experience</h2><a href="ResumeViewer.dc.html" style="font-size: 13px">Open resume</a></div>
+              <ol style="list-style: none; margin: 16px 16px 16px 28px; padding: 0 0 0 16px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 14px">
+                <sc-for list="{{ exp }}" as="e" hint-placeholder-count="4">
+                  <li style="position: relative"><span style="position: absolute; left: -21px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink)"></span>
+                    <div style="font-weight: 600">{{ e.r }}</div><div class="muted" style="font-size: 13px">{{ e.o }} · {{ e.d }}</div><div style="font-size: 13.5px; color: var(--ink-2); margin-top: 2px">{{ e.x }}</div>
+                    <a href="ResumeViewer.dc.html" class="mono" style="font-size: 12px">source {{ e.src }}</a></li>
+                </sc-for>
+              </ol>
+            </section>
+            <section class="panel" style="flex: 1 1 260px; min-width: 0">
+              <div class="ph"><h2 class="h3">Extracted technical skills</h2><span class="ai">AI · reviewed</span></div>
+              <div class="pb" style="display: flex; flex-direction: column; gap: 10px">
+                <sc-for list="{{ skills }}" as="k" hint-placeholder-count="6">
+                  <div style="display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 8px"><span style="font-weight: 600; flex: 1">{{ k.n }}</span><span class="mono muted" style="font-size: 12px">{{ k.src }}</span></div>
+                </sc-for>
+                <div class="hint" style="margin: 0">Skills are listed where the resume mentions them, with their source. No proficiency is inferred. <a href="Extraction.dc.html">Edit extraction</a></div>
+              </div>
+            </section>
+          </div>
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Application history</h2></div>
+            <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Vacancy</th><th>Stage</th><th>Evidence review</th><th>Applied</th><th></th></tr></thead><tbody>
+              <tr><td><a href="JobDetail.dc.html" style="color: var(--ink); font-weight: 600; text-decoration: none">Full Stack Software Engineer</a><div class="mono muted" style="font-size: 12px">J-104 · A-7730</div></td><td><span class="tag">{{ stage }}</span></td><td style="font-size: 13px">6 found · 1 clarify · 1 not evidenced<br><span class="muted">reviewed by Maya · 1 of 8 confirmed</span></td><td class="mono muted" style="font-size: 12px">3 Dec</td><td style="text-align: right"><a class="btn btn-sm" href="Evidence.dc.html">Open evidence</a></td></tr>
+              <tr><td style="font-weight: 600">Frontend Engineer <span class="muted" style="font-weight: 400">(closed)</span><div class="mono muted" style="font-size: 12px">J-041 · A-3102</div></td><td><span class="tag t-ink">Withdrawn</span></td><td class="muted" style="font-size: 13px">Before evidence matching existed</td><td class="mono muted" style="font-size: 12px">Mar 2025</td><td></td></tr>
+            </tbody></table></div>
+          </section>
+          <section class="panel">
+            <div class="ph"><h2 class="h3">Notes</h2><span class="muted" style="font-size: 13px">Visible to the J-104 hiring team</span></div>
+            <div class="pb" style="display: flex; flex-direction: column; gap: 12px">
+              <sc-for list="{{ notes }}" as="n" hint-placeholder-count="2">
+                <div style="display: grid; grid-template-columns: 26px 1fr; gap: 10px"><span class="av">{{ n.i }}</span><div><div style="font-size: 13px"><strong>{{ n.w }}</strong> <span class="mono muted" style="font-size: 11.5px">{{ n.t }}</span></div><div style="font-size: 13px">{{ n.b }}</div></div></div>
+              </sc-for>
+              <div style="display: flex; gap: 8px"><label for="nn" style="position: absolute; left: -9999px">Add a note</label><input id="nn" class="inp" placeholder="Add a note…" value="{{ draft }}" onInput="{{ onDraft }}"><button class="btn" onClick="{{ addNote }}">Add</button></div>
+            </div>
+          </section>
+        </div>
+        <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+          <section class="panel"><div class="ph"><h2 class="h3">Documents</h2></div>
+            <div style="display: flex; flex-direction: column">
+              <a href="ResumeViewer.dc.html" style="display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink)"><span>resume.pdf</span><span class="mono muted" style="font-size: 12px">2 pp · extracted</span></a>
+              <a href="ResumeViewer.dc.html" style="display: flex; justify-content: space-between; padding: 10px 16px; text-decoration: none; color: var(--ink)"><span>cover-letter.pdf</span><span class="mono muted" style="font-size: 12px">1 p · not processed</span></a>
+            </div></section>
+          <section class="panel"><div class="ph"><h2 class="h3">Interviews</h2><a href="Questions.dc.html" style="font-size: 13px">Questions</a></div>
+            <div class="pb" style="font-size: 13px"><div><span class="mono">Mon 7 Dec · 10:00</span></div><div>Technical screen · Aoife Brennan, Maya Lindqvist</div><div class="muted" style="font-size: 13px; margin-top: 4px">3 draft questions saved from Intelligence desk</div></div></section>
+          <section class="panel"><div class="ph"><h2 class="h3">Consent &amp; data</h2></div>
+            <dl class="pb" style="display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; margin: 0; font-size: 13.5px">
+              <dt class="muted">Consent</dt><dd style="margin: 0">Given 3 Dec 2026</dd><dt class="muted">AI processing</dt><dd style="margin: 0">Extraction, evidence matching</dd><dt class="muted">Retention</dt><dd style="margin: 0">Until 19 Dec 2027</dd><dt class="muted">Not processed</dt><dd style="margin: 0">Photo, date of birth, address</dd>
+            </dl></section>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <sc-if value="{{ move }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ closeMove }}"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mv-h" onClick="{{ stop }}">
+      <div class="ph"><h2 id="mv-h" class="h2" style="font-size: 18px">Move Sara Okonjo-Reid</h2><span class="mono muted" style="font-size: 12px">J-104</span></div>
+      <div class="pb" style="display: flex; flex-direction: column; gap: 12px">
+        <div><label class="lbl" for="to">New stage</label><select id="to" class="inp" onChange="{{ onTo }}"><option>Assessment</option><option>Interview</option><option>Applied</option><option>Not progressing</option></select></div>
+        <div><label class="lbl" for="why">Reason (required)</label><textarea id="why" class="{{ whyCls }}" value="{{ why }}" onInput="{{ onWhy }}" placeholder="e.g. Must-haves confirmed in evidence review"></textarea><sc-if value="{{ whyErr }}" hint-placeholder-val="{{ false }}"><div class="errtx">A reason is required for every stage change.</div></sc-if></div>
+        <label class="chk" style="font-size: 13px"><input type="checkbox" checked="{{ true }}">Show the update on Sara’s application timeline</label>
+        <div class="muted" style="font-size: 13px">This is your decision. It’s recorded under your name; AI findings are attached for context only.</div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)"><button class="btn" onClick="{{ closeMove }}">Cancel</button><button class="btn btn-pri" onClick="{{ doMove }}">Move candidate</button></div>
+    </div></div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ undo }}">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { stage: 'Screening', move: false, to: 'Assessment', why: '', tried: false, toast: '', editing: false, draft: '',
+    summary: 'Full-stack engineer with seven years in payments and logistics products. Most recent work: rebuilding a React and TypeScript merchant dashboard and Node.js payout services at Ledgerline. Documents accessibility auditing and mentoring. Testing practice is mentioned but not described in depth.',
+    notes: [['AB','Aoife Brennan','4 Dec','Strong dashboard work. Keen to hear how she scoped the reconciliation service.'],['ML','Maya Lindqvist','5 Dec','Confirmed React evidence. Testing to be explored at the technical screen.']] }; }
+  renderVals() {
+    const s = this.state;
+    const exp = [['Senior Software Engineer','Ledgerline, Dublin','Mar 2022 – present','Merchant dashboard rebuild; payout reconciliation services','p.1 ¶6–11'],['Software Engineer','Brightwave Logistics, Cork','Jul 2019 – Feb 2022','Dispatcher scheduling UI; route-assignment services','p.2 ¶1–4'],['Graduate Engineer','Brightwave Logistics','Sep 2018 – Jun 2019','Rotations across web, data and support','p.2 ¶5–6'],['BSc Computer Science','Trinity College Dublin','2014 – 2018','','p.2 ¶8']].map(([r,o,d,x,src]) => ({ r, o, d, x, src }));
+    const skills = [['React','p.1 ¶7 · p.2 ¶2'],['TypeScript','p.1 ¶7 · p.2 ¶10'],['Node.js','p.1 ¶8 · p.2 ¶3'],['PostgreSQL','p.2 ¶3'],['Jest','p.2 ¶10'],['Docker','p.2 ¶10'],['GraphQL (self-described basic)','p.2 ¶10'],['Accessibility (WCAG 2.1 AA)','p.1 ¶9']].map(([n,src]) => ({ n, src }));
+    return { exp, skills, stage: s.stage, summary: s.summary, editing: s.editing, reading: !s.editing, editLabel: s.editing ? 'Done' : 'Edit',
+      toggleEdit: () => this.setState({ editing: !s.editing }), onSum: (e) => this.setState({ summary: e.target.value }),
+      notes: s.notes.map(([i, w, t, b]) => ({ i, w, t, b })), draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
+      addNote: () => { if (s.draft.trim()) this.setState({ notes: [...s.notes, ['ML', 'Maya Lindqvist', 'just now', s.draft.trim()]], draft: '' }); },
+      move: s.move, openMove: () => this.setState({ move: true, tried: false, why: '' }), closeMove: () => this.setState({ move: false }), stop: (e) => e.stopPropagation(),
+      onTo: (e) => this.setState({ to: e.target.value }), why: s.why, onWhy: (e) => this.setState({ why: e.target.value }),
+      whyErr: s.tried && !s.why.trim(), whyCls: s.tried && !s.why.trim() ? 'inp err' : 'inp',
+      doMove: () => { if (!s.why.trim()) { this.setState({ tried: true }); return; } this.setState({ prev: s.stage, stage: s.to, move: false, toast: 'Moved to ' + s.to + ' by you. Reason recorded.' }); },
+      toast: s.toast, undo: () => this.setState({ stage: s.prev || 'Screening', toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

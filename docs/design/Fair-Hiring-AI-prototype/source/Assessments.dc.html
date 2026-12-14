@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assessments — Fair Hiring AI</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./fh.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="fh shell">
+  <div class="side-wrap"><dc-import name="Sidebar" active="assessments" hint-size="224px,980px"></dc-import></div>
+  <main class="main">
+    <div class="top"><div class="crumb"><span>Hiring</span><span>/</span><span style="color: var(--ink)">Assessments</span></div>
+      <div style="margin-left: auto"><button class="btn btn-pri" onClick="{{ openNew }}">New assessment</button></div></div>
+    <div class="content">
+      <div><h1 class="pg">Assessments</h1><p class="muted" style="margin: 4px 0 0">Every submission is reviewed by a person against a written rubric. There is no automated grading.</p></div>
+      <div class="tabs" role="tablist"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button role="tab" class="{{ t.cls }}" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+      <sc-if value="{{ tA }}" hint-placeholder-val="{{ true }}">
+        <div class="panel tbl-wrap"><table class="tbl"><thead><tr><th>Candidate</th><th>Assessment</th><th>Sent</th><th>Due</th><th>Status</th><th>Reviewer</th><th></th></tr></thead><tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><tr>
+            <td><a href="CandidateProfile.dc.html" style="font-weight: 600; color: var(--ink); text-decoration: none">{{ r.n }}</a><div class="mono muted" style="font-size: 12px">{{ r.j }}</div></td>
+            <td>{{ r.a }}</td><td class="mono muted" style="font-size: 12px">{{ r.sent }}</td><td class="mono" style="font-size: 12px">{{ r.due }}</td>
+            <td><span style="display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap"><span class="{{ r.sc }}">{{ r.s }}</span><sc-if value="{{ r.adj }}" hint-placeholder-val="{{ false }}"><span class="tag">Adjustment agreed</span></sc-if></span></td>
+            <td>{{ r.rev }}</td>
+            <td style="text-align: right"><button class="btn btn-sm" onClick="{{ r.act }}">{{ r.actL }}</button></td></tr></sc-for>
+        </tbody></table></div>
+      </sc-if>
+      <sc-if value="{{ tL }}" hint-placeholder-val="{{ false }}">
+        <div class="grid-auto">
+          <sc-for list="{{ lib }}" as="l" hint-placeholder-count="4">
+            <article class="panel pb" style="display: flex; flex-direction: column; gap: 8px">
+              <div class="eyebrow">{{ l.k }} · {{ l.time }}</div><h2 class="h2" style="font-size: 18px">{{ l.t }}</h2>
+              <p class="muted" style="margin: 0; font-size: 13px">{{ l.d }}</p>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ l.crit }}" as="c" hint-placeholder-count="3"><span class="tag">{{ c }}</span></sc-for></div>
+              <div class="mono muted" style="font-size: 12px">Used for {{ l.used }}</div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+  <sc-if value="{{ drawer }}" hint-placeholder-val="{{ false }}">
+    <div class="ovl" onClick="{{ close }}" style="justify-content: flex-end; padding: 0"><div role="dialog" aria-modal="true" aria-labelledby="na-h" onClick="{{ stop }}" style="width: min(460px, 100%); height: 100%; background: var(--paper); box-shadow: var(--e2); display: flex; flex-direction: column">
+      <div class="ph"><h2 id="na-h" class="h2" style="font-size: 18px">New assessment</h2><button class="btn btn-sm btn-ghost" onClick="{{ close }}">Close</button></div>
+      <div class="pb" style="display: flex; flex-direction: column; gap: 14px; overflow: auto; flex: 1">
+        <div><label class="lbl" for="an">Name</label><input id="an" class="{{ nCls }}" value="{{ name }}" onInput="{{ onName }}" placeholder="e.g. Payments API review"><sc-if value="{{ nErr }}" hint-placeholder-val="{{ false }}"><div class="errtx">Give the assessment a name candidates will recognise.</div></sc-if></div>
+        <div><label class="lbl" for="at">Format</label><select id="at" class="inp"><option>Take-home exercise</option><option>Live pairing</option><option>Written questions</option><option>Portfolio review</option></select></div>
+        <div><label class="lbl" for="tl">Time limit</label><select id="tl" class="inp"><option>2 hours (recommended maximum)</option><option>90 minutes</option><option>1 hour</option></select><div class="hint">Candidates can request an adjustment without explaining why.</div></div>
+        <div><div class="lbl">Rubric — linked to approved requirements</div><div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px"><label class="chk"><input type="checkbox" checked="{{ true }}">Server-side development with Node.js</label><label class="chk"><input type="checkbox" checked="{{ true }}">Automated testing practice</label><label class="chk"><input type="checkbox">Relational database design</label></div></div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line)"><button class="btn" onClick="{{ close }}">Cancel</button><button class="btn btn-pri" onClick="{{ create }}">Create assessment</button></div>
+    </div></div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span>{{ toast }}</span><button onClick="{{ closeToast }}">Dismiss</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { tab: 'a', drawer: false, name: '', tried: false, toast: '', reminded: {} }; }
+  renderVals() {
+    const s = this.state;
+    const R = [['Tom Gallagher','J-104','Booking API take-home','28 Nov','5 Dec','Submitted','tag t-forest','Aoife Brennan',false,'Review'],
+      ['Mei Tanaka','J-104','Booking API take-home','2 Dec','9 Dec','In progress','tag','Aoife Brennan',true,'Remind'],
+      ['Chen Wei','J-098','Backend system design (written)','26 Nov','30 Nov','Reviewed','tag t-ink','Tomás Ruiz',false,'Open'],
+      ['Léa Martin','J-098','Backend system design (written)','4 Dec','11 Dec','Not started','tag','Tomás Ruiz',false,'Remind'],
+      ['Grace Adeyemi','J-087','Portfolio review','24 Nov','—','Reviewed','tag t-ink','Hannah Okafor',false,'Open'],
+      ['Marco Bianchi','J-115','Infrastructure pairing','—','—','Not sent','tag t-copper','Declan Moore',false,'Send']];
+    const rows = R.map(([n, j, a, sent, due, st, sc, rev, adj, actL]) => ({ n, j, a, sent, due, s: st, sc, rev, adj, actL: s.reminded[n] ? 'Reminded' : actL,
+      act: () => actL === 'Remind' ? this.setState({ reminded: { ...s.reminded, [n]: true }, toast: 'Friendly reminder sent to ' + n + '.' }) : this.setState({ toast: actL === 'Send' ? 'Draft invitation opened for ' + n + '. Review before sending.' : 'Opening ' + n + '’s submission with the rubric.' }) }));
+    const lib = [['Take-home','2 hours','Booking API take-home','Build a small availability endpoint with tests. Starter repo provided; no UI needed.',['Node.js','Testing','Database design'],'J-104, J-068'],
+      ['Written','90 min','Backend system design (written)','Design a payout scheduler. Assessed on reasoning and trade-offs, not diagrams.',['Distributed systems','Reliability'],'J-098'],
+      ['Review','60 min','Portfolio review','Candidate presents two projects of their choosing. Panel uses shared criteria.',['Research','Craft','Collaboration'],'J-087'],
+      ['Live','60 min','Infrastructure pairing','Debug a failing deployment together. Candidate drives; interviewer helps.',['CI/CD','Observability'],'J-115']]
+      .map(([k, time, t, d, crit, used]) => ({ k, time, t, d, crit, used }));
+    const tabs = [['a','Assignments 6'],['l','Library 4']].map(([k, l]) => ({ l, cls: s.tab === k ? 'tab on' : 'tab', sel: s.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k }) }));
+    const nErr = s.tried && !s.name.trim();
+    return { tabs, tA: s.tab === 'a', tL: s.tab === 'l', rows, lib, drawer: s.drawer, openNew: () => this.setState({ drawer: true, tried: false, name: '' }),
+      close: () => this.setState({ drawer: false }), stop: (e) => e.stopPropagation(), name: s.name, onName: (e) => this.setState({ name: e.target.value }), nErr, nCls: nErr ? 'inp err' : 'inp',
+      create: () => { if (!s.name.trim()) { this.setState({ tried: true }); return; } this.setState({ drawer: false, tab: 'l', toast: '“' + s.name.trim() + '” added to the library.' }); },
+      toast: s.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>
